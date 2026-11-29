@@ -365,6 +365,14 @@ function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("sh
 function channelName(item){return String(item.name||item.title||item.channelName||item.channel_name||item.label||item.id||"Unnamed Channel")}
 function channelLogo(item){return item.logo||item.logoUrl||item.image||item.icon||""}
 function safeHttpUrl(value){try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.href:""}catch(e){return ""}}
+// Only SKY1 requires an unsandboxed embed; every other channel keeps its sandbox.
+function applyChannelFramePolicy(frame,item){
+ if(String(item.id||"").trim().toLowerCase()==="sky1"){
+  frame.removeAttribute("sandbox");
+ }else{
+  frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
+ }
+}
 function openChannel(item){
  const src=safeHttpUrl(item.iframeSrc);
  if(!src){showToast("This channel has no valid player URL");return}
@@ -374,7 +382,7 @@ function openChannel(item){
  frame.title=channelName(item);
  frame.src=src;
  frame.setAttribute("allow","autoplay; encrypted-media; fullscreen; picture-in-picture");
- frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
+ applyChannelFramePolicy(frame,item);
  frame.setAttribute("allowfullscreen","");
  frame.referrerPolicy="no-referrer";
  container.appendChild(frame);
@@ -416,7 +424,7 @@ async function loadAllChannels(){
 function openChannelInitial(item){
  const src=safeHttpUrl(item.iframeSrc);if(!src)return;
  $("playingTitle").textContent=channelName(item);container.replaceChildren();
- const frame=document.createElement("iframe");frame.title=channelName(item);frame.src=src;frame.setAttribute("allow","autoplay; encrypted-media; fullscreen; picture-in-picture");frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");frame.setAttribute("allowfullscreen","");frame.referrerPolicy="no-referrer";container.appendChild(frame);home.hidden=true;playerView.hidden=false;
+ const frame=document.createElement("iframe");frame.title=channelName(item);frame.src=src;frame.setAttribute("allow","autoplay; encrypted-media; fullscreen; picture-in-picture");applyChannelFramePolicy(frame,item);frame.setAttribute("allowfullscreen","");frame.referrerPolicy="no-referrer";container.appendChild(frame);home.hidden=true;playerView.hidden=false;
 }
 document.addEventListener("DOMContentLoaded",()=>{
  $("channelSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();renderChannels(allChannels.filter(item=>[channelName(item),item.id,item.category,item.group].join(" ").toLowerCase().includes(q)))});
