@@ -444,9 +444,6 @@ var hideTimer = null, retryTimer = null;
 var overlayHideTimer = null;
 var playerActivated = false;
 var userUnmuted = false;
-var currentStreamUrl = '';
-var runtimeRefreshAttempts = 0;
-var runtimeRefreshInProgress = false;
 
 var playSeq = 0;
 var currentIntent = 'play';  /* 'play' | 'pause' | 'auto' */
@@ -592,7 +589,7 @@ vid.addEventListener('play', function(){syncPlayIcon();showCtrls();});
 vid.addEventListener('pause', function(){syncPlayIcon();showCtrls();});
 
 function tryResume(){
-  if (vid.ended || vid.readyState < 2) return;
+  if (vid.ended) return;
   if (!vid.paused) return;
   if (currentIntent === 'pause') return;
   if (document.hidden) return;
@@ -836,17 +833,6 @@ function uniqueUrls(urls){
 }
 
 /* ---------- Playback engine ---------- */
-function withTimeout(promise, ms, label){
-  return new Promise(function(resolve, reject){
-    var timer = setTimeout(function(){ reject(new Error(label || 'Playback initialization timed out')); }, ms);
-    Promise.resolve(promise).then(function(value){
-      clearTimeout(timer); resolve(value);
-    }, function(err){
-      clearTimeout(timer); reject(err);
-    });
-  });
-}
-
 async function clearPlaybackEngine(){
   activePlaybackToken = 0;
   hlsFatalError = null;
@@ -854,7 +840,7 @@ async function clearPlaybackEngine(){
   var oldHls = hlsInst, oldShaka = shakaPlayer;
   hlsInst = null; shakaPlayer = null;
   if (oldHls)   { try { oldHls.destroy(); } catch(e){} }
-  if (oldShaka) { try { await withTimeout(oldShaka.destroy(), 2500, 'Shaka cleanup timed out'); } catch(e){} }
+  if (oldShaka) { try { await oldShaka.destroy(); } catch(e){} }
   try { vid.pause(); } catch(e){}
   try { vid.removeAttribute('src'); vid.src = ''; vid.load(); } catch(e){}
 }
@@ -862,29 +848,6 @@ async function clearPlaybackEngine(){
 function reportRuntimeFailure(token, message){
   if (!isCurrentStream(token) || activePlaybackToken !== token || hasError) return;
   activePlaybackToken = 0;
-
-  // SonyLIV playback URLs are time-limited. Refresh the event record once
-  // after a runtime failure, and retry only if the feed publishes a new URL.
-  if (inPlayerMode && runtimeRefreshAttempts < 1 && !runtimeRefreshInProgress) {
-    runtimeRefreshAttempts++;
-    runtimeRefreshInProgress = true;
-    showPLoad();
-    fetchJSON(JSON_URL).then(function(data){
-      if (!isCurrentStream(token)) return null;
-      var freshMatch = resolveMatch(data);
-      var freshStreams = getStreamsForMatch(freshMatch);
-      if (!freshStreams.url || freshStreams.url === currentStreamUrl) {
-        throw new Error('The SonyLIV feed has not published a refreshed stream URL yet.');
-      }
-      currentStreamUrl = freshStreams.url;
-      runtimeRefreshInProgress = false;
-      return loadStream(freshStreams.url, freshStreams.fallbacks, null);
-    }).catch(function(err){
-      runtimeRefreshInProgress = false;
-      if (isCurrentStream(token)) showPlayerErr('Playback interrupted', toFriendlyMessage(errorMessage(err)));
-    });
-    return;
-  }
   showPlayerErr('Playback Error', toFriendlyMessage(message));
 }
 
@@ -952,7 +915,7 @@ async function tryShaka(url, token, api){
   }
   try {
     instance.addEventListener('error', onError);
-    await withTimeout(instance.attach(vid), 8000, 'Shaka attach timed out');
+    await instance.attach(vid);
     if (!isCurrentStream(token)) throw new Error('Playback request replaced');
     shakaPlayer = instance;
     instance.configure({
@@ -971,14 +934,12 @@ async function tryShaka(url, token, api){
         request.headers.Accept = request.headers.Accept || '*/*';
       });
     }
-    // Never let Shaka hold the player in "Tuning In" forever.
-    // If its manifest request stalls, destroy it and continue to HLS.js.
-    await withTimeout(instance.load(url), 14000, 'Shaka manifest load timed out');
+    await instance.load(url);
     if (!isCurrentStream(token)) throw new Error('Playback request replaced');
     started = true;
     return true;
   } catch(e){
-    try { await withTimeout(instance.destroy(), 2500, 'Shaka cleanup timed out'); } catch(x){}
+    try { await instance.destroy(); } catch(x){}
     if (shakaPlayer === instance) shakaPlayer = null;
     throw e;
   }
@@ -996,27 +957,12 @@ async function tryHlsjsUrl(url, token){
     }
     try {
       instance = new HlsClass({
-        enableWorker: true,
-        lowLatencyMode: false,
-        backBufferLength: 30,
-        maxBufferLength: 45,
-        maxMaxBufferLength: 75,
-        maxBufferHole: 0.5,
-        liveSyncDurationCount: 3,
-        liveMaxLatencyDurationCount: 10,
-        maxLiveSyncPlaybackRate: 1.05,
-        manifestLoadingTimeOut: 20000,
-        manifestLoadingMaxRetry: 6,
-        manifestLoadingRetryDelay: 800,
-        levelLoadingTimeOut: 20000,
-        levelLoadingMaxRetry: 6,
-        levelLoadingRetryDelay: 800,
-        fragLoadingTimeOut: 25000,
-        fragLoadingMaxRetry: 8,
-        fragLoadingRetryDelay: 800,
-        fragLoadingMaxRetryTimeout: 60000,
-        capLevelToPlayerSize: true,
-        startLevel: -1
+        enableWorker: true, lowLatencyMode: false,
+        backBufferLength: 20, maxBufferLength: 30, maxMaxBufferLength: 45,
+        manifestLoadingTimeOut: 15000, manifestLoadingMaxRetry: 2, manifestLoadingRetryDelay: 500,
+        levelLoadingTimeOut: 15000, levelLoadingMaxRetry: 2,
+        fragLoadingTimeOut: 20000, fragLoadingMaxRetry: 3,
+        capLevelToPlayerSize: true, startLevel: -1
       });
     } catch(e){ reject(e); return; }
 
@@ -1026,31 +972,20 @@ async function tryHlsjsUrl(url, token){
 
     instance.on(HlsClass.Events.MANIFEST_PARSED, function(){ complete(); });
     instance.on(HlsClass.Events.ERROR, function(evt, data){
-      if (!data || !data.fatal || !isCurrentStream(token) || hlsInst !== instance) return;
+      if (!data || !data.fatal) return;
       var detail = data.details || data.type || 'HLS playback error';
-
-      // Recover transient CDN and segment failures before stopping playback.
-      if (data.type === HlsClass.ErrorTypes.NETWORK_ERROR && hlsRecoveryCount < 6) {
-        hlsRecoveryCount++;
-        hlsFatalError = null;
-        setTimeout(function(){
-          if (isCurrentStream(token) && hlsInst === instance) {
-            try { instance.startLoad(-1); }
-            catch(e) { if (settled) reportRuntimeFailure(token, detail); else complete(new Error(detail)); }
-          }
-        }, Math.min(3000, 500 * hlsRecoveryCount));
-        return;
-      }
-      if (data.type === HlsClass.ErrorTypes.MEDIA_ERROR && hlsRecoveryCount < 4) {
-        hlsRecoveryCount++;
-        hlsFatalError = null;
-        try { instance.recoverMediaError(); }
-        catch(e) { if (settled) reportRuntimeFailure(token, detail); else complete(new Error(detail)); }
-        return;
-      }
       hlsFatalError = new Error(detail);
-      if (!settled) { complete(hlsFatalError); return; }
-      reportRuntimeFailure(token, detail);
+      if (!settled){ complete(hlsFatalError); return; }
+      if (!isCurrentStream(token) || hlsInst !== instance) return;
+      if (data.type === HlsClass.ErrorTypes.NETWORK_ERROR && hlsRecoveryCount < 2){
+        hlsRecoveryCount++; hlsFatalError = null;
+        try { instance.startLoad(-1); } catch(e){ reportRuntimeFailure(token, detail); }
+      } else if (data.type === HlsClass.ErrorTypes.MEDIA_ERROR && hlsRecoveryCount < 2){
+        hlsRecoveryCount++; hlsFatalError = null;
+        try { instance.recoverMediaError(); } catch(e){ reportRuntimeFailure(token, detail); }
+      } else {
+        reportRuntimeFailure(token, detail);
+      }
     });
     try { instance.loadSource(url); instance.attachMedia(vid); }
     catch(e){ complete(e); }
@@ -1171,13 +1106,9 @@ function resolveMatch(data){
 }
 
 function getStreamsForMatch(m){
-  // Use distinct official playback URLs supplied for this event as fallbacks.
-  var urls = [m.video_url, m.pub_url, m.dai_url, m.hls_url, m.stream_url]
-    .filter(function(url, index, all){
-      return typeof url === 'string' && /^https?:\/\//i.test(url) && all.indexOf(url) === index;
-    });
-  if (!urls.length) throw new Error('No stream URL available for this match');
-  return { type: 'single', url: urls[0], fallbacks: urls.slice(1), pxUrl: null };
+  var url = m.video_url || m.pub_url || m.dai_url || m.hls_url || m.stream_url;
+  if (!url) throw new Error('No stream URL available for this match');
+  return { type: 'single', url: url, fallbacks: [], pxUrl: null };
 }
 
 function bootPlayer(){
@@ -1201,10 +1132,6 @@ function bootPlayer(){
     autoMode = true;
     qlbl.textContent = 'AUTO';
     currentPxUrl = null;
-    currentStreamUrl = r.url;
-    runtimeRefreshAttempts = 0;
-    runtimeRefreshInProgress = false;
-
     loadStream(r.url, r.fallbacks, r.pxUrl);
   }).catch(function(e){
     showPlayerErr('Could not load data', e.message);
