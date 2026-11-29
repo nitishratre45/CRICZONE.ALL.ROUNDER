@@ -854,7 +854,7 @@ async function clearPlaybackEngine(){
   var oldHls = hlsInst, oldShaka = shakaPlayer;
   hlsInst = null; shakaPlayer = null;
   if (oldHls)   { try { oldHls.destroy(); } catch(e){} }
-  if (oldShaka) { try { await oldShaka.destroy(); } catch(e){} }
+  if (oldShaka) { try { await withTimeout(oldShaka.destroy(), 2500, 'Shaka cleanup timed out'); } catch(e){} }
   try { vid.pause(); } catch(e){}
   try { vid.removeAttribute('src'); vid.src = ''; vid.load(); } catch(e){}
 }
@@ -978,7 +978,7 @@ async function tryShaka(url, token, api){
     started = true;
     return true;
   } catch(e){
-    try { await instance.destroy(); } catch(x){}
+    try { await withTimeout(instance.destroy(), 2500, 'Shaka cleanup timed out'); } catch(x){}
     if (shakaPlayer === instance) shakaPlayer = null;
     throw e;
   }
