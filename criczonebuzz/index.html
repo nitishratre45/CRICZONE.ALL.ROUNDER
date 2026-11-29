@@ -1361,12 +1361,15 @@
             function isMatchLive(m) {
                 if (!m) return false;
                 const status = String(m.status || '').toUpperCase();
-                if (/UPCOMING|SCHEDULED|NOT[\s_-]*STARTED|FINISHED|COMPLETED|RESULT/.test(status)) return false;
-                if (/LIVE|IN.?PLAY|IN.?PROGRESS|STARTED/.test(status)) return true;
+                // Completed fixtures must never be opened as live. A usable stream URL,
+                // however, takes priority over a stale UPCOMING/SCHEDULED feed label.
+                if (/FINISHED|COMPLETED|RESULT|ABANDONED|CANCELLED/.test(status)) return false;
                 const cnp = m.CnpTV || {};
                 const hasStreams = Object.keys(cnp).some(k => typeof cnp[k] === 'string' && /^https?:\/\//i.test(cnp[k]));
                 const hasDirect = Array.isArray(m.streams) && m.streams.some(st => st && typeof st.url === 'string' && /^https?:\/\//i.test(st.url));
-                return hasStreams || hasDirect;
+                if (hasStreams || hasDirect) return true;
+                if (/UPCOMING|SCHEDULED|NOT[\s_-]*STARTED/.test(status)) return false;
+                return /LIVE|IN.?PLAY|IN.?PROGRESS|STARTED/.test(status);
             }
 
             // Sort matches so live matches always stay on top
@@ -1433,6 +1436,10 @@
             function normalizeMatch(m) {
                 if (!m) return null;
                 const id = m.id || m.match_id || m.event_id || m.fixture_id || '';
+                const idAliases = Array.from(new Set([
+                    id, m.id, m.match_id, m.event_id, m.fixture_id, m.eventId, m.matchId,
+                    ...(Array.isArray(m._matchIds) ? m._matchIds : [])
+                ].filter(value => value != null && String(value).trim() !== '').map(value => String(value).trim())));
                 const title = m.event_name || m.title || m.synopsis || m.name || m.match || 'Live Cricket Event';
                 const image = m.image || m.cover_image || m.poster || m.thumbnail || '';
                 const alpha = m.stream_url_alpha || m.streams_alpha || {};
@@ -1464,6 +1471,7 @@
                     ...m,
                     id: id,
                     match_id: id,
+                    _matchIds: idAliases,
                     event_name: title,
                     title: title,
                     series: m.series || m.tournament || m.league || m.competition || '',
@@ -1524,6 +1532,12 @@
                                 } else {
                                     // Merge stream servers and update status if a live stream is found
                                     const existing = matchMap.get(key);
+                                    // Different feeds can assign different IDs to the same fixture.
+                                    // Preserve every alias so previously generated Watch Live links resolve.
+                                    existing._matchIds = Array.from(new Set([
+                                        ...(existing._matchIds || [existing.id, existing.match_id]),
+                                        ...(norm._matchIds || [norm.id, norm.match_id])
+                                    ].filter(value => value != null && String(value).trim() !== '').map(String)));
                                     Object.keys(norm.CnpTV || {}).forEach(k => {
                                         if (!existing.CnpTV[k] && norm.CnpTV[k]) {
                                             existing.CnpTV[k] = norm.CnpTV[k];
@@ -2509,16 +2523,20 @@
                 if (id) {
                     const cleanId = String(id).trim().toLowerCase();
                     // Match by full id, match_id, or title keywords
-                    let match = allMatches.find(m => String(m.id || '').toLowerCase() === cleanId || String(m.match_id || '').toLowerCase() === cleanId);
+                    const idsFor = m => [m.id, m.match_id, ...(Array.isArray(m._matchIds) ? m._matchIds : [])];
+                    let match = allMatches.find(m => idsFor(m).some(value => String(value == null ? '' : value).trim().toLowerCase() === cleanId));
                     if (!match) {
-                        match = allMatches.find(m => String(m.id || '').toLowerCase().includes(cleanId) || (m.event_name || '').toLowerCase().includes(cleanId));
+                        match = allMatches.find(m => idsFor(m).some(value => String(value == null ? '' : value).trim().toLowerCase().includes(cleanId)));
                     }
                     if (match) {
-                        if (isMatchLive(match)) {
+                        if (isMatchLive(match) && getMatchStreamList(match).length > 0) {
                             playMatch(match.id, ser || 1);
                         } else {
                             renderMatchDetails(match);
                         }
+                    } else {
+                        console.warn('[CRICZONE] Requested match ID was not found in the loaded feeds:', id);
+                        showToast('Match is not available in the latest feed. Refresh the match list and try again.', 'error', 5000);
                     }
                 }
             }
