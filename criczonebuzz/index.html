@@ -1329,6 +1329,9 @@
 
             // Load the cricket event catalogue first, with a fallback snapshot and Willow stream metadata.
             const API_ENDPOINTS = [
+                // V7 is the current Willow feed and carries the CnpTV server map.
+                // Keep V5 as a fallback/metadata source for older fixtures.
+                "https://sonujson-v7.pages.dev/Data/willow.json",
                 "https://sonujson-v5.pages.dev/Data/willow.json"
             ];
 
@@ -2099,7 +2102,8 @@
 
                 const serverList = getMatchStreamList(match);
                 if (!serverList || serverList.length === 0) {
-                    showToast('This event is scheduled for ' + (match.time || 'later') + '. Live stream will activate when broadcast begins.', 'info', 4000);
+                    showToast('No live stream server is published for this event yet. Refresh in a moment or try again when the broadcast feed is available.', 'info', 5500);
+                    console.warn('[CRICZONE] Live event has no playable servers:', match.id, match.event_name, match.CnpTV, match.streams);
                     return;
                 }
 
