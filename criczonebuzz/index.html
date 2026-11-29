@@ -1449,11 +1449,14 @@
                 const bravo = m.stream_url_bravo || m.streams_bravo || {};
                 const rawCnp = m.CnpTV || m.servers || {};
 
+                // Preserve every server key supplied by the feed. Feed versions use both
+                // snake_case keys and display-name keys, so dropping unknown keys loses streams.
                 const cnp = {
-                    fastly_server1: rawCnp.fastly_server1 || alpha['Fistly Server'] || alpha['Fastly Server'] || '',
-                    amazon_server1: rawCnp.amazon_server1 || alpha['Amazon Server'] || '',
-                    akamai_server1: rawCnp.akamai_server1 || alpha['Akamai Server'] || '',
-                    cloudfront_server1: rawCnp.cloudfront_server1 || alpha['Cloudfront Server 1'] || alpha['CloudFront Server 1'] || alpha['Cloudfront Server'] || '',
+                    ...rawCnp,
+                    fastly_server1: rawCnp.fastly_server1 || rawCnp['Fistly Server'] || rawCnp['Fastly Server'] || alpha['Fistly Server'] || alpha['Fastly Server'] || '',
+                    amazon_server1: rawCnp.amazon_server1 || rawCnp['Amazon Server'] || alpha['Amazon Server'] || '',
+                    akamai_server1: rawCnp.akamai_server1 || rawCnp['Akamai Server'] || alpha['Akamai Server'] || '',
+                    cloudfront_server1: rawCnp.cloudfront_server1 || rawCnp['Cloudfront Server 1'] || rawCnp['CloudFront Server 1'] || rawCnp['Cloudfront Server'] || alpha['Cloudfront Server 1'] || alpha['CloudFront Server 1'] || alpha['Cloudfront Server'] || '',
                     fastly_server2: rawCnp.fastly_server2 || bravo['Fistly Server'] || bravo['Fastly Server'] || '',
                     amazon_server2: rawCnp.amazon_server2 || bravo['Amazon Server'] || '',
                     akamai_server2: rawCnp.akamai_server2 || bravo['Akamai Server'] || '',
@@ -1580,7 +1583,16 @@
             function getMatchStreamList(m) {
                 if (!m) return [];
                 const cnp = m.CnpTV || {};
-                const availableMpd = SERVER_CONFIG.filter(s => !!cnp[s.key] && typeof cnp[s.key] === 'string' && cnp[s.key].startsWith('http') && !cnp[s.key].includes('pages.dev'));
+                const configuredKeys = new Set(SERVER_CONFIG.map(s => s.key));
+                const availableMpd = SERVER_CONFIG.filter(s => typeof cnp[s.key] === 'string' && /^https?:\/\//i.test(cnp[s.key]) && !/pages\.dev/i.test(cnp[s.key]));
+                // Include additional valid CnpTV server fields instead of silently discarding
+                // servers added by newer Willow feed versions.
+                Object.keys(cnp).filter(key => !configuredKeys.has(key)).sort().forEach(key => {
+                    const url = cnp[key];
+                    if (typeof url === 'string' && /^https?:\/\//i.test(url) && !/pages\.dev/i.test(url)) {
+                        availableMpd.push({ id: SERVER_CONFIG.length + availableMpd.length + 1, key, label: key.replace(/[_-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) });
+                    }
+                });
                 let directStreams = Array.isArray(m.streams) ? m.streams.slice() : [];
 
                 // Clean out any legacy adware / popup links
@@ -2093,8 +2105,9 @@
                 clearPlaybackStallTimer();
                 failoverPending = false;
                 ignorePlayerErrorsUntil = Date.now() + 1200;
-                const cleanId = String(matchId || '').trim();
-                const match = allMatches.find(m => String(m.id || '').trim().toLowerCase() === cleanId.toLowerCase() || String(m.match_id || '').trim().toLowerCase() === cleanId.toLowerCase());
+                const cleanId = String(matchId || '').trim().toLowerCase();
+                const match = allMatches.find(m => [m.id, m.match_id, ...(Array.isArray(m._matchIds) ? m._matchIds : [])]
+                    .some(value => String(value == null ? '' : value).trim().toLowerCase() === cleanId));
                 if (!match) {
                     showToast('Match not found: ' + matchId, 'error');
                     return;
