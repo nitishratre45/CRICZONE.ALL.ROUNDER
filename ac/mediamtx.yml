@@ -1,0 +1,14 @@
+# MediaMTX RTMP ingest + HLS playback configuration
+logLevel: info
+rtmp: yes
+rtmpAddress: :1935
+hls: yes
+hlsAddress: :8888
+hlsAllowOrigins: ['*']
+hlsVariant: lowLatency
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+paths:
+  all:
+    source: publisher
