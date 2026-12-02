@@ -1,7 +1,7 @@
 services:
   mediamtx:
     image: bluenviron/mediamtx:1
-    container_name: criczone-msd-stream
+    container_name: criczone-ipl2027-stream
     restart: unless-stopped
     ports:
       - "1935:1935"
