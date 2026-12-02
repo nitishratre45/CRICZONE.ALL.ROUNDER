@@ -49,6 +49,24 @@
       connect();
     }, delay);
   };
+  const tryPlay = () => {
+    clearError();
+    if (!manifestReady) {
+      showOverlay("CONNECTING TO<br>THE LIVE FEED", "Still loading the live stream. Please wait.");
+      setStatus("CONNECTING");
+      return;
+    }
+    video.muted = true;
+    video.play().then(() => {
+      overlay.hidden = true;
+      setStatus("STARTING");
+    }).catch(error => {
+      console.warn("[SMAT] User-initiated play failed:", error);
+      showOverlay("PLAYBACK BLOCKED", "The browser could not start this media. Check the Console for the media error.");
+      showError("Play failed: " + (error.message || error.name));
+      setStatus("PLAY ERROR");
+    });
+  };
   const connect = () => {
     if (destroyed) return;
     clearTimeout(retryTimer); retryTimer = null;
@@ -69,17 +87,11 @@
 
     if (window.Hls && Hls.isSupported()) {
       hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: false,
-        backBufferLength: 30,
-        liveSyncDurationCount: 3,
-        liveMaxLatencyDurationCount: 8,
-        maxLiveSyncPlaybackRate: 1.25,
-        manifestLoadingTimeOut: 20000,
-        manifestLoadingMaxRetry: 4,
-        levelLoadingTimeOut: 20000,
-        fragLoadingTimeOut: 30000,
-        startLevel: -1
+        enableWorker: true, lowLatencyMode: false, backBufferLength: 30,
+        liveSyncDurationCount: 3, liveMaxLatencyDurationCount: 8,
+        maxLiveSyncPlaybackRate: 1.25, manifestLoadingTimeOut: 20000,
+        manifestLoadingMaxRetry: 4, levelLoadingTimeOut: 20000,
+        fragLoadingTimeOut: 30000, startLevel: -1
       });
       hls.on(Hls.Events.MEDIA_ATTACHED, () => console.info("[SMAT] Media attached"));
       hls.on(Hls.Events.MANIFEST_LOADING, () => console.info("[SMAT] Loading manifest:", cfg.hlsUrl));
@@ -87,16 +99,14 @@
         manifestReady = true;
         clearTimeout(watchdog);
         console.info("[SMAT] Manifest parsed. Levels:", data.levels?.length || 0);
-        setStatus("BUFFERING");
-        video.play().catch(error => {
-          console.warn("[SMAT] Autoplay blocked:", error);
-          showOverlay("TAP PLAY<br>TO START", "Your browser blocked autoplay. Press play on the video.");
-          setStatus("TAP TO PLAY");
-        });
+        setStatus("READY TO PLAY");
+        showOverlay("TAP PLAY<br>TO START", "The stream is loaded. Tap the button below to start playback.");
+        retryButton.textContent = "PLAY LIVE";
+        // Muted autoplay is attempted, but the visible button remains a direct user-gesture fallback.
+        video.muted = true;
+        video.play().catch(error => console.info("[SMAT] Autoplay blocked; waiting for user:", error));
       });
-      hls.on(Hls.Events.FRAG_LOADED, (_event, data) => {
-        console.info("[SMAT] Segment loaded:", data.frag?.url || "");
-      });
+      hls.on(Hls.Events.FRAG_LOADED, (_event, data) => console.info("[SMAT] Segment loaded:", data.frag?.url || ""));
       hls.on(Hls.Events.ERROR, (_event, data) => {
         console.error("[SMAT] HLS error:", data.type, data.details, data);
         if (!data.fatal) {
@@ -105,19 +115,14 @@
         }
         fatalCount++;
         if (data.type === Hls.ErrorTypes.NETWORK_ERROR && fatalCount < 3) {
-          setStatus("NETWORK RETRY");
-          hls.startLoad();
-          return;
+          setStatus("NETWORK RETRY"); hls.startLoad(); return;
         }
         if (data.type === Hls.ErrorTypes.MEDIA_ERROR && fatalCount < 3) {
-          setStatus("RECOVERING");
-          hls.recoverMediaError();
-          return;
+          setStatus("RECOVERING"); hls.recoverMediaError(); return;
         }
         showError("HLS " + data.type + ": " + data.details);
         scheduleRetry();
       });
-      // Use the documented HLS.js initialization order: source first, then attach the video.
       hls.loadSource(cfg.hlsUrl);
       hls.attachMedia(video);
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
@@ -125,7 +130,10 @@
       video.load();
       video.addEventListener("loadedmetadata", () => {
         manifestReady = true; clearTimeout(watchdog);
-        video.play().catch(() => setStatus("TAP TO PLAY"));
+        setStatus("READY TO PLAY");
+        showOverlay("TAP PLAY<br>TO START", "The stream is loaded. Tap the button below to start playback.");
+        retryButton.textContent = "PLAY LIVE";
+        video.play().catch(() => {});
       }, { once: true });
       video.addEventListener("error", () => {
         showError("Native HLS playback failed. Check the playlist and segment encoding.");
@@ -140,7 +148,7 @@
 
   video.addEventListener("playing", () => {
     retryDelay = Number(cfg.retryDelayMs) || 5000;
-    clearError();
+    clearError(); retryButton.textContent = "RETRY STREAM";
     setStatus("LIVE NOW", true);
   });
   video.addEventListener("waiting", () => { if (manifestReady) setStatus("BUFFERING"); });
@@ -149,7 +157,10 @@
     const e = video.error;
     if (e) showError("Video error " + e.code + ": " + (e.message || "media decode/playback failure"));
   });
-  retryButton.addEventListener("click", connect);
+  retryButton.addEventListener("click", () => {
+    if (manifestReady && video.paused) tryPlay();
+    else connect();
+  });
   soundButton.addEventListener("click", () => {
     video.muted = !video.muted;
     soundButton.textContent = video.muted ? "UNMUTE AUDIO" : "MUTE AUDIO";
@@ -161,9 +172,7 @@
     showOverlay("INTERNET<br>DISCONNECTED", "Check your internet connection. The player will retry when you are online.");
   });
   window.addEventListener("pagehide", () => {
-    destroyed = true;
-    clearTimeout(retryTimer);
-    stopHls();
+    destroyed = true; clearTimeout(retryTimer); stopHls();
   });
   connect();
 })();
