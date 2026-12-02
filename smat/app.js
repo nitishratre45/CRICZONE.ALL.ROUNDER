@@ -74,25 +74,9 @@
       setStatus("PLAY ERROR");
     });
   };
-  const recoverStall = () => {
-    clearStall();
-    if (!manifestReady || video.paused || destroyed) return;
-    stallTimer = setTimeout(() => {
-      if (!video.paused && video.readyState < 3) {
-        console.warn("[SMAT] Playback stalled; attempting recovery.");
-        setStatus("RECOVERING");
-        if (hls) {
-          try {
-            if (hls.media && hls.media.error) hls.recoverMediaError();
-            else hls.startLoad(-1);
-          } catch (error) { console.warn("[SMAT] Recovery attempt failed:", error); }
-        } else if (video.currentTime > 0) {
-          try { video.currentTime = Math.max(0, video.currentTime - 0.5); } catch (_) {}
-          video.load();
-        }
-      }
-    }, 9000);
-  };
+  // Let Hls.js manage fragment retries. Manually calling startLoad during an active
+  // request aborts that request and can create a networkError: aborted loop.
+  const recoverStall = () => {};
   const connect = () => {
     if (destroyed) return;
     clearTimeout(retryTimer); retryTimer = null;
