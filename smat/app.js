@@ -12,8 +12,9 @@
   const retryButton = document.getElementById("retry");
   const soundButton = document.getElementById("sound");
   const toast = document.getElementById("toast");
-  let hls = null, retryTimer = null, retryDelay = Number(cfg.retryDelayMs) || 5000;
-  let destroyed = false, isLive = false, fatalCount = 0;
+  let hls = null, retryTimer = null, watchdog = null;
+  let retryDelay = Number(cfg.retryDelayMs) || 5000;
+  let destroyed = false, isLive = false, fatalCount = 0, manifestReady = false;
 
   const setStatus = (text, live = false) => {
     label.textContent = text;
@@ -31,6 +32,7 @@
   const showError = text => { toast.textContent = text; toast.hidden = false; };
   const clearError = () => { toast.hidden = true; toast.textContent = ""; };
   const stopHls = () => {
+    clearTimeout(watchdog);
     if (hls) { hls.destroy(); hls = null; }
     video.pause();
     video.removeAttribute("src");
@@ -50,7 +52,7 @@
   const connect = () => {
     if (destroyed) return;
     clearTimeout(retryTimer); retryTimer = null;
-    clearError(); stopHls(); fatalCount = 0;
+    clearError(); stopHls(); fatalCount = 0; manifestReady = false;
     if (!/^https:\/\//i.test(cfg.hlsUrl || "") || cfg.hlsUrl.includes("YOUR-")) {
       setStatus("SETUP REQUIRED");
       showOverlay("STREAM URL<br>NOT CONFIGURED", "Add a valid public HTTPS HLS playlist URL in config.js.");
@@ -58,21 +60,45 @@
     }
     setStatus("CONNECTING");
     showOverlay("CONNECTING TO<br>THE LIVE FEED", "Loading the live playlist. Please wait.");
+    watchdog = setTimeout(() => {
+      if (!manifestReady && !isLive) {
+        showError("The playlist was reached, but the player did not finish loading it. Check the HLS playlist and media segments.");
+        setStatus("STREAM STALLED");
+      }
+    }, 18000);
+
     if (window.Hls && Hls.isSupported()) {
       hls = new Hls({
-        enableWorker: true, lowLatencyMode: true, backBufferLength: 30,
-        liveSyncDurationCount: 3, maxLiveSyncPlaybackRate: 1.5,
-        manifestLoadingTimeOut: 15000, manifestLoadingMaxRetry: 3,
-        levelLoadingTimeOut: 15000, fragLoadingTimeOut: 20000
+        enableWorker: true,
+        lowLatencyMode: false,
+        backBufferLength: 30,
+        liveSyncDurationCount: 3,
+        liveMaxLatencyDurationCount: 8,
+        maxLiveSyncPlaybackRate: 1.25,
+        manifestLoadingTimeOut: 20000,
+        manifestLoadingMaxRetry: 4,
+        levelLoadingTimeOut: 20000,
+        fragLoadingTimeOut: 30000,
+        startLevel: -1
       });
-      hls.on(Hls.Events.MEDIA_ATTACHED, () => hls.loadSource(cfg.hlsUrl));
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {
+      hls.on(Hls.Events.MEDIA_ATTACHED, () => console.info("[SMAT] Media attached"));
+      hls.on(Hls.Events.MANIFEST_LOADING, () => console.info("[SMAT] Loading manifest:", cfg.hlsUrl));
+      hls.on(Hls.Events.MANIFEST_PARSED, (_event, data) => {
+        manifestReady = true;
+        clearTimeout(watchdog);
+        console.info("[SMAT] Manifest parsed. Levels:", data.levels?.length || 0);
+        setStatus("BUFFERING");
+        video.play().catch(error => {
+          console.warn("[SMAT] Autoplay blocked:", error);
           showOverlay("TAP PLAY<br>TO START", "Your browser blocked autoplay. Press play on the video.");
           setStatus("TAP TO PLAY");
         });
       });
+      hls.on(Hls.Events.FRAG_LOADED, (_event, data) => {
+        console.info("[SMAT] Segment loaded:", data.frag?.url || "");
+      });
       hls.on(Hls.Events.ERROR, (_event, data) => {
+        console.error("[SMAT] HLS error:", data.type, data.details, data);
         if (!data.fatal) {
           if (data.details === Hls.ErrorDetails.BUFFER_STALLED_ERROR) setStatus("BUFFERING");
           return;
@@ -88,24 +114,41 @@
           hls.recoverMediaError();
           return;
         }
-        showError("Stream error: " + (data.details || data.type || "unknown"));
+        showError("HLS " + data.type + ": " + data.details);
         scheduleRetry();
       });
+      // Use the documented HLS.js initialization order: source first, then attach the video.
+      hls.loadSource(cfg.hlsUrl);
       hls.attachMedia(video);
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
       video.src = cfg.hlsUrl;
-      video.addEventListener("loadedmetadata", () => video.play().catch(() => setStatus("TAP TO PLAY")), { once: true });
-      video.addEventListener("error", () => { showError("Unable to load HLS playlist or media segments."); scheduleRetry(); }, { once: true });
+      video.load();
+      video.addEventListener("loadedmetadata", () => {
+        manifestReady = true; clearTimeout(watchdog);
+        video.play().catch(() => setStatus("TAP TO PLAY"));
+      }, { once: true });
+      video.addEventListener("error", () => {
+        showError("Native HLS playback failed. Check the playlist and segment encoding.");
+        scheduleRetry();
+      }, { once: true });
     } else {
+      clearTimeout(watchdog);
       setStatus("UNSUPPORTED");
       showOverlay("BROWSER NOT<br>SUPPORTED", "Please use an updated Chrome, Edge or Safari browser.");
     }
   };
 
-  video.addEventListener("playing", () => { retryDelay = Number(cfg.retryDelayMs) || 5000; clearError(); setStatus("LIVE NOW", true); });
-  video.addEventListener("waiting", () => { if (isLive) setStatus("BUFFERING"); });
+  video.addEventListener("playing", () => {
+    retryDelay = Number(cfg.retryDelayMs) || 5000;
+    clearError();
+    setStatus("LIVE NOW", true);
+  });
+  video.addEventListener("waiting", () => { if (manifestReady) setStatus("BUFFERING"); });
   video.addEventListener("stalled", () => { if (!retryTimer) setStatus("BUFFERING"); });
-  video.addEventListener("error", () => { if (!hls) { showError("Video playback error. Retrying…"); scheduleRetry(); } });
+  video.addEventListener("error", () => {
+    const e = video.error;
+    if (e) showError("Video error " + e.code + ": " + (e.message || "media decode/playback failure"));
+  });
   retryButton.addEventListener("click", connect);
   soundButton.addEventListener("click", () => {
     video.muted = !video.muted;
@@ -113,7 +156,14 @@
     if (!video.muted) video.play().catch(() => {});
   });
   window.addEventListener("online", connect);
-  window.addEventListener("offline", () => { setStatus("OFFLINE"); showOverlay("INTERNET<br>DISCONNECTED", "Check your internet connection. The player will retry when you are online."); });
-  window.addEventListener("pagehide", () => { destroyed = true; clearTimeout(retryTimer); stopHls(); });
+  window.addEventListener("offline", () => {
+    setStatus("OFFLINE");
+    showOverlay("INTERNET<br>DISCONNECTED", "Check your internet connection. The player will retry when you are online.");
+  });
+  window.addEventListener("pagehide", () => {
+    destroyed = true;
+    clearTimeout(retryTimer);
+    stopHls();
+  });
   connect();
 })();
