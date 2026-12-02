@@ -1,6 +1,6 @@
-# CRICZONE — MS Dhoni Live (folder ac)
+# CRICZONE — IPL 2027 Live (folder ac)
 
-Static MS Dhoni fan livestream page plus a self-hosted RTMP-to-HLS ingest setup for OBS.
+Static IPL 2027 livestream page plus a self-hosted RTMP-to-HLS ingest setup for OBS.
 
 ## 1. Start the streaming server
 
@@ -18,20 +18,20 @@ Allow TCP 1935 for OBS ingest and 8888 for initial HLS testing. In production, p
 OBS → Settings → Stream:
 - Service: Custom
 - Server: rtmp://YOUR-SERVER-IP:1935
-- Stream Key: msd
+- Stream Key: ipl2027
 
-Click Start Streaming. The HLS path will be /msd/index.m3u8.
+Click Start Streaming. The HLS path will be /ipl2027/index.m3u8.
 
 Suggested starting OBS settings: 1280×720, 30 FPS, H.264 video, AAC audio, CBR 3500–4500 Kbps, keyframe interval 2 seconds. Tune to your upload speed and server capacity.
 
 ## 3. Configure website playback
 
-Initial test URL: http://YOUR-SERVER-IP:8888/msd/index.m3u8
+Initial test URL: http://YOUR-SERVER-IP:8888/ipl2027/index.m3u8
 
 For public production, configure HTTPS on a domain using Nginx/Caddy or another reverse proxy. Then edit config.js:
 
     window.CRICZONE_CONFIG = {
-      hlsUrl: "https://stream.example.com/msd/index.m3u8",
+      hlsUrl: "https://stream.example.com/ipl2027/index.m3u8",
       telegramUrl: "https://t.me/YOUR_CHANNEL",
       retryIntervalMs: 10000
     };
@@ -44,7 +44,7 @@ Deploy as a static site with the publish/root directory set to repository folder
 
 ## 5. Security checklist
 
-- The example stream key/path msd is only a placeholder. Use a long, unique path and rotate it if exposed.
+- The example stream key/path ipl2027 is only a placeholder. Use a long, unique path and rotate it if exposed.
 - Never put server passwords, private keys or admin credentials in config.js or browser JavaScript.
 - Serve HLS over HTTPS to avoid mixed-content blocking on an HTTPS website.
 - Restrict RTMP port 1935 to trusted publisher IPs where practical; add ingest authentication before public production.
