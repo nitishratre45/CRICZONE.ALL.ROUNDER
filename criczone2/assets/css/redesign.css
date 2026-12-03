@@ -670,3 +670,40 @@ body:after{
 @media(prefers-reduced-motion:reduce){
   .bg-glow,.bg-glow:before,body:before,body:after{animation:none!important}
 }
+
+
+/* Restore the original static page background; remove added background animations */
+body{
+  background:
+    radial-gradient(circle at 15% -10%,rgba(54,105,255,.18),transparent 32%),
+    radial-gradient(circle at 95% 10%,rgba(0,210,190,.08),transparent 27%),
+    linear-gradient(180deg,#05070d 0%,#070b13 55%,#04060b 100%)!important;
+  background-attachment:initial!important;
+}
+body:before{
+  content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;
+  background:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px)!important;
+  background-size:100% 5px!important;opacity:.18!important;
+  mask-image:none!important;-webkit-mask-image:none!important;animation:none!important;
+}
+body:after{display:none!important;content:none!important;animation:none!important}
+.bg-glow{
+  position:fixed!important;width:420px!important;height:420px!important;
+  border-radius:50%!important;filter:blur(120px)!important;
+  pointer-events:none!important;z-index:-2!important;opacity:.35!important;
+  transform:none!important;will-change:auto!important;animation:none!important;
+}
+.glow-one{
+  left:-220px!important;top:150px!important;right:auto!important;bottom:auto!important;
+  background:rgba(44,95,255,.28)!important;
+}
+.glow-two{
+  right:-220px!important;bottom:80px!important;left:auto!important;top:auto!important;
+  background:rgba(0,220,190,.12)!important;
+}
+.bg-glow:before{content:none!important;display:none!important;animation:none!important}
+@keyframes czAuroraOne{from{transform:none}to{transform:none}}
+@keyframes czAuroraTwo{from{transform:none}to{transform:none}}
+@keyframes czCorePulse{from{transform:none}to{transform:none}}
+@keyframes czGridFloat{from{background-position:0 0}to{background-position:0 0}}
