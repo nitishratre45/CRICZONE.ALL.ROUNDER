@@ -67,7 +67,7 @@
     },
     {
       "key": "sony_playlist_backup",
-      "folder": "criczonesony",
+      "folder": "criczone6",
       "kind": "m3u",
       "url": "https://raw.githubusercontent.com/sportlive18/Sonyliv-Playlist-Autoupdate/main/sony.m3u",
       "enabled": true
@@ -81,7 +81,7 @@
     },
     {
       "key": "sports_logos",
-      "folder": "criczonesony",
+      "folder": "criczone6",
       "kind": "logos",
       "url": "https://aryanstreams2.pages.dev/data/sports.json",
       "enabled": true
