@@ -467,7 +467,7 @@ const DATA_FEEDS = [
   { key: "sony_playlist", folder: "sony", url: "https://sportlink-jtv.pages.dev/sony3.m3u", format: "m3u" },
   { key: "sony_playlist_backup", folder: "criczone6", url: "https://raw.githubusercontent.com/sportlive18/Sonyliv-Playlist-Autoupdate/main/sony.m3u", format: "m3u" },
   { key: "jtv2", folder: "criczone2", url: "https://cdn.jsdelivr.net/gh/sportlive18/jio-tv-auto-update-playlist@main/jtv2.json" },
-  { key: "sports_logos", folder: "criczonesony", url: "https://aryanstreams2.pages.dev/data/sports.json" }
+  { key: "sports_logos", folder: "criczone6", url: "https://aryanstreams2.pages.dev/data/sports.json" }
 ];
 
 const FOLDER_URLS = {
@@ -478,7 +478,7 @@ const FOLDER_URLS = {
   criczonebuzz: "https://criczone.pages.dev/criczonebuzz/",
   criczonefancode: "https://criczone.pages.dev/criczonefancode/",
   criczonelive: "https://criczone.pages.dev/criczonelive/",
-  criczonesony: "https://criczone.pages.dev/criczonesony/",
+  criczone6: "https://criczone.pages.dev/criczone6/",
   e: "https://criczone.pages.dev/e/",
   fancodeweb: "https://criczone.pages.dev/fancodeweb/",
   sony: "https://criczone.pages.dev/sony/"
@@ -744,7 +744,7 @@ async function handleText({ request, env, message }) {
   // Use only the two Sony source folders and always share the Sony page base URL.
   if (value === "sony") {
     await clearState(env.TELEGRAM_DB, chatId, userId);
-    return reply("📺 <b>SONY SPORTS DIRECTORY</b>\n\n<i>Explore all available Sony Sports channels in one place.</i>\n\n<blockquote>Tap the button below to open the complete directory. 🏏</blockquote>", buildChannelKeyboard([{ name: "📺 OPEN SONY DIRECTORY", page_url: "https://criczone.pages.dev/criczonesony/" }]), "HTML");
+    return reply("📺 <b>SONY SPORTS DIRECTORY</b>\n\n<i>Explore all available Sony Sports channels in one place.</i>\n\n<blockquote>Tap the button below to open the complete directory. 🏏</blockquote>", buildChannelKeyboard([{ name: "📺 OPEN SONY DIRECTORY", page_url: "https://criczone.pages.dev/criczone6/" }]), "HTML");
   }
 
   if (/^(?:fancode|fan code)\\s+web$/i.test(value)) {
@@ -912,7 +912,7 @@ async function handleText({ request, env, message }) {
             buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
             buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
           }
-          if (providerKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczonesony/" }]);
+          if (providerKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczone6/" }]);
           const message = "📺 <b>" + requestedProvider.name.toUpperCase() + " CHANNELS (" + list.length + ")</b>\n\n<i>Choose a channel button below to open it.</i>";
           return reply(message, { inline_keyboard: buttons }, "HTML");
         }
@@ -1008,7 +1008,7 @@ async function handleText({ request, env, message }) {
           buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
           buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
         }
-        if (selectedProviderKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczonesony/" }]);
+        if (selectedProviderKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczone6/" }]);
         const message = "📺 <b>" + selectedProvider.name.toUpperCase() + " CHANNELS (" + unique.length + ")</b>\n\n<i>Choose a channel button below to open it.</i>";
         return reply(message, { inline_keyboard: buttons }, "HTML");
       }
