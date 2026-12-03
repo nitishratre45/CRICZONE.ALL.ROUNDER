@@ -241,3 +241,7 @@ body{background-attachment:fixed}
   html{scroll-behavior:auto!important}
   .channel-card,.channel-icon,.channel-filter,.channel-search input,.video-shell,.info-card{transition:none!important}
 }
+
+
+/* User-requested: remove the large landing hero banner */
+.app>.container>.hero{display:none!important}
