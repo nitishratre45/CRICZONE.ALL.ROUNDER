@@ -553,3 +553,62 @@ body:after{
 @media(prefers-reduced-motion:reduce){
   body:after{animation:none!important}
 }
+
+
+/* CRICZONE2 — refined cinematic animated backdrop */
+body{
+  background-color:#070b13!important;
+  background-image:
+    radial-gradient(ellipse 62% 46% at 8% 0%,rgba(45,111,190,.2),transparent 72%),
+    radial-gradient(ellipse 48% 42% at 94% 18%,rgba(18,166,173,.13),transparent 70%),
+    radial-gradient(ellipse 55% 38% at 48% 100%,rgba(31,77,139,.13),transparent 72%),
+    linear-gradient(180deg,#080d17 0%,#091321 48%,#070b13 100%)!important;
+  background-attachment:fixed!important;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  opacity:.2;
+  background-image:
+    linear-gradient(rgba(139,180,218,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,180,218,.075) 1px,transparent 1px),
+    radial-gradient(circle at 1px 1px,rgba(112,206,220,.23) 1px,transparent 1.5px);
+  background-size:64px 64px,64px 64px,32px 32px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 95%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 95%);
+}
+body:after{
+  inset:-8vh -5vw!important;
+  opacity:.32!important;
+  background-image:
+    linear-gradient(90deg,transparent 0 16%,rgba(47,213,197,.7) 16% 25%,transparent 25% 100%),
+    linear-gradient(90deg,transparent 0 67%,rgba(68,158,224,.65) 67% 77%,transparent 77% 100%),
+    linear-gradient(90deg,transparent 0 8%,rgba(42,191,180,.6) 8% 18%,transparent 18% 100%),
+    linear-gradient(90deg,transparent 0 44%,rgba(57,157,213,.65) 44% 56%,transparent 56% 100%),
+    linear-gradient(90deg,transparent 0 78%,rgba(37,193,174,.6) 78% 89%,transparent 89% 100%),
+    linear-gradient(90deg,transparent 0 29%,rgba(51,175,196,.58) 29% 40%,transparent 40% 100%),
+    linear-gradient(90deg,transparent 0 12%,rgba(43,204,181,.58) 12% 21%,transparent 21% 100%),
+    linear-gradient(90deg,transparent 0 57%,rgba(58,166,205,.58) 57% 68%,transparent 68% 100%);
+  background-size:300px 2px,360px 1px,260px 1px,390px 2px,320px 1px,350px 1px,290px 2px,370px 1px!important;
+  background-repeat:repeat-y!important;
+  background-position:3% 8%,82% 16%,22% 31%,65% 40%,12% 54%,91% 65%,38% 77%,72% 89%!important;
+  filter:drop-shadow(0 0 7px rgba(31,203,185,.24))!important;
+  animation:czDashDrift 34s ease-in-out infinite alternate,czDashPulse 9s ease-in-out infinite!important;
+}
+@keyframes czDashPulse{0%,100%{opacity:.2}50%{opacity:.4}}
+.app>.container{position:relative;z-index:1}
+.app>.container>header.header{box-shadow:0 12px 36px rgba(0,0,0,.28),0 1px 0 rgba(105,183,228,.08)!important}
+.channels-header{position:relative}
+.channels-header:after{
+  content:"";display:block;position:absolute;left:0;bottom:-9px;width:100%;height:1px;
+  background:linear-gradient(90deg,rgba(77,160,220,.28),rgba(77,160,220,.04) 60%,transparent);
+}
+.channels-grid{position:relative}
+.channel-card{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.video-shell{box-shadow:0 22px 60px rgba(0,0,0,.48),0 0 0 1px rgba(57,183,196,.1),0 0 42px rgba(25,129,168,.1)!important}
+@media(max-width:700px){
+  body:before{opacity:.13}
+  body:after{opacity:.23!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:after{animation:none!important}
+}
