@@ -612,3 +612,61 @@ body:after{
 @media(prefers-reduced-motion:reduce){
   body:after{animation:none!important}
 }
+
+
+/* CRICZONE2 — visible, layered ambient motion for the full page background */
+.bg-glow{
+  position:fixed!important;display:block!important;z-index:-1!important;
+  width:clamp(320px,42vw,620px)!important;height:clamp(320px,42vw,620px)!important;
+  border-radius:50%!important;pointer-events:none!important;
+  filter:blur(88px)!important;opacity:.48!important;
+  will-change:transform,opacity!important;
+}
+.glow-one{
+  left:-19vw!important;top:4vh!important;right:auto!important;bottom:auto!important;
+  background:radial-gradient(circle,rgba(47,119,255,.48) 0%,rgba(37,105,213,.22) 34%,rgba(37,105,213,0) 70%)!important;
+  animation:czAuroraOne 19s ease-in-out infinite alternate!important;
+}
+.glow-two{
+  right:-18vw!important;bottom:-7vh!important;left:auto!important;top:auto!important;
+  background:radial-gradient(circle,rgba(20,205,190,.38) 0%,rgba(23,151,176,.2) 36%,rgba(23,151,176,0) 72%)!important;
+  animation:czAuroraTwo 23s ease-in-out infinite alternate!important;
+}
+.bg-glow:before{
+  content:"";position:absolute;inset:16%;border-radius:50%;
+  background:radial-gradient(circle,rgba(91,170,255,.2),transparent 68%);
+  filter:blur(36px);animation:czCorePulse 8s ease-in-out infinite alternate;
+}
+@keyframes czAuroraOne{
+  0%{transform:translate3d(0,0,0) scale(.82);opacity:.32}
+  50%{transform:translate3d(20vw,13vh,0) scale(1.14);opacity:.58}
+  100%{transform:translate3d(37vw,3vh,0) scale(.96);opacity:.38}
+}
+@keyframes czAuroraTwo{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:.3}
+  50%{transform:translate3d(-19vw,-16vh,0) scale(.84);opacity:.58}
+  100%{transform:translate3d(-38vw,-5vh,0) scale(1.16);opacity:.38}
+}
+@keyframes czCorePulse{
+  from{transform:scale(.78);opacity:.25}
+  to{transform:scale(1.22);opacity:.72}
+}
+body:before{
+  animation:czGridFloat 42s linear infinite!important;
+}
+@keyframes czGridFloat{
+  from{background-position:0 0,0 0,0 0}
+  to{background-position:64px 64px,-64px 64px,32px 32px}
+}
+body:after{
+  opacity:.38!important;
+  animation:czDashDrift 31s ease-in-out infinite alternate,czDashPulse 8s ease-in-out infinite!important;
+}
+@media(max-width:700px){
+  .bg-glow{width:360px!important;height:360px!important;filter:blur(78px)!important;opacity:.38!important}
+  .glow-one{left:-210px!important;top:10vh!important}
+  .glow-two{right:-210px!important;bottom:2vh!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .bg-glow,.bg-glow:before,body:before,body:after{animation:none!important}
+}
