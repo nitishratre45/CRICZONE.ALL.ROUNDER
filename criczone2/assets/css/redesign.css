@@ -245,3 +245,57 @@ body{background-attachment:fixed}
 
 /* User-requested: remove the large landing hero banner */
 .app>.container>.hero{display:none!important}
+
+
+/* CRICZONE2 — premium compact navbar */
+.app>.container>header.header{
+  position:sticky!important;top:0!important;z-index:500!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-height:76px!important;height:auto!important;margin:0 0 18px!important;
+  padding:11px clamp(15px,2.2vw,28px)!important;
+  border:1px solid rgba(126,235,169,.2)!important;border-top:0!important;border-radius:0 0 17px 17px!important;
+  background:linear-gradient(105deg,rgba(12,48,31,.97),rgba(8,35,25,.96) 55%,rgba(7,27,22,.97))!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055)!important;
+  backdrop-filter:blur(20px) saturate(1.25)!important;-webkit-backdrop-filter:blur(20px) saturate(1.25)!important;
+  transition:box-shadow .25s ease,border-color .25s ease,background .25s ease!important;
+}
+.app>.container>header.header:before{
+  content:"";position:absolute;z-index:-1;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(101,238,157,.7),rgba(101,238,157,.12),transparent);
+}
+.app>.container>header.header .brand{min-width:0;gap:14px!important;align-items:center!important;text-decoration:none!important}
+.app>.container>header.header .brand-logo{
+  position:relative;flex:0 0 47px!important;width:47px!important;height:47px!important;
+  border:1px solid rgba(168,255,197,.48)!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#26965d 0%,#12623d 58%,#0c472d 100%)!important;
+  box-shadow:0 0 0 4px rgba(70,220,132,.07),0 7px 20px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  font-size:21px!important;transition:transform .25s cubic-bezier(.2,.75,.25,1),box-shadow .25s ease!important;
+}
+.app>.container>header.header .brand:hover .brand-logo{transform:translateY(-2px) rotate(-4deg)!important;box-shadow:0 0 0 5px rgba(70,220,132,.1),0 10px 25px rgba(0,0,0,.3)!important}
+.app>.container>header.header .brand-text{display:flex!important;flex-direction:column!important;gap:2px!important}
+.app>.container>header.header .brand-name{color:#f4fff7!important;font-size:19px!important;line-height:1.1!important;font-weight:900!important;letter-spacing:-.65px!important}
+.app>.container>header.header .brand-sub{margin:2px 0 0!important;color:#a8d8b8!important;font-size:9px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:1.55px!important}
+.app>.container>header.header .header-right{display:flex!important;align-items:center!important;gap:12px!important}
+.app>.container>header.header .theme-toggle{
+  width:42px!important;height:42px!important;min-width:42px!important;display:grid!important;place-items:center!important;padding:0!important;
+  border:1px solid rgba(154,229,179,.24)!important;border-radius:13px!important;background:rgba(255,255,255,.055)!important;color:#e5ffed!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;transition:transform .2s ease,background .2s ease,border-color .2s ease!important;
+}
+.app>.container>header.header .theme-toggle:hover{transform:translateY(-2px)!important;background:rgba(83,205,127,.15)!important;border-color:rgba(139,255,184,.5)!important}
+.app>.container>header.header .live-status{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;min-height:40px!important;padding:0 15px!important;
+  border:1px solid rgba(95,222,144,.2)!important;border-radius:999px!important;background:linear-gradient(110deg,rgba(41,143,82,.2),rgba(18,91,55,.13))!important;
+  color:#d7ffe3!important;font-size:11px!important;font-weight:850!important;letter-spacing:.15px!important;white-space:nowrap!important;
+}
+.app>.container>header.header .live-status-dot{width:8px!important;height:8px!important;flex:0 0 8px!important;background:#7dffae!important;box-shadow:0 0 0 4px rgba(125,255,174,.1),0 0 13px rgba(125,255,174,.75)!important}
+@media(max-width:600px){
+  .app>.container>header.header{min-height:65px!important;margin-bottom:14px!important;padding:9px 12px!important;border-radius:0 0 14px 14px!important}
+  .app>.container>header.header .brand{gap:10px!important}
+  .app>.container>header.header .brand-logo{flex-basis:41px!important;width:41px!important;height:41px!important;border-radius:12px!important;font-size:18px!important}
+  .app>.container>header.header .brand-name{font-size:16px!important}
+  .app>.container>header.header .brand-sub{font-size:8px!important;letter-spacing:1.1px!important}
+  .app>.container>header.header .header-right{gap:8px!important}
+  .app>.container>header.header .theme-toggle{width:37px!important;height:37px!important;min-width:37px!important;border-radius:11px!important}
+  .app>.container>header.header .live-status{min-height:35px!important;padding:0 10px!important;gap:7px!important;font-size:9px!important}
+}
+@media(max-width:360px){.app>.container>header.header .brand-sub{letter-spacing:.7px!important}.app>.container>header.header .live-status{padding:0 8px!important;font-size:8px!important}}
