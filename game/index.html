@@ -106,6 +106,29 @@ button{font:inherit;touch-action:manipulation}
 @media(max-height:700px){.flying-target{width:clamp(68px,18vw,90px);border-width:4px}}
 @media(prefers-reduced-motion:reduce){.flying-target{animation-duration:3s}}
 
+
+/* Targets fall from top; punch glove launches from bottom to touch point */
+.flying-target{top:-130px;bottom:auto;animation-name:photo-fall}
+@keyframes photo-fall{
+  0%{transform:translate3d(0,0,0) rotate(-14deg) scale(.78);opacity:0}
+  9%{opacity:1;transform:translate3d(calc(var(--drift)*.08),0,0) rotate(0deg) scale(1)}
+  48%{transform:translate3d(calc(var(--drift)*.55),48vh,0) rotate(12deg) scale(1.06)}
+  78%{opacity:1;transform:translate3d(var(--drift),88vh,0) rotate(-9deg) scale(.96)}
+  100%{transform:translate3d(calc(var(--drift)*1.12),120vh,0) rotate(17deg) scale(.82);opacity:0}
+}
+.puncher{position:absolute;z-index:9;left:50%;top:50%;width:clamp(68px,19vw,104px);height:clamp(68px,19vw,104px);display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate(-50%,115px) scale(.45) rotate(-24deg);filter:drop-shadow(0 9px 7px #0009);will-change:transform,opacity}
+.puncher span{display:block;font-size:clamp(64px,18vw,98px);line-height:1;text-shadow:0 4px 0 #8d1421}
+.puncher.swing{animation:glove-from-bottom .34s cubic-bezier(.16,.82,.25,1) forwards}
+@keyframes glove-from-bottom{
+  0%{opacity:0;transform:translate(-50%,125px) scale(.48) rotate(-28deg)}
+  28%{opacity:1;transform:translate(-50%,30px) scale(1.18) rotate(16deg)}
+  58%{opacity:1;transform:translate(-50%,-50%) scale(1.06) rotate(-7deg)}
+  78%{opacity:1;transform:translate(-50%,-50%) scale(.94) rotate(3deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.82) rotate(0deg)}
+}
+.hit-text{z-index:10}
+@media(max-height:700px){.puncher{width:70px;height:70px}.puncher span{font-size:66px}}
+
 </style>
 </head>
 <body>
@@ -121,7 +144,7 @@ button{font:inherit;touch-action:manipulation}
     <div class="rope red"></div><div class="rope white"></div><div class="rope blue"></div>
     <div class="targets-layer" id="targetsLayer" aria-label="Flying Gautam Gambhir photo targets"></div>
     <div class="hit-text" id="hitText">OOF!</div>
-    <div class="glove" id="glove" aria-hidden="true">🥊</div>
+    <div class="puncher" id="glove" aria-hidden="true"><span>🥊</span></div>
   </section>
   <section class="controls">
     <button class="punch-btn" id="punch" type="button">🥊 PUNCH NOW</button>
@@ -182,8 +205,8 @@ button{font:inherit;touch-action:manipulation}
  function saveName(){const input=$('playerNameInput'),value=input.value.trim().replace(/\s+/g,' ');if(!value){input.focus();input.setCustomValidity('Please enter your player name');input.reportValidity();return}input.setCustomValidity('');playerName=value.slice(0,18);try{localStorage.setItem(NAME_KEY,playerName)}catch(e){}showWelcome()}
  try{playerName=localStorage.getItem(NAME_KEY)||'';best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}
  if(playerName){showWelcome()}else{showNameStep()}
- function spawnPhoto(){if(!started||!layer)return;const el=document.createElement('button');el.type='button';el.className='flying-target';el.setAttribute('aria-label','Punch Gautam Gambhir photo');const img=document.createElement('img');img.alt='Gautam Gambhir';img.draggable=false;img.src=photos[spawnCount++%photos.length];img.onerror=()=>{img.src=photos[0]};el.append(img);const x=5+Math.random()*72,drift=(Math.random()-.5)*100;el.style.setProperty('--start-x',x+'%');el.style.setProperty('--drift',drift+'px');el.style.setProperty('--flight-time',(1.75+Math.random()*.85)+'s');el.style.left=x+'%';el.addEventListener('pointerdown',e=>{e.preventDefault();landPunch(el)});layer.append(el);el.addEventListener('animationend',e=>{if(e.animationName==='photo-flight')el.remove()});}
- function landPunch(el){if(!started||!el||el.classList.contains('hit'))return;score++;scoreEl.textContent=score;el.classList.add('hit');if(navigator.vibrate)navigator.vibrate(22);const hit=$('hitText'),glove=$('glove');hit.classList.remove('show');glove.classList.remove('swing');void hit.offsetWidth;hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.style.left=Math.min(82,Math.max(18,parseFloat(el.style.left)||50))+'%';hit.classList.add('show');glove.classList.add('swing');setTimeout(()=>el.remove(),240);setTimeout(()=>glove.classList.remove('swing'),280)}
+ function spawnPhoto(){if(!started||!layer)return;const el=document.createElement('button');el.type='button';el.className='flying-target';el.setAttribute('aria-label','Punch Gautam Gambhir photo');const img=document.createElement('img');img.alt='Gautam Gambhir';img.draggable=false;img.src=photos[spawnCount++%photos.length];img.onerror=()=>{img.src=photos[0]};el.append(img);const x=5+Math.random()*72,drift=(Math.random()-.5)*100;el.style.setProperty('--start-x',x+'%');el.style.setProperty('--drift',drift+'px');el.style.setProperty('--flight-time',(1.75+Math.random()*.85)+'s');el.style.left=x+'%';el.addEventListener('pointerdown',e=>{e.preventDefault();landPunch(el,e)});layer.append(el);el.addEventListener('animationend',e=>{if(e.animationName==='photo-flight')el.remove()});}
+ function landPunch(el,event){if(!started||!el||el.classList.contains('hit'))return;score++;scoreEl.textContent=score;el.classList.add('hit');if(navigator.vibrate)navigator.vibrate(22);const hit=$('hitText'),glove=$('glove'),arena=$('targetsLayer').getBoundingClientRect();const photo=el.getBoundingClientRect();const px=event?event.clientX:photo.left+photo.width/2;const py=event?event.clientY:photo.top+photo.height/2;const x=Math.max(12,Math.min(arena.width-12,px-arena.left));const y=Math.max(20,Math.min(arena.height-20,py-arena.top));glove.style.left=x+'px';glove.style.top=y+'px';hit.classList.remove('show');glove.classList.remove('swing');void glove.offsetWidth;void hit.offsetWidth;hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.style.left=x+'px';hit.style.top=Math.max(30,y-48)+'px';hit.classList.add('show');glove.classList.add('swing');setTimeout(()=>el.remove(),240);setTimeout(()=>glove.classList.remove('swing'),360)}
  function begin(){if(!playerName){showNameStep();return}score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');layer.replaceChildren();clearInterval(interval);clearInterval(spawner);spawnCount=0;spawnPhoto();setTimeout(spawnPhoto,300);spawner=setInterval(spawnPhoto,620);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
  function finish(){started=false;clearInterval(interval);clearInterval(spawner);$('finalScore').textContent=score;const isBest=score>best;$('bestLine').textContent=isBest?'🏆 NEW PERSONAL BEST!':('Personal best: '+best);if(isBest){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}if(score>0){const board=readBoard();board.push({name:playerName,score,time:Date.now()});board.sort((a,b)=>b.score-a.score||a.time-b.time);writeBoard(board.slice(0,50))}renderBoard('resultLeaderList');renderBoard('leaderList');endOverlay.classList.remove('hidden')}
  function punchRandom(){if(!started)return;const targets=[...layer.querySelectorAll('.flying-target:not(.hit)')];if(!targets.length){spawnPhoto();return}landPunch(targets[Math.floor(Math.random()*targets.length)])}
