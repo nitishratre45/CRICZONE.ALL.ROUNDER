@@ -210,3 +210,8 @@
 .guide-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .guide-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #a9771c}
 @media(max-width:480px){.reward-guide{padding:18px 13px;border-radius:18px}.reward-guide-head{margin-bottom:17px}.reward-guide-steps{gap:8px}.reward-guide-steps li{grid-template-columns:35px minmax(0,1fr);gap:10px;padding:11px}.guide-number{width:34px;height:34px;border-radius:10px;font-size:10px}.reward-guide-steps strong{font-size:10px;line-height:1.45}.reward-guide-steps p{font-size:10px}.reward-guide-note{padding:11px}.reward-guide-note p{font-size:9px}}
+
+
+/* Compact green verified badge beside leaderboard names */
+.top-player-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.top-player-name .verified-badge{display:inline-flex;align-items:center;width:max-content;padding:3px 6px;border:1px solid #48d59766;border-radius:99px;background:#18a96b20;color:#73efb0;font-size:7px;font-weight:1000;letter-spacing:.45px;line-height:1.25;white-space:nowrap}
