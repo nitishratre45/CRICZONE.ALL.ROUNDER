@@ -228,3 +228,20 @@ button{font:inherit;touch-action:manipulation}
 #time{color:#fff}
 #time.urgent{color:#ff6574;text-shadow:0 0 18px #ff334f88}
 @media(max-width:420px){.arena{min-height:clamp(300px,48vh,520px)}.flying-target{width:clamp(72px,21vw,92px)}}
+
+
+/* Fruit Ninja arc: targets launch from below, rise, then fall back down */
+.flying-target{
+  top:auto!important;
+  bottom:-125px!important;
+  animation:fruit-arc var(--flight-time,2.6s) cubic-bezier(.22,.68,.28,1) forwards!important;
+  animation-fill-mode:forwards!important;
+}
+@keyframes fruit-arc{
+  0%{transform:translate3d(0,0,0) rotate(-18deg) scale(.72);opacity:0}
+  9%{opacity:1;transform:translate3d(calc(var(--drift)*.08),-12vh,0) rotate(-7deg) scale(1)}
+  42%{transform:translate3d(calc(var(--drift)*.48),-67vh,0) rotate(13deg) scale(1.08);opacity:1}
+  58%{transform:translate3d(calc(var(--drift)*.68),-70vh,0) rotate(19deg) scale(1.04);opacity:1}
+  100%{transform:translate3d(var(--drift),8vh,0) rotate(32deg) scale(.82);opacity:0}
+}
+.flying-target.hit{animation:photo-hit .24s ease-out forwards!important}
