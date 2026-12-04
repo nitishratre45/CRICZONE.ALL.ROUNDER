@@ -168,9 +168,9 @@ button{font:inherit;touch-action:manipulation}
       <button class="sub-btn" id="changeName" type="button">CHANGE PLAYER NAME</button>
     </section>
     <section class="leaderboard">
-      <div class="leader-title">🏆 DEVICE LEADERBOARD <small>TOP 10</small></div>
+      <div class="leader-title">🏆 GLOBAL LEADERBOARD <small>TOP 10</small></div>
       <ol id="leaderList" class="leader-list"><li class="empty-board">No scores yet — play the first round!</li></ol>
-      <p class="board-note">Scores saved only on this device/browser.</p>
+      <p class="board-note">Global rankings sync across players and devices.</p>
     </section>
   </div>
 </div>
@@ -180,7 +180,7 @@ button{font:inherit;touch-action:manipulation}
     <div class="result" id="finalScore">0</div>
     <p>Total punches landed</p>
     <p id="bestLine"></p>
-    <div class="leaderboard result-board"><div class="leader-title">🏆 LEADERBOARD <small>TOP 10</small></div><ol id="resultLeaderList" class="leader-list"></ol></div>
+    <div class="leaderboard result-board"><div class="leader-title">🏆 GLOBAL LEADERBOARD <small>TOP 10</small></div><ol id="resultLeaderList" class="leader-list"></ol></div>
     <button class="start-btn" id="again">PLAY AGAIN</button>
     <button class="sub-btn" id="resultName" type="button">CHANGE PLAYER NAME</button>
   </div>
@@ -189,21 +189,22 @@ button{font:inherit;touch-action:manipulation}
 (()=> {
  const $=id=>document.getElementById(id);
  const scoreEl=$('score'),timeEl=$('time'),bar=$('bar'),overlay=$('overlay'),endOverlay=$('endOverlay'),layer=$('targetsLayer');
- const NAME_KEY='gambhirPunchPlayerName',BOARD_KEY='gambhirPunchLeaderboard';
+ const NAME_KEY='gambhirPunchPlayerName',PLAYER_ID_KEY='gambhirPunchPlayerId',API_BASE='https://punch-global-leaderboard.nitishratre4518.workers.dev';
  const photos=[
   'https://prsindia.org/files/mptrack/profile_image/17-lok-sabha/170292.jpg',
   'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir1.jpg',
   'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir_3.jpg',
   'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir.jpg'
  ];
- let score=0,remaining=60,started=false,interval=null,spawner=null,best=0,playerName='',spawnCount=0;
+ let score=0,remaining=60,started=false,interval=null,spawner=null,best=0,playerName='',playerId='',spawnCount=0;
  const readBoard=()=>{try{const v=JSON.parse(localStorage.getItem(BOARD_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
  const writeBoard=v=>{try{localStorage.setItem(BOARD_KEY,JSON.stringify(v))}catch(e){}};
- function renderBoard(id){const list=$(id);if(!list)return;list.replaceChildren();const rows=readBoard().sort((a,b)=>b.score-a.score||a.time-b.time).slice(0,10);if(!rows.length){const li=document.createElement('li');li.className='empty-board';li.textContent='No scores yet — play the first round!';list.append(li);return}rows.forEach((row,i)=>{const li=document.createElement('li'),rank=document.createElement('span'),name=document.createElement('span'),points=document.createElement('span');rank.className='rank';rank.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));name.className='player';name.textContent=row.name||'Player';points.className='points';points.textContent=String(row.score)+' punches';li.append(rank,name,points);list.append(li)})}
+ async function renderBoard(id){const list=$(id);if(!list)return;list.replaceChildren();const loading=document.createElement('li');loading.className='empty-board';loading.textContent='Loading global rankings…';list.append(loading);try{const response=await fetch(API_BASE+'/api/leaderboard?limit=10',{cache:'no-store'});if(!response.ok)throw new Error('Leaderboard request failed');const data=await response.json();const rows=Array.isArray(data.leaderboard)?data.leaderboard:[];list.replaceChildren();if(!rows.length){const li=document.createElement('li');li.className='empty-board';li.textContent='No global scores yet — be the first! 🏆';list.append(li);return}rows.forEach((row,i)=>{const li=document.createElement('li'),rank=document.createElement('span'),name=document.createElement('span'),points=document.createElement('span');rank.className='rank';rank.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));name.className='player';name.textContent=row.name||'Player';points.className='points';points.textContent=String(row.score)+' punches';li.append(rank,name,points);list.append(li)})}catch(error){list.replaceChildren();const li=document.createElement('li');li.className='empty-board';li.textContent='Global leaderboard is temporarily unavailable.';list.append(li)}}
+ async function submitGlobalScore(){if(!playerId||!playerName||score<1)return;try{const response=await fetch(API_BASE+'/api/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({playerId,name:playerName,score})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Score upload failed');if(data.rank)$ ('bestLine').textContent+=' · Global rank #'+data.rank;await Promise.all([renderBoard('resultLeaderList'),renderBoard('leaderList')])}catch(error){$('bestLine').textContent+=' · Global score sync failed; try again later.'}}
  function showNameStep(){ $('nameStep').classList.remove('hidden');$('welcomeStep').classList.add('hidden');$('playerNameInput').value=playerName;setTimeout(()=>$('playerNameInput').focus(),100)}
  function showWelcome(){ $('nameStep').classList.add('hidden');$('welcomeStep').classList.remove('hidden');$('welcomeName').textContent=playerName;$('playerTag').textContent=playerName.toUpperCase();renderBoard('leaderList') }
  function saveName(){const input=$('playerNameInput'),value=input.value.trim().replace(/\s+/g,' ');if(!value){input.focus();input.setCustomValidity('Please enter your player name');input.reportValidity();return}input.setCustomValidity('');playerName=value.slice(0,18);try{localStorage.setItem(NAME_KEY,playerName)}catch(e){}showWelcome()}
- try{playerName=localStorage.getItem(NAME_KEY)||'';best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}
+ try{playerName=localStorage.getItem(NAME_KEY)||'';playerId=localStorage.getItem(PLAYER_ID_KEY)||'';best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}\n if(!playerId){playerId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem(PLAYER_ID_KEY,playerId)}catch(e){}}
  if(playerName){showWelcome()}else{showNameStep()}
  function spawnPhoto(){if(!started||!layer)return;const el=document.createElement('div');el.className='flying-target';el.setAttribute('aria-label','Gautam Gambhir photo target');const img=document.createElement('img');img.alt='Gautam Gambhir';img.draggable=false;img.src=photos[spawnCount++%photos.length];img.onerror=()=>{img.onerror=null;img.src=photos[0]};el.append(img);const x=3+Math.random()*78,drift=(Math.random()-.5)*110;el.style.setProperty('--start-x',x+'%');el.style.setProperty('--drift',drift+'px');el.style.setProperty('--flight-time',(2.45+Math.random()*.9)+'s');el.style.left=x+'%';layer.append(el);el.addEventListener('animationend',e=>{if(e.animationName==='photo-fall')el.remove()});}
  function spawnBurst(){if(!started)return;const amount=5+Math.floor(Math.random()*2);for(let i=0;i<amount;i++)setTimeout(spawnPhoto,i*85);}
@@ -214,7 +215,7 @@ button{font:inherit;touch-action:manipulation}
  $('arena').addEventListener('pointermove',e=>{if(!started||!e.buttons)return;const now=performance.now();if(now-lastSwipePunch<95)return;lastSwipePunch=now;punchAt(e.clientX,e.clientY)});
  function landPunch(el,event){if(!started||!el||el.classList.contains('hit'))return;score++;scoreEl.textContent=score;el.classList.add('hit');if(navigator.vibrate)navigator.vibrate(22);const hit=$('hitText'),glove=$('glove'),arena=$('targetsLayer').getBoundingClientRect();const photo=el.getBoundingClientRect();const px=event?event.clientX:photo.left+photo.width/2;const py=event?event.clientY:photo.top+photo.height/2;const x=Math.max(12,Math.min(arena.width-12,px-arena.left));const y=Math.max(20,Math.min(arena.height-20,py-arena.top));glove.style.left=x+'px';glove.style.top=y+'px';hit.classList.remove('show');glove.classList.remove('swing');void glove.offsetWidth;void hit.offsetWidth;hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.style.left=x+'px';hit.style.top=Math.max(30,y-48)+'px';hit.classList.add('show');glove.classList.add('swing');setTimeout(()=>el.remove(),240);setTimeout(()=>glove.classList.remove('swing'),360)}
  function begin(){if(!playerName){showNameStep();return}score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');layer.replaceChildren();clearInterval(interval);clearInterval(spawner);spawnCount=0;spawnBurst();spawner=setInterval(spawnBurst,1050);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
- function finish(){started=false;clearInterval(interval);clearInterval(spawner);$('finalScore').textContent=score;const isBest=score>best;$('bestLine').textContent=isBest?'🏆 NEW PERSONAL BEST!':('Personal best: '+best);if(isBest){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}if(score>0){const board=readBoard();board.push({name:playerName,score,time:Date.now()});board.sort((a,b)=>b.score-a.score||a.time-b.time);writeBoard(board.slice(0,50))}renderBoard('resultLeaderList');renderBoard('leaderList');endOverlay.classList.remove('hidden')}
+ function finish(){started=false;clearInterval(interval);clearInterval(spawner);$('finalScore').textContent=score;const isBest=score>best;$('bestLine').textContent=isBest?'🏆 NEW PERSONAL BEST!':('Personal best: '+best);if(isBest){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}renderBoard('resultLeaderList');renderBoard('leaderList');endOverlay.classList.remove('hidden');if(score>0)submitGlobalScore()}
  $('saveName').addEventListener('click',saveName);$('playerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});$('start').addEventListener('click',begin);$('again').addEventListener('click',begin);$('changeName').addEventListener('click',()=>showNameStep());$('resultName').addEventListener('click',()=>{endOverlay.classList.add('hidden');overlay.classList.remove('hidden');showNameStep()});$('punch').addEventListener('pointerdown',e=>{e.preventDefault();punchRandom()});document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();punchRandom()}});
 })();
 </script>
