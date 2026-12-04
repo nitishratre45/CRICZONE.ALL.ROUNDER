@@ -127,3 +127,7 @@ button{font:inherit;touch-action:manipulation}
 @media(min-width:760px){.app{width:min(100%,1180px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.8fr);grid-template-rows:auto auto auto minmax(440px,1fr) auto auto;column-gap:clamp(24px,4vw,58px);align-items:center}.topline{grid-column:1/-1}.stats,.progress{grid-column:2;width:100%;max-width:none}.arena{grid-column:1;grid-row:2/6;min-height:clamp(440px,68vh,720px);max-height:760px}.controls{grid-column:2;grid-row:4;align-self:end;width:100%;max-width:none}.credit{grid-column:2;grid-row:5}.stat strong{font-size:44px}}
 @media(max-width:759px){.app{width:100%;min-height:100svh}.arena{min-height:clamp(300px,48svh,620px);flex:1}.top-actions{gap:7px}.board-link{font-size:9px;padding:7px 9px}.tag{font-size:9px}.punch-btn{padding:16px}}
 @media(max-height:650px) and (max-width:759px){.app{gap:8px;padding-top:9px}.arena{min-height:250px}.stat{padding:7px}.stat strong{font-size:26px}.punch-btn{padding:11px}.panel{max-height:96svh;padding:18px}.leader-list{max-height:105px}}
+
+/* Harder challenge: smaller targets and faster movement; difficulty ramps every 20 seconds */
+.flying-target{width:clamp(62px,17vw,88px);border-width:4px;}
+@media(max-height:700px){.flying-target{width:clamp(58px,15vw,78px);}}
