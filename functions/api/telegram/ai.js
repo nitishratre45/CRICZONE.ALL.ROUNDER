@@ -673,10 +673,30 @@ async function handleText({ request, env, message }) {
   const userText = String(message.text || "").trim();
   if (!userId || !userText || (message.from?.is_bot && !message.sender_chat) || message.chat.type === "private") return;
 
-  await ensureTable(env.TELEGRAM_DB);
   const value = normalize(userText);
-  const memory = await loadBotMemory(request);
   const reply = (text, replyMarkup, parseMode) => send(env, chatId, text, message.message_id, replyMarkup, parseMode);
+  const command = userText.split(/\\s+/)[0].toLowerCase().replace(/@\\w+$/, "");
+
+  // Health/help commands must work even if the optional conversation-state D1 table is unavailable.
+  if (/^\\/(?:start|ping)(?:@\\w+)?$/i.test(userText)) {
+    return reply("🟢 <b>CRICZONE BOT IS ONLINE</b>\\n\\n<i>What would you like to find?</i>\\n\\n• Send a team matchup\\n• Send a broadcaster name\\n• Send a channel name\\n\\n<blockquote>Example: <code>India vs New Zealand</code></blockquote>", undefined, "HTML");
+  }
+  if (/^\\/help(?:@\\w+)?$/i.test(userText)) {
+    return reply("📖 <b>CRICZONE HELP</b>\\n\\n🏏 <b>Match:</b> <code>India vs New Zealand</code>\\n📺 <b>Broadcaster:</b> <code>Sony Sports</code>\\n🔎 <b>Channel:</b> <code>Sony Sports Ten 1 HD</code>", undefined, "HTML");
+  }
+  if (/^\\/(?:users|userstats|exportusers|broadcast|cancelbroadcast)(?:@\\w+)?(?:\\s|$)/i.test(userText)) {
+    return reply("🔐 Admin commands are available in the bot's private chat. Open @CRICZONE_ADMIN_BOT and send the command there.");
+  }
+
+  // Conversation state is needed for multi-step searches, but a D1 failure must not silence the bot.
+  try {
+    if (!env.TELEGRAM_DB) throw new Error("TELEGRAM_DB binding is missing");
+    await ensureTable(env.TELEGRAM_DB);
+  } catch (error) {
+    console.error("CRICZONE group conversation table unavailable", error);
+    return reply("⚠️ <b>CRICZONE search is temporarily unavailable.</b>\\n\\nThe bot is online, but its conversation database is not responding. Please try again shortly.", undefined, "HTML");
+  }
+  const memory = await loadBotMemory(request);
 
   // Respond warmly to gratitude without loading channel feeds or changing conversation state.
   const gratitude = /^(?:thanks?|thank\s*u|thank\s+you|thankyou|thanku|thnks|thx|ty|many\s+thanks|thanks\s+a\s+lot|thank\s+you\s+so\s+much|thankyou\s+so\s+much|shukriya|dhanyawad)(?:\s+(?:so\s+much|a\s+lot|bro|bhai|dear|❤️+|🙏+))*[.!\s❤️🙏😊]*$/i;
@@ -1064,8 +1084,8 @@ export async function onRequestPost({ request, env }) {
   if (!secret || request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== secret) {
     return json({ ok: false, error: "Unauthorized webhook request" }, 401);
   }
-  if (!env.BOT_TOKEN || !env.TELEGRAM_DB) {
-    return json({ ok: false, error: "BOT_TOKEN or TELEGRAM_DB binding missing" }, 503);
+  if (!env.BOT_TOKEN) {
+    return json({ ok: false, error: "BOT_TOKEN binding missing" }, 503);
   }
   let update;
   try { update = await request.json(); } catch { return json({ ok: false, error: "Invalid JSON" }, 400); }
