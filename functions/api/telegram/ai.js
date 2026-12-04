@@ -294,10 +294,10 @@ async function handlePrivateMessage({ env, message }) {
       const countRow = await env.TELEGRAM_DB.prepare('SELECT COUNT(*) AS total FROM telegram_broadcast_users').first();
       const count = Number(countRow?.total || 0);
       if (command === '/exportusers') {
-        const result = await env.TELEGRAM_DB.prepare(
+        const dbResult = await env.TELEGRAM_DB.prepare(
           'SELECT user_id,first_name,last_name,username,started_at,last_seen_at,active FROM telegram_broadcast_users ORDER BY last_seen_at DESC'
         ).all();
-        const rows = result.results || [];
+        const rows = dbResult.results || [];
         if (!rows.length) {
           await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '📭 No registered users found in Telegram D1.' });
           return;
