@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11182d">
+<title>Gambhir Punch Challenge | CRICZONE</title>
+<style>
+:root{--gold:#ffd34e;--red:#f3263c;--blue:#2769ff;--ink:#10172d;--muted:#aeb7ca}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#10172d;color:#fff}body{min-height:100svh;display:flex;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 8%,#51515a 0,#282d42 38%,#10172d 80%)}
+.app{width:min(100%,560px);min-height:100svh;display:flex;flex-direction:column;padding:16px 16px max(18px,env(safe-area-inset-bottom));gap:14px}
+.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:2.4px;color:var(--gold);font-weight:900}.tag{font-size:10px;color:#aab2c5;letter-spacing:1.4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{border:2px solid var(--gold);border-radius:15px;background:#151c31;padding:8px 12px;text-align:center;box-shadow:0 5px 18px #0003}.stat small{display:block;color:var(--gold);font-weight:900;font-size:11px;letter-spacing:1.5px}.stat strong{font-size:34px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}.progress{height:9px;border-radius:99px;background:#727887;overflow:hidden}.progress>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb72c,#ffe16a);transition:width .15s linear}
+.arena{position:relative;flex:1;min-height:390px;max-height:680px;border:10px solid #d6d9e1;border-top:0;border-bottom:0;background:linear-gradient(180deg,#30364f,#1b2340);box-shadow:inset 0 0 45px #0005;display:flex;align-items:center;justify-content:center;margin:0 3px;overflow:hidden}
+.rope{position:absolute;left:-5px;right:-5px;height:9px;border-radius:20px;z-index:1;box-shadow:0 2px 4px #0005}.rope.red{top:22%;background:#ed293d}.rope.white{top:50%;background:#f5f5f2}.rope.blue{top:78%;background:#286aff}
+.corner{position:absolute;top:21%;width:25px;height:36px;border-radius:4px}.corner.left{left:-10px;background:#ed293d}.corner.right{right:-10px;background:#286aff}
+.target-wrap{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateY(-4px);transition:transform .08s}
+.target{width:clamp(150px,42vw,205px);aspect-ratio:1;border-radius:50%;border:8px solid var(--gold);background:#e7e9ed;overflow:hidden;box-shadow:0 10px 30px #0007,0 0 0 5px #ffffff12;display:grid;place-items:center;transition:transform .09s,border-color .1s}
+.target img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}.target.hit{transform:scale(.91) rotate(-5deg);border-color:#ff5b68;filter:saturate(1.2)}
+.nameplate{background:#11182dce;border:1px solid #ffffff24;border-radius:99px;padding:6px 14px;font-size:11px;letter-spacing:1.5px;font-weight:900;color:#fff}
+.hit-text{position:absolute;z-index:6;top:28%;left:50%;transform:translate(-50%,-50%) scale(.5);font-size:clamp(30px,9vw,48px);font-weight:1000;color:#ffe05b;-webkit-text-stroke:2px #18203a;text-shadow:4px 5px 0 #0008;opacity:0;pointer-events:none;white-space:nowrap}
+.hit-text.show{animation:pop .55s ease-out}@keyframes pop{0%{opacity:0;transform:translate(-50%,-20%) scale(.4) rotate(-12deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(5deg)}100%{opacity:0;transform:translate(-50%,-100%) scale(.85) rotate(-7deg)}}
+.glove{position:absolute;z-index:5;bottom:13%;left:7%;font-size:clamp(64px,18vw,100px);filter:drop-shadow(0 8px 5px #0007);transform:rotate(-18deg);pointer-events:none}.glove.swing{animation:swing .24s ease-out}@keyframes swing{0%{transform:translate(0,0) rotate(-18deg)}55%{transform:translate(90px,-100px) rotate(22deg) scale(1.15)}100%{transform:translate(0,0) rotate(-18deg)}}
+.controls{display:flex;flex-direction:column;align-items:center;gap:10px}.punch-btn{width:100%;border:0;border-radius:18px;padding:18px 20px;background:linear-gradient(180deg,#ff4251,#d91532);color:#fff;font-size:20px;font-weight:1000;letter-spacing:1.5px;box-shadow:0 7px 0 #941327,0 12px 24px #0005;touch-action:manipulation;cursor:pointer}.punch-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #941327,0 6px 14px #0005}.hint{color:#aeb7ca;font-size:11px;text-align:center}
+.overlay{position:fixed;inset:0;background:#080d1be8;z-index:20;display:grid;place-items:center;padding:24px;backdrop-filter:blur(8px)}.panel{width:min(100%,380px);border:1px solid #ffffff25;border-radius:24px;padding:28px 22px;text-align:center;background:linear-gradient(150deg,#30364d,#151c32);box-shadow:0 20px 70px #0009}.panel .eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:900}.panel h1{font-size:34px;line-height:1.05;margin:10px 0}.panel p{color:#c0c7d6;font-size:14px;line-height:1.5}.start-btn{margin-top:12px;width:100%;border:0;border-radius:14px;padding:15px;background:var(--gold);color:#171b2c;font-size:16px;font-weight:1000;cursor:pointer}.result{font-size:52px;font-weight:1000;color:var(--gold);margin:8px}
+.hidden{display:none!important}.credit{font-size:9px;color:#818ba2;text-align:center}.credit a{color:#aeb7ca}
+@media(min-height:850px){.app{padding-top:22px}.arena{min-height:480px}}
+@media(max-height:690px){.app{gap:9px;padding-top:10px}.arena{min-height:300px}.target{width:145px}.glove{bottom:8%}.punch-btn{padding:13px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topline"><div class="brand">CRICZONE ARCADE</div><div class="tag">PUNCH CHALLENGE · 60 SEC</div></div>
+  <section class="stats" aria-label="Game statistics">
+    <div class="stat"><small>PUNCHES</small><strong id="score">0</strong></div>
+    <div class="stat"><small>TIME LEFT</small><strong id="time">60</strong></div>
+  </section>
+  <div class="progress" aria-label="Time remaining"><i id="bar"></i></div>
+  <section class="arena" aria-label="Boxing ring">
+    <div class="corner left"></div><div class="corner right"></div>
+    <div class="rope red"></div><div class="rope white"></div><div class="rope blue"></div>
+    <div class="target-wrap" id="targetWrap">
+      <div class="target" id="target"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir.jpg" alt="Gautam Gambhir" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;font-size:48px;font-weight:900;color:#202942&quot;>GG</span>'"></div>
+      <div class="nameplate">GAUTAM GAMBHIR</div>
+    </div>
+    <div class="hit-text" id="hitText">OOF!</div>
+    <div class="glove" id="glove" aria-hidden="true">🥊</div>
+  </section>
+  <section class="controls">
+    <button class="punch-btn" id="punch" type="button">🥊 PUNCH NOW</button>
+    <div class="hint">Tap the button or Gautam's photo as fast as you can!</div>
+  </section>
+  <div class="credit">Fan-made mini game · Photo: Wikimedia Commons (CC BY-SA)</div>
+</main>
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <div class="eyebrow">CRICZONE ARCADE PRESENTS</div>
+    <h1>GAMBHIR<br>PUNCH CHALLENGE</h1>
+    <p>You have <b>60 seconds</b>. Throw as many punches as possible and beat your high score!</p>
+    <button class="start-btn" id="start">START GAME</button>
+  </div>
+</div>
+<div class="overlay hidden" id="endOverlay">
+  <div class="panel">
+    <div class="eyebrow">TIME'S UP!</div><h1>ROUND OVER</h1>
+    <div class="result" id="finalScore">0</div>
+    <p>Total punches landed</p>
+    <p id="bestLine"></p>
+    <button class="start-btn" id="again">PLAY AGAIN</button>
+  </div>
+</div>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const scoreEl=$('score'),timeEl=$('time'),bar=$('bar'),overlay=$('overlay'),endOverlay=$('endOverlay');
+ let score=0,remaining=60,started=false,interval=null,best=0;
+ try{best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}
+ function begin(){score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');clearInterval(interval);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
+ function finish(){started=false;clearInterval(interval);$('finalScore').textContent=score;$('bestLine').textContent=score>best?'🏆 NEW PERSONAL BEST!':('Best score: '+best);if(score>best){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}endOverlay.classList.remove('hidden')}
+ function punch(){if(!started)return;score++;scoreEl.textContent=score;const target=$('target'),glove=$('glove'),hit=$('hitText');target.classList.remove('hit');glove.classList.remove('swing');hit.classList.remove('show');void target.offsetWidth;target.classList.add('hit');glove.classList.add('swing');hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.classList.add('show');if(navigator.vibrate)navigator.vibrate(18);setTimeout(()=>target.classList.remove('hit'),130);setTimeout(()=>glove.classList.remove('swing'),250)}
+ $('start').addEventListener('click',begin);$('again').addEventListener('click',begin);$('punch').addEventListener('pointerdown',e=>{e.preventDefault();punch()});$('target').addEventListener('pointerdown',e=>{e.preventDefault();punch()});$('target').addEventListener('click',punch);document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();punch()}});
+})();
+</script>
+</body>
+</html>
