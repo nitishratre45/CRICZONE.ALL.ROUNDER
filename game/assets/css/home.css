@@ -58,3 +58,22 @@
 .top-player-score{display:block;margin-top:5px;color:var(--gold);font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
 .top-player-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:650px){.top-players{padding:16px}.top-player-list{grid-template-columns:1fr;gap:7px}.top-player-list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;padding:10px}.top-player-rank{margin:0}.top-player-score{margin:0}.top-players-head h2{font-size:27px}.top-players-head>a{font-size:8px}}
+
+
+/* Home navbar account + settings shortcut */
+.nav-account{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:40px;padding:0 13px;border:1px solid #ffffff2a;border-radius:12px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff06);color:#e8edf7;
+ text-decoration:none;font-size:10px;font-weight:950;letter-spacing:.65px;
+ white-space:nowrap;transition:transform .16s,border-color .16s,background .16s;
+}
+.nav-account:hover{transform:translateY(-1px);border-color:#ffd65a88;background:#ffd65a12;color:var(--gold)}
+.account-gear{color:var(--gold);font-size:13px}
+@media(max-width:650px){
+ .nav-account{min-height:35px;padding:0 8px;gap:4px;font-size:8px;border-radius:10px}
+ .nav-account span:first-child{font-size:11px}
+}
+@media(max-width:370px){
+ .nav-account{font-size:7px;padding:0 6px}
+}
