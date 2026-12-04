@@ -186,3 +186,6 @@
  .reward-caption{font-size:7px;letter-spacing:.6px}
 }
 @media(max-width:350px){.reward-card strong{font-size:27px}.reward-place{font-size:7px}}
+
+.reward-deadline{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 4px;padding:9px 14px;border:1px solid #ffd65a66;border-radius:999px;background:#ffd65a12;color:var(--gold);font-size:9px;font-weight:950;letter-spacing:.8px;line-height:1.5}
+@media(max-width:480px){.reward-deadline{max-width:100%;padding:8px 10px;font-size:8px;letter-spacing:.4px}}
