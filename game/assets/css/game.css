@@ -131,3 +131,22 @@ button{font:inherit;touch-action:manipulation}
 /* Harder challenge: smaller targets and faster movement; difficulty ramps every 20 seconds */
 .flying-target{width:clamp(62px,17vw,88px);border-width:4px;}
 @media(max-height:700px){.flying-target{width:clamp(58px,15vw,78px);}}
+
+
+/* Round-over modal: clearer score hierarchy and menu navigation */
+#endOverlay{padding:clamp(12px,3vh,26px);overflow-y:auto}
+#endOverlay .panel{width:min(100%,480px);max-height:calc(100svh - 24px);overflow-y:auto;padding:clamp(22px,4vh,34px) clamp(18px,4vw,30px);border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#59617d 0%,#303953 42%,#171f36 100%);border:1px solid #ffffff30;box-shadow:0 28px 90px #000b,inset 0 1px #ffffff1c}
+#endOverlay .eyebrow{font-size:12px;letter-spacing:2.4px;text-shadow:0 0 18px #ffd34e55}
+#endOverlay h1{font-size:clamp(30px,7vw,42px);margin:12px 0 4px;letter-spacing:-1.6px}
+#endOverlay .result{display:grid;place-items:center;width:118px;height:92px;margin:12px auto 4px;border-radius:22px;background:linear-gradient(145deg,#ffffff16,#ffffff06);border:1px solid #ffd65a55;color:#ffdc69;font-size:clamp(48px,12vw,62px);line-height:1;text-shadow:0 5px 22px #ffd34e55;box-shadow:inset 0 1px #ffffff18,0 12px 28px #0003}
+#endOverlay> .panel > p{margin:8px 0;color:#cbd3e2}
+#endOverlay #bestLine{font-weight:750;color:#f5d978;margin:8px 0 14px}
+#endOverlay .result-board{margin:16px 0 18px;padding-top:16px;border-top:1px solid #ffffff24}
+#endOverlay .leader-list{max-height:150px;gap:7px}
+#endOverlay .leader-list li{padding:10px 11px;border-radius:12px;background:#ffffff0b}
+#endOverlay .leader-list li:first-child{background:#ffd34e16;border-color:#ffd34e70}
+#endOverlay .start-btn{margin-top:2px;min-height:58px;font-size:17px;letter-spacing:.3px;box-shadow:0 6px 0 #b17b1d,0 13px 24px #0005,inset 0 1px #ffffff66}
+#endOverlay .sub-btn{margin-top:12px;min-height:46px;background:#ffffff0b;border-color:#ffffff25}
+.back-btn{display:block;width:100%;min-height:44px;margin-top:10px;padding:11px 14px;border:1px solid #ffffff20;border-radius:13px;background:transparent;color:#aebbd1;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.back-btn:active{background:#ffffff12;border-color:#ffd34e66;color:#fff}
+@media(max-height:700px){#endOverlay .panel{padding:18px 18px}#endOverlay .result{width:96px;height:72px;font-size:46px;margin:8px auto 2px}#endOverlay .result-board{margin:10px 0 12px;padding-top:10px}#endOverlay .leader-list{max-height:105px}#endOverlay .start-btn{min-height:48px}}
