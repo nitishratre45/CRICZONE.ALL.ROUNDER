@@ -94,6 +94,18 @@ button{font:inherit;touch-action:manipulation}
 .result-board{margin:14px 0 6px}
 @media(max-height:760px){.panel{max-height:94svh;overflow:auto}.leader-list{max-height:125px}.leaderboard{margin-top:12px;padding-top:10px}}
 
+
+/* Fruit-ninja style flying photo targets */
+.targets-layer{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.flying-target{position:absolute;left:var(--start-x);bottom:-125px;width:clamp(76px,22vw,112px);aspect-ratio:1;border:5px solid var(--gold);border-radius:50%;padding:0;background:#f1f2f5;overflow:hidden;box-shadow:0 10px 24px #0008,0 0 0 4px #ffffff12,0 0 22px #ffd34e45;pointer-events:auto;touch-action:manipulation;cursor:pointer;animation:photo-flight var(--flight-time,2.1s) cubic-bezier(.22,.68,.28,1) forwards;will-change:transform,opacity}
+.flying-target img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 20%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.flying-target:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px #fff8;pointer-events:none}
+.flying-target.hit{animation:photo-hit .24s ease-out forwards!important;border-color:#ff5968;pointer-events:none}
+@keyframes photo-flight{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.76);opacity:0}10%{opacity:1;transform:translate3d(calc(var(--drift)*.12),-12vh,0) rotate(0deg) scale(1)}45%{transform:translate3d(calc(var(--drift)*.62),-52vh,0) rotate(12deg) scale(1.06)}75%{opacity:1;transform:translate3d(var(--drift),-88vh,0) rotate(-8deg) scale(.96)}100%{transform:translate3d(calc(var(--drift)*1.12),-118vh,0) rotate(18deg) scale(.82);opacity:0}}
+@keyframes photo-hit{0%{transform:scale(1);opacity:1}55%{transform:scale(1.35) rotate(14deg);opacity:.9;filter:brightness(1.8)}100%{transform:scale(.15) rotate(35deg);opacity:0}}
+@media(max-height:700px){.flying-target{width:clamp(68px,18vw,90px);border-width:4px}}
+@media(prefers-reduced-motion:reduce){.flying-target{animation-duration:3s}}
+
 </style>
 </head>
 <body>
@@ -107,16 +119,13 @@ button{font:inherit;touch-action:manipulation}
   <section class="arena" aria-label="Boxing ring">
     <div class="corner left"></div><div class="corner right"></div>
     <div class="rope red"></div><div class="rope white"></div><div class="rope blue"></div>
-    <div class="target-wrap" id="targetWrap">
-      <div class="target" id="target"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir.jpg" alt="Gautam Gambhir" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;font-size:48px;font-weight:900;color:#202942&quot;>GG</span>'"></div>
-      <div class="nameplate">GAUTAM GAMBHIR</div>
-    </div>
+    <div class="targets-layer" id="targetsLayer" aria-label="Flying Gautam Gambhir photo targets"></div>
     <div class="hit-text" id="hitText">OOF!</div>
     <div class="glove" id="glove" aria-hidden="true">🥊</div>
   </section>
   <section class="controls">
     <button class="punch-btn" id="punch" type="button">🥊 PUNCH NOW</button>
-    <div class="hint">Tap the button or Gautam's photo as fast as you can!</div>
+    <div class="hint">Tap the flying Gambhir photos before they disappear!</div>
   </section>
   <div class="credit">Fan-made mini game · Photo: Wikimedia Commons (CC BY-SA)</div>
 </main>
@@ -156,21 +165,29 @@ button{font:inherit;touch-action:manipulation}
 <script>
 (()=> {
  const $=id=>document.getElementById(id);
- const scoreEl=$('score'),timeEl=$('time'),bar=$('bar'),overlay=$('overlay'),endOverlay=$('endOverlay');
+ const scoreEl=$('score'),timeEl=$('time'),bar=$('bar'),overlay=$('overlay'),endOverlay=$('endOverlay'),layer=$('targetsLayer');
  const NAME_KEY='gambhirPunchPlayerName',BOARD_KEY='gambhirPunchLeaderboard';
- let score=0,remaining=60,started=false,interval=null,best=0,playerName='';
+ const photos=[
+  'https://prsindia.org/files/mptrack/profile_image/17-lok-sabha/170292.jpg',
+  'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir1.jpg',
+  'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir_3.jpg',
+  'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir.jpg'
+ ];
+ let score=0,remaining=60,started=false,interval=null,spawner=null,best=0,playerName='',spawnCount=0;
  const readBoard=()=>{try{const v=JSON.parse(localStorage.getItem(BOARD_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
  const writeBoard=v=>{try{localStorage.setItem(BOARD_KEY,JSON.stringify(v))}catch(e){}};
  function renderBoard(id){const list=$(id);if(!list)return;list.replaceChildren();const rows=readBoard().sort((a,b)=>b.score-a.score||a.time-b.time).slice(0,10);if(!rows.length){const li=document.createElement('li');li.className='empty-board';li.textContent='No scores yet — play the first round!';list.append(li);return}rows.forEach((row,i)=>{const li=document.createElement('li'),rank=document.createElement('span'),name=document.createElement('span'),points=document.createElement('span');rank.className='rank';rank.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));name.className='player';name.textContent=row.name||'Player';points.className='points';points.textContent=String(row.score)+' punches';li.append(rank,name,points);list.append(li)})}
  function showNameStep(){ $('nameStep').classList.remove('hidden');$('welcomeStep').classList.add('hidden');$('playerNameInput').value=playerName;setTimeout(()=>$('playerNameInput').focus(),100)}
  function showWelcome(){ $('nameStep').classList.add('hidden');$('welcomeStep').classList.remove('hidden');$('welcomeName').textContent=playerName;$('playerTag').textContent=playerName.toUpperCase();renderBoard('leaderList') }
- function saveName(){const value=$('playerNameInput').value.trim().replace(/\s+/g,' ');if(!value){$('playerNameInput').focus();$('playerNameInput').setCustomValidity('Please enter your player name');$('playerNameInput').reportValidity();return}playerName=value.slice(0,18);try{localStorage.setItem(NAME_KEY,playerName)}catch(e){}showWelcome()}
+ function saveName(){const input=$('playerNameInput'),value=input.value.trim().replace(/\s+/g,' ');if(!value){input.focus();input.setCustomValidity('Please enter your player name');input.reportValidity();return}input.setCustomValidity('');playerName=value.slice(0,18);try{localStorage.setItem(NAME_KEY,playerName)}catch(e){}showWelcome()}
  try{playerName=localStorage.getItem(NAME_KEY)||'';best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}
  if(playerName){showWelcome()}else{showNameStep()}
- function begin(){if(!playerName){showNameStep();return}score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');clearInterval(interval);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
- function finish(){started=false;clearInterval(interval);$('finalScore').textContent=score;const isBest=score>best;$('bestLine').textContent=isBest?'🏆 NEW PERSONAL BEST!':('Personal best: '+best);if(isBest){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}if(score>0){const board=readBoard();board.push({name:playerName,score,time:Date.now()});board.sort((a,b)=>b.score-a.score||a.time-b.time);writeBoard(board.slice(0,50))}renderBoard('resultLeaderList');renderBoard('leaderList');endOverlay.classList.remove('hidden')}
- function punch(){if(!started)return;score++;scoreEl.textContent=score;const target=$('target'),glove=$('glove'),hit=$('hitText');target.classList.remove('hit');glove.classList.remove('swing');hit.classList.remove('show');void target.offsetWidth;target.classList.add('hit');glove.classList.add('swing');hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.classList.add('show');if(navigator.vibrate)navigator.vibrate(18);setTimeout(()=>target.classList.remove('hit'),130);setTimeout(()=>glove.classList.remove('swing'),250)}
- $('saveName').addEventListener('click',saveName);$('playerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});$('start').addEventListener('click',begin);$('again').addEventListener('click',begin);$('changeName').addEventListener('click',()=>{showNameStep()});$('resultName').addEventListener('click',()=>{endOverlay.classList.add('hidden');overlay.classList.remove('hidden');showNameStep()});$('punch').addEventListener('pointerdown',e=>{e.preventDefault();punch()});$('target').addEventListener('pointerdown',e=>{e.preventDefault();punch()});document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();punch()}});
+ function spawnPhoto(){if(!started||!layer)return;const el=document.createElement('button');el.type='button';el.className='flying-target';el.setAttribute('aria-label','Punch Gautam Gambhir photo');const img=document.createElement('img');img.alt='Gautam Gambhir';img.draggable=false;img.src=photos[spawnCount++%photos.length];img.onerror=()=>{img.src=photos[0]};el.append(img);const x=5+Math.random()*72,drift=(Math.random()-.5)*100;el.style.setProperty('--start-x',x+'%');el.style.setProperty('--drift',drift+'px');el.style.setProperty('--flight-time',(1.75+Math.random()*.85)+'s');el.style.left=x+'%';el.addEventListener('pointerdown',e=>{e.preventDefault();landPunch(el)});layer.append(el);el.addEventListener('animationend',e=>{if(e.animationName==='photo-flight')el.remove()});}
+ function landPunch(el){if(!started||!el||el.classList.contains('hit'))return;score++;scoreEl.textContent=score;el.classList.add('hit');if(navigator.vibrate)navigator.vibrate(22);const hit=$('hitText'),glove=$('glove');hit.classList.remove('show');glove.classList.remove('swing');void hit.offsetWidth;hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.style.left=Math.min(82,Math.max(18,parseFloat(el.style.left)||50))+'%';hit.classList.add('show');glove.classList.add('swing');setTimeout(()=>el.remove(),240);setTimeout(()=>glove.classList.remove('swing'),280)}
+ function begin(){if(!playerName){showNameStep();return}score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');layer.replaceChildren();clearInterval(interval);clearInterval(spawner);spawnCount=0;spawnPhoto();setTimeout(spawnPhoto,300);spawner=setInterval(spawnPhoto,620);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
+ function finish(){started=false;clearInterval(interval);clearInterval(spawner);$('finalScore').textContent=score;const isBest=score>best;$('bestLine').textContent=isBest?'🏆 NEW PERSONAL BEST!':('Personal best: '+best);if(isBest){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}if(score>0){const board=readBoard();board.push({name:playerName,score,time:Date.now()});board.sort((a,b)=>b.score-a.score||a.time-b.time);writeBoard(board.slice(0,50))}renderBoard('resultLeaderList');renderBoard('leaderList');endOverlay.classList.remove('hidden')}
+ function punchRandom(){if(!started)return;const targets=[...layer.querySelectorAll('.flying-target:not(.hit)')];if(!targets.length){spawnPhoto();return}landPunch(targets[Math.floor(Math.random()*targets.length)])}
+ $('saveName').addEventListener('click',saveName);$('playerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});$('start').addEventListener('click',begin);$('again').addEventListener('click',begin);$('changeName').addEventListener('click',()=>showNameStep());$('resultName').addEventListener('click',()=>{endOverlay.classList.add('hidden');overlay.classList.remove('hidden');showNameStep()});$('punch').addEventListener('pointerdown',e=>{e.preventDefault();punchRandom()});document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();punchRandom()}});
 })();
 </script>
 </body>
