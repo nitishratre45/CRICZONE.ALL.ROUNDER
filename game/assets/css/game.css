@@ -257,3 +257,23 @@ button{font:inherit;touch-action:manipulation}
 .password-note{font-size:11px!important;color:#aeb7ca!important;text-align:left;margin:8px 2px 14px!important}
 .settings-divider{height:1px;background:#ffffff20;margin:14px 0}
 .change-heading{margin:0 0 8px;text-align:left;color:var(--gold);font-size:13px;letter-spacing:1px}
+
+
+/* Premium Telegram reward verification inside My Account */
+.account-reward-card{position:relative;isolation:isolate;overflow:hidden;margin:18px 0 20px;padding:18px;text-align:left;border:1px solid #d9b75b55;border-radius:20px;background:radial-gradient(ellipse at 100% 0%,#d5a83b20,transparent 48%),linear-gradient(145deg,#202b46 0%,#101a31 100%);box-shadow:0 14px 34px #0004,inset 0 1px #ffffff12}
+.account-reward-card:before{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-65px;top:-78px;border:1px solid #f5d47720;border-radius:50%;box-shadow:0 0 0 18px #f5d47708,0 0 0 36px #f5d47705}
+.account-reward-top{display:flex;align-items:center;gap:11px;min-width:0}
+.account-reward-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid #f3d47a55;border-radius:14px;background:linear-gradient(145deg,#f9dc8740,#f9dc870d);font-size:22px;box-shadow:0 6px 16px #0003}
+.account-reward-kicker{display:block;margin-bottom:4px;color:#d9bd76;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.account-reward-top h2{margin:0;color:#fff;font-size:clamp(12px,3vw,15px);font-weight:1000;letter-spacing:.6px}
+.account-reward-status-pill{margin-left:auto;padding:5px 8px;border:1px solid #f3d47a35;border-radius:99px;background:#f3d47a12;color:#f4d987;font-size:8px;font-weight:1000;letter-spacing:1px}
+.account-reward-copy{min-height:34px;margin:15px 0 12px!important;color:#e0e6f2!important;font-size:12px!important;line-height:1.55!important;overflow-wrap:anywhere}
+.account-reward-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:49px;padding:12px 15px;border:1px solid #ffe59a;border-radius:13px;background:linear-gradient(110deg,#ffe58b,#f5c34d 58%,#e9a92e);box-shadow:0 5px 0 #a87822,0 10px 22px #0004,inset 0 1px #fff9;color:#1c2435;font-size:11px;font-weight:1000;letter-spacing:.8px;cursor:pointer;transition:transform .16s,filter .16s,box-shadow .16s}
+.account-reward-btn span{font-size:16px}
+.account-reward-btn:active{transform:translateY(3px);filter:brightness(1.05);box-shadow:0 2px 0 #a87822,0 5px 12px #0004}
+.account-reward-btn:disabled{cursor:default;filter:saturate(.72);opacity:.78;box-shadow:0 3px 0 #557b58,0 8px 18px #0003;background:linear-gradient(110deg,#b8e5bd,#75c58a);border-color:#b8e5bd;color:#10291a}
+.account-reward-foot{margin:12px 1px 0!important;color:#9eabc3!important;font-size:10px!important;line-height:1.55!important}
+.account-reward-foot b{color:#f0d27b}
+.settings-panel{max-height:94svh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#65718d transparent}
+.settings-panel .account-reward-card{margin-top:16px}
+@media(max-width:420px){.account-reward-card{padding:15px;border-radius:17px}.account-reward-btn{min-height:47px;font-size:10px}}
