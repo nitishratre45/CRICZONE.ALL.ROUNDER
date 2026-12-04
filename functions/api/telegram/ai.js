@@ -1323,8 +1323,16 @@ export async function onRequestPost({ request, env }) {
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   if (url.searchParams.get("setupwebhook") === "1") {
-    if (!env.BOT_TOKEN || !env.TELEGRAM_WEBHOOK_SECRET) {
-      return json({ ok: false, error: "BOT_TOKEN or TELEGRAM_WEBHOOK_SECRET binding missing" }, 503);
+    const missingBindings = [];
+    if (!env.BOT_TOKEN) missingBindings.push("BOT_TOKEN");
+    if (!env.TELEGRAM_WEBHOOK_SECRET) missingBindings.push("TELEGRAM_WEBHOOK_SECRET");
+    if (missingBindings.length) {
+      return json({
+        ok: false,
+        error: "Required Telegram secret is missing or empty in the active Pages deployment",
+        missing_bindings: missingBindings,
+        hint: "Check Settings > Variables and Secrets > Production, then redeploy."
+      }, 503);
     }
     const webhookUrl = url.origin + "/api/telegram/webhook";
     const setup = await telegramCall(env, "setWebhook", {
