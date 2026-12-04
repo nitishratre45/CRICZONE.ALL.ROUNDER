@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#11182d">
 <title>Gambhir Punch Challenge | CRICZONE</title>
-<link rel="stylesheet" href="../assets/css/game.css?v=20261204-visibility-speed-1">
+<link rel="stylesheet" href="../assets/css/game.css?v=20261204-password-system-1">
 </head>
 <body>
 <main class="app">
-  <div class="topline"><div class="brand">CRICZONE ARCADE</div><div class="top-actions"><a class="board-link" href="../leaderboard/">🏆 LEADERBOARD</a><div class="tag">PLAYER: <span id="playerTag">GUEST</span></div></div></div>
+  <div class="topline"><div class="brand">CRICZONE ARCADE</div><div class="top-actions"><button class="account-settings-btn" id="openSettings" type="button">⚙ SETTINGS</button><a class="board-link" href="../leaderboard/">🏆 LEADERBOARD</a><div class="tag">PLAYER: <span id="playerTag">GUEST</span></div></div></div>
   <section class="stats" aria-label="Game statistics">
     <div class="stat"><small>PUNCHES</small><strong id="score">0</strong></div>
     <div class="stat"><small>TIME LEFT</small><strong id="time">60</strong></div>
@@ -28,10 +28,13 @@
   <div class="panel">
     <div class="eyebrow">CRICZONE ARCADE PRESENTS</div>
     <section id="nameStep">
-      <h1>ENTER YOUR<br>PLAYER NAME</h1>
-      <p>Your name will be saved on this device. It stays here until browser/site data is cleared.</p>
-      <input id="playerNameInput" type="text" maxlength="18" autocomplete="nickname" placeholder="Enter your name" aria-label="Player name"><p id="nameError" class="name-error" role="alert" aria-live="polite"></p>
-      <button class="start-btn" id="saveName">SAVE & CONTINUE</button>
+      <h1 id="accountTitle">CREATE YOUR<br>PLAYER ACCOUNT</h1>
+      <p id="accountDescription">Choose a player name and password. Your password is stored securely as a salted hash.</p>
+      <input id="playerNameInput" type="text" maxlength="18" autocomplete="username" placeholder="Player name" aria-label="Player name">
+      <div class="password-field"><input id="playerPasswordInput" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Password (8–128 characters)" aria-label="Password"><button class="toggle-password" type="button" data-toggle="playerPasswordInput">SHOW</button></div>
+      <p id="nameError" class="name-error" role="alert" aria-live="polite"></p>
+      <button class="start-btn" id="saveName">CREATE ACCOUNT</button>
+      <button class="sub-btn" id="switchAccountMode" type="button">Already registered? Sign in</button>
     </section>
     <section id="welcomeStep" class="hidden">
       <h1>GAMBHIR<br>PUNCH CHALLENGE</h1>
@@ -45,6 +48,7 @@
     </section>
   </div>
 </div>
+<div class="overlay hidden" id="settingsOverlay"><div class="panel settings-panel"><div class="eyebrow">PLAYER ACCOUNT</div><h1>SECURITY SETTINGS</h1><p>Change your password. Your current password is required to confirm the update.</p><div class="password-field"><input id="currentPassword" type="password" autocomplete="current-password" placeholder="Current password"><button class="toggle-password" type="button" data-toggle="currentPassword">SHOW</button></div><div class="password-field"><input id="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="New password (8–128 characters)"><button class="toggle-password" type="button" data-toggle="newPassword">SHOW</button></div><p id="settingsMessage" class="name-error" role="status" aria-live="polite"></p><button class="start-btn" id="changePassword">UPDATE PASSWORD</button><button class="sub-btn" id="closeSettings" type="button">CLOSE</button></div></div>
 <div class="overlay hidden" id="endOverlay">
   <div class="panel">
     <div class="eyebrow">TIME'S UP!</div><h1>ROUND OVER</h1>
@@ -56,6 +60,6 @@
     <a class="back-btn" href="../">⌂ BACK TO HOME</a>
   </div>
 </div>
-<script src="../assets/js/game.js?v=20261204-normal-speed-1" defer></script>
+<script src="../assets/js/game.js?v=20261204-password-system-1" defer></script>
 </body>
 </html>
