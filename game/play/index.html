@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11182d">
+<title>Gambhir Punch Challenge | CRICZONE</title>
+<style>
+:root{--gold:#ffd34e;--red:#f3263c;--blue:#2769ff;--ink:#10172d;--muted:#aeb7ca}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#10172d;color:#fff}body{min-height:100svh;display:flex;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 8%,#51515a 0,#282d42 38%,#10172d 80%)}
+.app{width:min(100%,560px);min-height:100svh;display:flex;flex-direction:column;padding:16px 16px max(18px,env(safe-area-inset-bottom));gap:14px}
+.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:2.4px;color:var(--gold);font-weight:900}.tag{font-size:10px;color:#aab2c5;letter-spacing:1.4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{border:2px solid var(--gold);border-radius:15px;background:#151c31;padding:8px 12px;text-align:center;box-shadow:0 5px 18px #0003}.stat small{display:block;color:var(--gold);font-weight:900;font-size:11px;letter-spacing:1.5px}.stat strong{font-size:34px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}.progress{height:9px;border-radius:99px;background:#727887;overflow:hidden}.progress>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb72c,#ffe16a);transition:width .15s linear}
+.arena{position:relative;flex:1;min-height:390px;max-height:680px;border:10px solid #d6d9e1;border-top:0;border-bottom:0;background:linear-gradient(180deg,#30364f,#1b2340);box-shadow:inset 0 0 45px #0005;display:flex;align-items:center;justify-content:center;margin:0 3px;overflow:hidden}
+.rope{position:absolute;left:-5px;right:-5px;height:9px;border-radius:20px;z-index:1;box-shadow:0 2px 4px #0005}.rope.red{top:22%;background:#ed293d}.rope.white{top:50%;background:#f5f5f2}.rope.blue{top:78%;background:#286aff}
+.corner{position:absolute;top:21%;width:25px;height:36px;border-radius:4px}.corner.left{left:-10px;background:#ed293d}.corner.right{right:-10px;background:#286aff}
+.target-wrap{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateY(-4px);transition:transform .08s}
+.target{width:clamp(150px,42vw,205px);aspect-ratio:1;border-radius:50%;border:8px solid var(--gold);background:#e7e9ed;overflow:hidden;box-shadow:0 10px 30px #0007,0 0 0 5px #ffffff12;display:grid;place-items:center;transition:transform .09s,border-color .1s}
+.target img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}.target.hit{transform:scale(.91) rotate(-5deg);border-color:#ff5b68;filter:saturate(1.2)}
+.nameplate{background:#11182dce;border:1px solid #ffffff24;border-radius:99px;padding:6px 14px;font-size:11px;letter-spacing:1.5px;font-weight:900;color:#fff}
+.hit-text{position:absolute;z-index:6;top:28%;left:50%;transform:translate(-50%,-50%) scale(.5);font-size:clamp(30px,9vw,48px);font-weight:1000;color:#ffe05b;-webkit-text-stroke:2px #18203a;text-shadow:4px 5px 0 #0008;opacity:0;pointer-events:none;white-space:nowrap}
+.hit-text.show{animation:pop .55s ease-out}@keyframes pop{0%{opacity:0;transform:translate(-50%,-20%) scale(.4) rotate(-12deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(5deg)}100%{opacity:0;transform:translate(-50%,-100%) scale(.85) rotate(-7deg)}}
+.glove{position:absolute;z-index:5;bottom:13%;left:7%;font-size:clamp(64px,18vw,100px);filter:drop-shadow(0 8px 5px #0007);transform:rotate(-18deg);pointer-events:none}.glove.swing{animation:swing .24s ease-out}@keyframes swing{0%{transform:translate(0,0) rotate(-18deg)}55%{transform:translate(90px,-100px) rotate(22deg) scale(1.15)}100%{transform:translate(0,0) rotate(-18deg)}}
+.controls{display:flex;flex-direction:column;align-items:center;gap:10px}.punch-btn{width:100%;border:0;border-radius:18px;padding:18px 20px;background:linear-gradient(180deg,#ff4251,#d91532);color:#fff;font-size:20px;font-weight:1000;letter-spacing:1.5px;box-shadow:0 7px 0 #941327,0 12px 24px #0005;touch-action:manipulation;cursor:pointer}.punch-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #941327,0 6px 14px #0005}.hint{color:#aeb7ca;font-size:11px;text-align:center}
+.overlay{position:fixed;inset:0;background:#080d1be8;z-index:20;display:grid;place-items:center;padding:24px;backdrop-filter:blur(8px)}.panel{width:min(100%,380px);border:1px solid #ffffff25;border-radius:24px;padding:28px 22px;text-align:center;background:linear-gradient(150deg,#30364d,#151c32);box-shadow:0 20px 70px #0009}.panel .eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:900}.panel h1{font-size:34px;line-height:1.05;margin:10px 0}.panel p{color:#c0c7d6;font-size:14px;line-height:1.5}.start-btn{margin-top:12px;width:100%;border:0;border-radius:14px;padding:15px;background:var(--gold);color:#171b2c;font-size:16px;font-weight:1000;cursor:pointer}.result{font-size:52px;font-weight:1000;color:var(--gold);margin:8px}
+.hidden{display:none!important}.credit{font-size:9px;color:#818ba2;text-align:center}.credit a{color:#aeb7ca}
+@media(min-height:850px){.app{padding-top:22px}.arena{min-height:480px}}
+@media(max-height:690px){.app{gap:9px;padding-top:10px}.arena{min-height:300px}.target{width:145px}.glove{bottom:8%}.punch-btn{padding:13px}}
+
+/* CRICZONE smooth arcade polish */
+:root{color-scheme:dark;--gold:#ffd65a;--red:#f52d49;--blue:#3478ff}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 50% 0%,#62616a 0%,#303449 42%,#10172d 100%);overscroll-behavior:none}
+.app{width:min(100%,520px);padding:clamp(12px,3.4vw,22px) clamp(12px,3.8vw,20px) max(18px,env(safe-area-inset-bottom));gap:clamp(10px,2.2vh,16px)}
+.topline{min-height:25px}.top-actions{display:flex;align-items:center;gap:10px}.board-link{color:var(--gold);font-size:10px;font-weight:900;text-decoration:none;border:1px solid #ffd34e66;border-radius:99px;padding:7px 10px;background:#ffd34e12;white-space:nowrap}.board-link:active{transform:scale(.97)}.brand{text-shadow:0 0 18px #ffd34e44}.tag{font-weight:800}
+.stat{border:1.5px solid #ffdb65;border-radius:17px;background:linear-gradient(145deg,#202943ed,#11182bed);box-shadow:0 8px 22px #0003,inset 0 1px #ffffff12;transition:transform .2s ease,box-shadow .2s ease}
+.stat:active{transform:scale(.985)}
+.stat strong{display:block;padding-top:2px;letter-spacing:-1px}
+.progress{height:8px;background:#ffffff2b;box-shadow:inset 0 1px 3px #0005}
+.progress>i{border-radius:99px;background:linear-gradient(90deg,#ffae32,#ffe36d);box-shadow:0 0 14px #ffd34e66;will-change:width}
+.arena{isolation:isolate;border:8px solid #d8dce8;border-top:0;border-bottom:0;border-radius:0 0 12px 12px;background:radial-gradient(ellipse at 50% 40%,#3a405e 0%,#252d4b 58%,#18213c 100%);box-shadow:inset 0 0 55px #05091488,0 14px 32px #0003;min-height:clamp(320px,48vh,620px);touch-action:none;cursor:crosshair}
+.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff08,transparent 34%,#00000012 70%,transparent);pointer-events:none}
+.rope{height:8px;box-shadow:0 3px 7px #0005,0 1px 0 #ffffff38 inset}
+.rope.red{background:linear-gradient(180deg,#ff5361,#d91b37)}.rope.white{background:linear-gradient(180deg,#fff,#dfe4ef)}.rope.blue{background:linear-gradient(180deg,#5790ff,#1d5ce7)}
+.target-wrap{gap:12px;will-change:transform}
+.target{width:clamp(145px,40vw,198px);border-width:7px;background:#e7eaf0;box-shadow:0 12px 30px #0006,0 0 0 5px #ffffff10,0 0 28px #ffd34e24;will-change:transform;transition:transform .13s cubic-bezier(.2,.8,.2,1),border-color .13s,box-shadow .13s}
+.target img{user-select:none;-webkit-user-drag:none}
+.target.hit{transform:scale(.88) rotate(-6deg);border-color:#ff6571;box-shadow:0 8px 24px #0007,0 0 0 7px #ff536133}
+.nameplate{padding:7px 16px;background:#0c1428dc;border-color:#ffffff30;box-shadow:0 5px 16px #0003;backdrop-filter:blur(8px)}
+.hit-text{top:29%;text-shadow:0 3px 0 #7b5312,0 7px 16px #0008;-webkit-text-stroke:1.5px #18203a}
+.hit-text.show{animation:pop .48s cubic-bezier(.16,.82,.25,1)}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-20%) scale(.35) rotate(-14deg)}22%{opacity:1;transform:translate(-50%,-52%) scale(1.18) rotate(5deg)}65%{opacity:1;transform:translate(-50%,-56%) scale(1) rotate(-2deg)}100%{opacity:0;transform:translate(-50%,-105%) scale(.88) rotate(-8deg)}}
+.glove{filter:drop-shadow(0 10px 7px #0008);will-change:transform}
+.glove.swing{animation:swing .28s cubic-bezier(.2,.8,.25,1)}
+@keyframes swing{0%{transform:translate3d(0,0,0) rotate(-18deg) scale(1)}48%{transform:translate3d(76px,-84px,0) rotate(24deg) scale(1.16)}72%{transform:translate3d(66px,-70px,0) rotate(17deg) scale(1.08)}100%{transform:translate3d(0,0,0) rotate(-18deg) scale(1)}}
+.controls{gap:11px}
+.punch-btn{position:relative;overflow:hidden;border-radius:17px;padding:17px 20px;background:linear-gradient(180deg,#ff5261 0%,#ed263f 55%,#cf1532 100%);box-shadow:0 6px 0 #92142a,0 12px 26px #0005,inset 0 1px #ffffff45;letter-spacing:1.2px;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease;user-select:none;-webkit-user-select:none}
+.punch-btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff20 48%,transparent 72%);transform:translateX(-120%);transition:transform .55s ease}
+.punch-btn:active{transform:translateY(4px) scale(.99);filter:brightness(1.08);box-shadow:0 2px 0 #92142a,0 6px 13px #0005}
+.punch-btn:active:before{transform:translateX(120%)}
+.hint{line-height:1.45}
+.overlay{background:#080d1beF;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:veil .24s ease both}
+@keyframes veil{from{opacity:0}to{opacity:1}}
+.panel{border:1px solid #ffffff24;border-radius:26px;padding:30px 23px;background:radial-gradient(circle at 50% 0%,#414762 0%,#252d46 46%,#151c32 100%);box-shadow:0 24px 80px #0009,inset 0 1px #ffffff12;animation:panelIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.panel h1{letter-spacing:-1.2px;text-shadow:0 4px 18px #0005}
+.panel p{line-height:1.6}
+.start-btn{border-radius:15px;background:linear-gradient(180deg,#ffe47a,#ffc83d);box-shadow:0 5px 0 #b17b1d,0 10px 20px #0004;transition:transform .12s ease,filter .12s ease}
+.start-btn:active{transform:translateY(3px);filter:brightness(1.06);box-shadow:0 2px 0 #b17b1d,0 5px 12px #0004}
+.result{font-variant-numeric:tabular-nums;text-shadow:0 5px 20px #ffd34e44}
+.credit{letter-spacing:.2px;line-height:1.4}
+button{font:inherit;touch-action:manipulation}
+@media(min-width:600px){.app{padding-top:24px}.arena{min-height:470px}.punch-btn{max-width:100%}}
+@media(max-height:700px){.app{gap:9px}.arena{min-height:270px}.target{width:clamp(125px,30vh,155px)}.nameplate{font-size:10px}.glove{font-size:64px}.panel{padding:22px 20px}.panel h1{font-size:29px}.punch-btn{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Player profile + local leaderboard */
+#playerNameInput{display:block;width:100%;margin:18px 0 4px;padding:15px 16px;border:1px solid #ffffff35;border-radius:14px;background:#0d1428;color:#fff;font:600 16px inherit;outline:none;text-align:center;box-shadow:inset 0 2px 8px #0004}
+#playerNameInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd34e24}
+#playerNameInput::placeholder{color:#8490a8}
+.sub-btn{width:100%;margin-top:12px;padding:11px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff0b;color:#cbd3e2;font-weight:800;font-size:12px;letter-spacing:.7px}
+.leaderboard{margin-top:20px;text-align:left;border-top:1px solid #ffffff20;padding-top:15px}
+.leader-title{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:12px;font-weight:1000;letter-spacing:1px}
+.leader-title small{font-size:9px;color:#aeb7ca;letter-spacing:1.2px}
+.leader-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:190px;overflow:auto}
+.leader-list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08;font-size:12px}
+.leader-list li:first-child{border-color:#ffd34e55;background:#ffd34e12}
+.leader-list .rank{color:var(--gold);font-weight:1000}
+.leader-list .player{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.leader-list .points{font-variant-numeric:tabular-nums;font-weight:1000;color:#fff}
+.leader-list .empty-board{display:block;color:#aeb7ca;text-align:center;padding:12px;font-size:11px}
+.board-note{font-size:10px!important;color:#8994aa!important;text-align:center;margin:8px 0 0}
+.result-board{margin:14px 0 6px}
+@media(max-height:760px){.panel{max-height:94svh;overflow:auto}.leader-list{max-height:125px}.leaderboard{margin-top:12px;padding-top:10px}}
+
+
+/* Fruit-ninja style flying photo targets */
+.targets-layer{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.flying-target{position:absolute;left:var(--start-x);bottom:-125px;width:clamp(76px,22vw,112px);aspect-ratio:1;border:5px solid var(--gold);border-radius:50%;padding:0;background:#f1f2f5;overflow:hidden;box-shadow:0 10px 24px #0008,0 0 0 4px #ffffff12,0 0 22px #ffd34e45;pointer-events:auto;touch-action:manipulation;cursor:pointer;animation:photo-flight var(--flight-time,2.1s) cubic-bezier(.22,.68,.28,1) forwards;will-change:transform,opacity}
+.flying-target img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 20%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.flying-target:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px #fff8;pointer-events:none}
+.flying-target.hit{animation:photo-hit .24s ease-out forwards!important;border-color:#ff5968;pointer-events:none}
+@keyframes photo-flight{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.76);opacity:0}10%{opacity:1;transform:translate3d(calc(var(--drift)*.12),-12vh,0) rotate(0deg) scale(1)}45%{transform:translate3d(calc(var(--drift)*.62),-52vh,0) rotate(12deg) scale(1.06)}75%{opacity:1;transform:translate3d(var(--drift),-88vh,0) rotate(-8deg) scale(.96)}100%{transform:translate3d(calc(var(--drift)*1.12),-118vh,0) rotate(18deg) scale(.82);opacity:0}}
+@keyframes photo-hit{0%{transform:scale(1);opacity:1}55%{transform:scale(1.35) rotate(14deg);opacity:.9;filter:brightness(1.8)}100%{transform:scale(.15) rotate(35deg);opacity:0}}
+@media(max-height:700px){.flying-target{width:clamp(68px,18vw,90px);border-width:4px}}
+@media(prefers-reduced-motion:reduce){.flying-target{animation-duration:3s}}
+
+
+/* Targets fall from top; punch glove launches from bottom to touch point */
+.flying-target{top:-130px;bottom:auto;animation-name:photo-fall;user-select:none;-webkit-user-select:none}
+@keyframes photo-fall{
+  0%{transform:translate3d(0,0,0) rotate(-14deg) scale(.78);opacity:0}
+  9%{opacity:1;transform:translate3d(calc(var(--drift)*.08),0,0) rotate(0deg) scale(1)}
+  48%{transform:translate3d(calc(var(--drift)*.55),48vh,0) rotate(12deg) scale(1.06)}
+  78%{opacity:1;transform:translate3d(var(--drift),88vh,0) rotate(-9deg) scale(.96)}
+  100%{transform:translate3d(calc(var(--drift)*1.12),120vh,0) rotate(17deg) scale(.82);opacity:0}
+}
+.puncher{position:absolute;z-index:9;left:50%;top:50%;width:clamp(68px,19vw,104px);height:clamp(68px,19vw,104px);display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate(-50%,115px) scale(.45) rotate(-24deg);filter:drop-shadow(0 9px 7px #0009);will-change:transform,opacity}
+.puncher span{display:block;font-size:clamp(64px,18vw,98px);line-height:1;text-shadow:0 4px 0 #8d1421}
+.puncher.swing{animation:glove-from-bottom .34s cubic-bezier(.16,.82,.25,1) forwards}
+@keyframes glove-from-bottom{
+  0%{opacity:0;transform:translate(-50%,125px) scale(.48) rotate(-28deg)}
+  28%{opacity:1;transform:translate(-50%,30px) scale(1.18) rotate(16deg)}
+  58%{opacity:1;transform:translate(-50%,-50%) scale(1.06) rotate(-7deg)}
+  78%{opacity:1;transform:translate(-50%,-50%) scale(.94) rotate(3deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.82) rotate(0deg)}
+}
+.hit-text{z-index:10}
+@media(max-height:700px){.puncher{width:70px;height:70px}.puncher span{font-size:66px}}
+
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topline"><div class="brand">CRICZONE ARCADE</div><div class="top-actions"><a class="board-link" href="../leaderboard/">🏆 LEADERBOARD</a><div class="tag">PLAYER: <span id="playerTag">GUEST</span></div></div></div>
+  <section class="stats" aria-label="Game statistics">
+    <div class="stat"><small>PUNCHES</small><strong id="score">0</strong></div>
+    <div class="stat"><small>TIME LEFT</small><strong id="time">60</strong></div>
+  </section>
+  <div class="progress" aria-label="Time remaining"><i id="bar"></i></div>
+  <section class="arena" id="arena" aria-label="Boxing ring">
+    <div class="corner left"></div><div class="corner right"></div>
+    <div class="rope red"></div><div class="rope white"></div><div class="rope blue"></div>
+    <div class="targets-layer" id="targetsLayer" aria-label="Flying Gautam Gambhir photo targets"></div>
+    <div class="hit-text" id="hitText">OOF!</div>
+    <div class="puncher" id="glove" aria-hidden="true"><span>🥊</span></div>
+  </section>
+  <section class="controls">
+    <button class="punch-btn" id="punch" type="button">🥊 PUNCH NOW</button>
+    <div class="hint">Tap or swipe anywhere inside the ring to punch nearby photos!</div>
+  </section>
+  <div class="credit">Fan-made mini game · Photo: Wikimedia Commons (CC BY-SA)</div>
+</main>
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <div class="eyebrow">CRICZONE ARCADE PRESENTS</div>
+    <section id="nameStep">
+      <h1>ENTER YOUR<br>PLAYER NAME</h1>
+      <p>Your name will be saved on this device. It stays here until browser/site data is cleared.</p>
+      <input id="playerNameInput" type="text" maxlength="18" autocomplete="nickname" placeholder="Enter your name" aria-label="Player name">
+      <button class="start-btn" id="saveName">SAVE & CONTINUE</button>
+    </section>
+    <section id="welcomeStep" class="hidden">
+      <h1>GAMBHIR<br>PUNCH CHALLENGE</h1>
+      <p>Ready, <b id="welcomeName">Player</b>? You have <b>60 seconds</b> to set your best score!</p>
+      <button class="start-btn" id="start">START GAME</button>
+      <button class="sub-btn" id="changeName" type="button">CHANGE PLAYER NAME</button>
+    </section>
+    <section class="leaderboard">
+      <div class="leader-title">🏆 GLOBAL LEADERBOARD <small>TOP 10</small></div>
+      <ol id="leaderList" class="leader-list"><li class="empty-board">No scores yet — play the first round!</li></ol>
+      <p class="board-note">Global rankings sync across players and devices.</p>
+    </section>
+  </div>
+</div>
+<div class="overlay hidden" id="endOverlay">
+  <div class="panel">
+    <div class="eyebrow">TIME'S UP!</div><h1>ROUND OVER</h1>
+    <div class="result" id="finalScore">0</div>
+    <p>Total punches landed</p>
+    <p id="bestLine"></p>
+    <div class="leaderboard result-board"><div class="leader-title">🏆 GLOBAL LEADERBOARD <small>TOP 10</small></div><ol id="resultLeaderList" class="leader-list"></ol></div>
+    <button class="start-btn" id="again">PLAY AGAIN</button>
+    <button class="sub-btn" id="resultName" type="button">CHANGE PLAYER NAME</button>
+  </div>
+</div>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const scoreEl=$('score'),timeEl=$('time'),bar=$('bar'),overlay=$('overlay'),endOverlay=$('endOverlay'),layer=$('targetsLayer');
+ const NAME_KEY='gambhirPunchPlayerName',PLAYER_ID_KEY='gambhirPunchPlayerId',API_BASE='https://punch-global-leaderboard.nitish-5.workers.dev';
+ const photos=[
+  'https://prsindia.org/files/mptrack/profile_image/17-lok-sabha/170292.jpg',
+  'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir1.jpg',
+  'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir_3.jpg',
+  'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gautam_Gambhir.jpg'
+ ];
+ let score=0,remaining=60,started=false,interval=null,spawner=null,best=0,playerName='',playerId='',spawnCount=0;
+ const readBoard=()=>{try{const v=JSON.parse(localStorage.getItem(BOARD_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+ const writeBoard=v=>{try{localStorage.setItem(BOARD_KEY,JSON.stringify(v))}catch(e){}};
+ async function renderBoard(id){const list=$(id);if(!list)return;list.replaceChildren();const loading=document.createElement('li');loading.className='empty-board';loading.textContent='Loading global rankings…';list.append(loading);try{const response=await fetch(API_BASE+'/api/leaderboard?limit=10',{cache:'no-store'});if(!response.ok)throw new Error('Leaderboard request failed');const data=await response.json();const rows=Array.isArray(data.leaderboard)?data.leaderboard:[];list.replaceChildren();if(!rows.length){const li=document.createElement('li');li.className='empty-board';li.textContent='No global scores yet — be the first! 🏆';list.append(li);return}rows.forEach((row,i)=>{const li=document.createElement('li'),rank=document.createElement('span'),name=document.createElement('span'),points=document.createElement('span');rank.className='rank';rank.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));name.className='player';name.textContent=row.name||'Player';points.className='points';points.textContent=String(row.score)+' punches';li.append(rank,name,points);list.append(li)})}catch(error){list.replaceChildren();const li=document.createElement('li');li.className='empty-board';li.textContent='Global leaderboard is temporarily unavailable.';list.append(li)}}
+ async function submitGlobalScore(){if(!playerId||!playerName||score<1)return;try{const response=await fetch(API_BASE+'/api/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({playerId,name:playerName,score})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Score upload failed');if(data.rank)$('bestLine').textContent+=' · Global rank #'+data.rank;await Promise.all([renderBoard('resultLeaderList'),renderBoard('leaderList')])}catch(error){$('bestLine').textContent+=' · Global score sync failed; try again later.'}}
+ function showNameStep(){ $('nameStep').classList.remove('hidden');$('welcomeStep').classList.add('hidden');$('playerNameInput').value=playerName;setTimeout(()=>$('playerNameInput').focus(),100)}
+ function showWelcome(){ $('nameStep').classList.add('hidden');$('welcomeStep').classList.remove('hidden');$('welcomeName').textContent=playerName;$('playerTag').textContent=playerName.toUpperCase();renderBoard('leaderList') }
+ function saveName(){const input=$('playerNameInput'),value=input.value.trim().replace(/\s+/g,' ');if(!value){input.focus();input.setCustomValidity('Please enter your player name');input.reportValidity();return}input.setCustomValidity('');playerName=value.slice(0,18);try{localStorage.setItem(NAME_KEY,playerName)}catch(e){}showWelcome()}
+ try{playerName=localStorage.getItem(NAME_KEY)||'';playerId=localStorage.getItem(PLAYER_ID_KEY)||'';best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}
+ if(!playerId){playerId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem(PLAYER_ID_KEY,playerId)}catch(e){}}
+ if(playerName){showWelcome()}else{showNameStep()}
+ function spawnPhoto(){if(!started||!layer)return;const el=document.createElement('div');el.className='flying-target';el.setAttribute('aria-label','Gautam Gambhir photo target');const img=document.createElement('img');img.alt='Gautam Gambhir';img.draggable=false;img.src=photos[spawnCount++%photos.length];img.onerror=()=>{img.onerror=null;img.src=photos[0]};el.append(img);const x=3+Math.random()*78,drift=(Math.random()-.5)*110;el.style.setProperty('--start-x',x+'%');el.style.setProperty('--drift',drift+'px');el.style.setProperty('--flight-time',(2.45+Math.random()*.9)+'s');el.style.left=x+'%';layer.append(el);el.addEventListener('animationend',e=>{if(e.animationName==='photo-fall')el.remove()});}
+ function spawnBurst(){if(!started)return;const amount=5+Math.floor(Math.random()*2);for(let i=0;i<amount;i++)setTimeout(spawnPhoto,i*85);}
+ function punchAt(clientX,clientY){if(!started)return;const arena=$('targetsLayer').getBoundingClientRect();const x=Math.max(12,Math.min(arena.width-12,clientX-arena.left));const y=Math.max(20,Math.min(arena.height-20,clientY-arena.top));const glove=$('glove'),hit=$('hitText');glove.style.left=x+'px';glove.style.top=y+'px';glove.classList.remove('swing');hit.classList.remove('show');void glove.offsetWidth;void hit.offsetWidth;glove.classList.add('swing');const targets=[...layer.querySelectorAll('.flying-target:not(.hit)')];let landed=0;for(const el of targets){const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const dx=cx-clientX,dy=cy-clientY;if(Math.hypot(dx,dy)<=Math.max(76,r.width*.72)){el.classList.add('hit');landed++;setTimeout(()=>el.remove(),250)}}if(landed){score+=landed;scoreEl.textContent=String(score);if(navigator.vibrate)navigator.vibrate(Math.min(70,landed*18));hit.textContent=landed>1?'+'+landed+' HITS!':['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.style.left=x+'px';hit.style.top=Math.max(30,y-48)+'px';hit.classList.add('show')}setTimeout(()=>glove.classList.remove('swing'),360);}
+ function punchRandom(){if(!started)return;const r=$('targetsLayer').getBoundingClientRect();punchAt(r.left+Math.random()*r.width,r.top+Math.random()*r.height);}
+ let lastSwipePunch=0;
+ $('arena').addEventListener('pointerdown',e=>{if(!started)return;e.preventDefault();punchAt(e.clientX,e.clientY)});
+ $('arena').addEventListener('pointermove',e=>{if(!started||!e.buttons)return;const now=performance.now();if(now-lastSwipePunch<95)return;lastSwipePunch=now;punchAt(e.clientX,e.clientY)});
+ function landPunch(el,event){if(!started||!el||el.classList.contains('hit'))return;score++;scoreEl.textContent=score;el.classList.add('hit');if(navigator.vibrate)navigator.vibrate(22);const hit=$('hitText'),glove=$('glove'),arena=$('targetsLayer').getBoundingClientRect();const photo=el.getBoundingClientRect();const px=event?event.clientX:photo.left+photo.width/2;const py=event?event.clientY:photo.top+photo.height/2;const x=Math.max(12,Math.min(arena.width-12,px-arena.left));const y=Math.max(20,Math.min(arena.height-20,py-arena.top));glove.style.left=x+'px';glove.style.top=y+'px';hit.classList.remove('show');glove.classList.remove('swing');void glove.offsetWidth;void hit.offsetWidth;hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.style.left=x+'px';hit.style.top=Math.max(30,y-48)+'px';hit.classList.add('show');glove.classList.add('swing');setTimeout(()=>el.remove(),240);setTimeout(()=>glove.classList.remove('swing'),360)}
+ function begin(){if(!playerName){showNameStep();return}score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');layer.replaceChildren();clearInterval(interval);clearInterval(spawner);spawnCount=0;spawnBurst();spawner=setInterval(spawnBurst,1050);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
+ function finish(){started=false;clearInterval(interval);clearInterval(spawner);$('finalScore').textContent=score;const isBest=score>best;$('bestLine').textContent=isBest?'🏆 NEW PERSONAL BEST!':('Personal best: '+best);if(isBest){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}renderBoard('resultLeaderList');renderBoard('leaderList');endOverlay.classList.remove('hidden');if(score>0)submitGlobalScore()}
+ $('saveName').addEventListener('click',saveName);$('playerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});$('start').addEventListener('click',begin);$('again').addEventListener('click',begin);$('changeName').addEventListener('click',()=>showNameStep());$('resultName').addEventListener('click',()=>{endOverlay.classList.add('hidden');overlay.classList.remove('hidden');showNameStep()});$('punch').addEventListener('pointerdown',e=>{e.preventDefault();punchRandom()});document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();punchRandom()}});
+})();
+</script>
+</body>
+</html>
