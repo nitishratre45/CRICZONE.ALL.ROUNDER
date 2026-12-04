@@ -212,3 +212,19 @@ button{font:inherit;touch-action:manipulation}
 #nameStep .start-btn{margin-top:12px!important}
 #nameStep .sub-btn{min-height:48px!important}
 @media(max-width:520px){.panel{width:min(100%,480px)!important;padding:26px 20px!important}.password-field input,#playerNameInput{min-height:56px!important;font-size:14px!important}}
+
+/* Arcade gameplay polish */
+.arena{background:
+ radial-gradient(ellipse at 50% 78%,#52608038 0,transparent 42%),
+ repeating-linear-gradient(0deg,transparent 0 54px,#ffffff08 55px 56px),
+ radial-gradient(ellipse at 50% 35%,#3b4668 0%,#202a47 66%,#121b34 100%);
+}
+.arena:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#07112622,transparent 18%,transparent 82%,#07112622)}
+.flying-target{width:clamp(76px,20vw,104px);border-width:5px;box-shadow:0 12px 28px #0009,0 0 0 4px #ffffff18,0 0 26px #ffd34e55}
+.flying-target img{object-position:center 18%}
+.glove{z-index:7;font-size:clamp(72px,19vw,108px);filter:drop-shadow(0 12px 9px #0009)}
+.glove.swing{animation:swing .26s cubic-bezier(.15,.85,.2,1)}
+.stat strong{font-size:clamp(30px,8vw,40px)}
+#time{color:#fff}
+#time.urgent{color:#ff6574;text-shadow:0 0 18px #ff334f88}
+@media(max-width:420px){.arena{min-height:clamp(300px,48vh,520px)}.flying-target{width:clamp(72px,21vw,92px)}}
