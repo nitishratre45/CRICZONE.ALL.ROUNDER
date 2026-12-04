@@ -150,3 +150,6 @@ button{font:inherit;touch-action:manipulation}
 .back-btn{display:block;width:100%;min-height:44px;margin-top:10px;padding:11px 14px;border:1px solid #ffffff20;border-radius:13px;background:transparent;color:#aebbd1;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .back-btn:active{background:#ffffff12;border-color:#ffd34e66;color:#fff}
 @media(max-height:700px){#endOverlay .panel{padding:18px 18px}#endOverlay .result{width:96px;height:72px;font-size:46px;margin:8px auto 2px}#endOverlay .result-board{margin:10px 0 12px;padding-top:10px}#endOverlay .leader-list{max-height:105px}#endOverlay .start-btn{min-height:48px}}
+
+.name-error{min-height:18px;margin:8px 0 0!important;color:#ff9aa5!important;font-size:12px!important;font-weight:750;text-align:center}
+#saveName:disabled{opacity:.65;cursor:wait}
