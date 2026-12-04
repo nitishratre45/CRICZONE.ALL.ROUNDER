@@ -3,24 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10172d"><title>Global Leaderboard | CRICZONE Arcade</title>
-<style>
-:root{color-scheme:dark;--gold:#ffd65a;--bg:#10172d;--panel:#1d2742;--muted:#aeb7ca}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#414b69 0,#202943 45%,var(--bg) 100%);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:22px 14px 40px}
-main{width:min(100%,680px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-size:12px;font-weight:1000;letter-spacing:2px;color:var(--gold)}a{color:var(--gold);text-decoration:none;font-weight:900;font-size:12px}
-.hero{text-align:center;padding:24px 14px 20px}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(32px,8vw,54px);line-height:1;margin:12px 0}.hero p{color:var(--muted);font-size:13px}
-.card{border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#293653ed,#151e34ed);padding:18px;box-shadow:0 18px 50px #0005}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.card-head h2{font-size:15px;margin:0;color:var(--gold);letter-spacing:1px}.count{font-size:10px;color:var(--muted)}
-ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}.entry{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#ffffff09;border:1px solid #ffffff12}.entry:nth-child(1){background:#ffd65a18;border-color:#ffd65a77}.entry:nth-child(2){background:#c7d5e515}.entry:nth-child(3){background:#bd8a5415}.rank{font-weight:1000;color:var(--gold);font-size:15px}.name{font-weight:850;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta{font-size:10px;color:var(--muted);margin-top:3px}.score{font-size:15px;font-weight:1000;font-variant-numeric:tabular-nums;white-space:nowrap}.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px}
-.actions{display:flex;gap:10px;margin-top:16px}.btn{display:block;flex:1;text-align:center;padding:13px;border-radius:13px;background:var(--gold);color:#171b2c;font-size:12px;font-weight:1000}.btn.alt{background:#ffffff12;color:#fff;border:1px solid #ffffff20}
-.note{text-align:center;color:#8793aa;font-size:10px;margin-top:15px}
-</style></head>
+<link rel="stylesheet" href="../assets/css/leaderboard.css"></head>
 <body><main>
 <div class="top"><div class="brand">CRICZONE ARCADE</div><a href="../play/">← BACK TO GAME</a></div>
 <header class="hero"><div class="eyebrow">🏆 WORLDWIDE RANKINGS</div><h1>GLOBAL<br>LEADERBOARD</h1><p>Top players ranked by their highest punch score.</p></header>
 <section class="card"><div class="card-head"><h2>TOP PLAYERS</h2><span class="count" id="count">LIVE GLOBAL SCORES</span></div><ol id="rows"><li class="empty">Loading rankings…</li></ol><div class="actions"><a class="btn" href="../play/">PLAY NOW 🥊</a><button class="btn alt" id="refresh" type="button">↻ REFRESH</button></div><p class="note">Scores are shared across devices. Rankings update when a round is submitted.</p></section>
 </main>
-<script>
-(()=>{const API='https://punch-global-leaderboard.nitish-5.workers.dev',list=document.getElementById('rows'),count=document.getElementById('count'),refresh=document.getElementById('refresh');
-async function load(){refresh.disabled=true;refresh.textContent='LOADING…';list.innerHTML='<li class="empty">Fetching global rankings…</li>';try{const r=await fetch(API+'/api/leaderboard?limit=100',{cache:'no-store'});if(!r.ok)throw Error('Request failed');const d=await r.json(),items=Array.isArray(d.leaderboard)?d.leaderboard:[];list.replaceChildren();count.textContent=items.length+' PLAYERS';if(!items.length){list.innerHTML='<li class="empty">No scores yet. Be the first player! 🥊</li>';return}items.forEach((p,i)=>{const li=document.createElement('li');li.className='entry';const rank=document.createElement('span'),details=document.createElement('div'),name=document.createElement('div'),meta=document.createElement('div'),score=document.createElement('span');rank.className='rank';rank.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));name.className='name';name.textContent=p.name||'Player';meta.className='meta';meta.textContent='GLOBAL RANK · '+(i+1);score.className='score';score.textContent=String(p.score??p.best_score??0)+' PTS';details.append(name,meta);li.append(rank,details,score);list.append(li)})}catch(e){list.innerHTML='<li class="empty">Leaderboard is temporarily unavailable. Please try again.</li>';count.textContent='CONNECTION ISSUE'}finally{refresh.disabled=false;refresh.textContent='↻ REFRESH'}}
-refresh.addEventListener('click',load);load();})();
-</script></body></html>
+<script src="../assets/js/leaderboard.js" defer></script></body></html>
