@@ -1299,53 +1299,6 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true, received: true });
 }
 
-export async function onRequestGet({ request, env }) {
-  const url = new URL(request.url);
-
-  if (url.searchParams.get("setupwebhook") === "1") {
-    const missingBindings = [];
-    if (!env.BOT_TOKEN) missingBindings.push("BOT_TOKEN");
-    if (!env.TELEGRAM_WEBHOOK_SECRET) missingBindings.push("TELEGRAM_WEBHOOK_SECRET");
-    if (missingBindings.length) {
-      return json({
-        ok: false,
-        error: "Required Telegram secret is missing or empty in the active Pages deployment",
-        missing_bindings: missingBindings,
-        hint: "Check Pages Settings > Variables and Secrets > Production."
-      }, 503);
-    }
-
-    const webhookUrl = url.origin + "/api/telegram/webhook";
-    try {
-      const setup = await telegramCall(env, "setWebhook", {
-        url: webhookUrl,
-        secret_token: env.TELEGRAM_WEBHOOK_SECRET,
-        allowed_updates: ["message", "edited_message", "callback_query", "chat_member", "chat_join_request"],
-        drop_pending_updates: false
-      });
-      if (!setup.response.ok || !setup.result?.ok) {
-        console.error("CRICZONE setWebhook failed", setup.result);
-        return json({ ok: false, error: "Telegram setWebhook failed", telegram: setup.result }, 502);
-      }
-      const info = await telegramCall(env, "getWebhookInfo", {});
-      if (!info.response.ok || !info.result?.ok) {
-        console.error("CRICZONE getWebhookInfo failed", info.result);
-        return json({ ok: false, webhook_set: true, error: "Webhook set, but status check failed", telegram: info.result }, 502);
-      }
-      const details = info.result.result || {};
-      return json({
-        ok: true,
-        webhook_set: true,
-        url: details.url || webhookUrl,
-        pending_update_count: details.pending_update_count ?? 0,
-        last_error_message: details.last_error_message || null,
-        allowed_updates: details.allowed_updates || []
-      });
-    } catch (error) {
-      console.error("CRICZONE webhook setup exception", error);
-      return json({ ok: false, error: "Webhook setup request failed", details: String(error?.message || error) }, 502);
-    }
-  }
-
+export async function onRequestGet() {
   return json({ ok: true, service: "CRICZONE rule-based group assistant", ai: false });
 }
