@@ -240,8 +240,8 @@ button{font:inherit;touch-action:manipulation}
 @keyframes fruit-arc{
   0%{transform:translate3d(0,0,0) rotate(-18deg) scale(.72);opacity:0}
   9%{opacity:1;transform:translate3d(calc(var(--drift)*.08),-12vh,0) rotate(-7deg) scale(1)}
-  42%{transform:translate3d(calc(var(--drift)*.48),var(--peak-y,-62vh),0) rotate(13deg) scale(1.08);opacity:1}
-  58%{transform:translate3d(calc(var(--drift)*.68),calc(var(--peak-y,-62vh) - 3vh),0) rotate(19deg) scale(1.04);opacity:1}
+  42%{transform:translate3d(calc(var(--drift)*.48),var(--peak-y,-300px),0) rotate(13deg) scale(1.08);opacity:1}
+  58%{transform:translate3d(calc(var(--drift)*.68),var(--peak-y,-300px),0) rotate(19deg) scale(1.04);opacity:1}
   100%{transform:translate3d(var(--drift),8vh,0) rotate(32deg) scale(.82);opacity:0}
 }
 .flying-target.hit{animation:photo-hit .24s ease-out forwards!important}
