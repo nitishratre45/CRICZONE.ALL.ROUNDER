@@ -21,3 +21,31 @@ body{background:radial-gradient(ellipse at 50% -10%,#59617a 0,#29334e 38%,#0d142
 .btn{min-height:46px;display:grid;place-items:center;cursor:pointer;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:active{transform:translateY(2px)}button:disabled{opacity:.65;cursor:wait}
 .note{line-height:1.6}
 @media(max-width:520px){.top{align-items:center}.hero{padding-top:26px}.entry{min-height:56px}}
+
+/* Premium leaderboard navigation and podium polish */
+.top{position:sticky;top:0;z-index:20;min-height:68px;padding:10px 0 14px;background:linear-gradient(180deg,#10172df2,#10172dce);backdrop-filter:blur(16px)}
+.brand{font-size:14px;letter-spacing:1.7px;color:#fff}.brand em{font-style:normal;color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.nav-home,.nav-play{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;font-size:10px;letter-spacing:.7px;font-weight:1000}
+.nav-home{border:1px solid #ffffff25;background:#ffffff09;color:#dbe3f2}
+.nav-play{border:1px solid #ffe58a;background:linear-gradient(180deg,#ffe47a,#ffc83d);color:#171b2c;box-shadow:0 4px 0 #a9771c}
+.hero{padding:34px 14px 28px}
+.hero .eyebrow{display:flex;align-items:center;justify-content:center;gap:9px}.hero .eyebrow i{width:7px;height:7px;border-radius:50%;background:#65e6a3;box-shadow:0 0 12px #65e6a3}
+.hero-cup{font-size:54px;margin:16px auto 8px;filter:drop-shadow(0 10px 18px #ffd65a55);animation:cupFloat 3s ease-in-out infinite}
+@keyframes cupFloat{50%{transform:translateY(-6px) rotate(4deg)}}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-stats span{padding:8px 11px;border:1px solid #ffffff18;border-radius:99px;background:#ffffff08;color:#cbd5e6;font-size:9px;font-weight:900;letter-spacing:.7px}
+.card{border:1px solid #ffd65a30}
+.card-head{padding-bottom:14px;border-bottom:1px solid #ffffff18}
+.card-head h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:24px;letter-spacing:1px}
+.count{padding:7px 10px;border-radius:99px;background:#65e6a315;color:#83efb5;border:1px solid #65e6a333;font-size:9px}
+.entry{grid-template-columns:46px minmax(0,1fr) auto;min-height:68px;padding:13px 15px;background:linear-gradient(110deg,#ffffff0d,#ffffff05);border-color:#ffffff17}
+.entry:nth-child(1){background:linear-gradient(110deg,#ffd65a25,#ffd65a09);border-color:#ffd65a88;box-shadow:inset 3px 0 #ffd65a}
+.entry:nth-child(2){border-color:#c7d5e540}.entry:nth-child(3){border-color:#bd8a5440}
+.rank{font-size:17px}.entry:nth-child(1) .rank{font-size:25px}
+.name{font-size:14px}.meta{font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.score{color:var(--gold);font-size:16px}
+.actions{margin-top:20px}.btn{border-radius:13px}.btn.alt{background:#ffffff0c}
+@media(max-width:520px){.top{min-height:60px}.brand{font-size:11px;letter-spacing:1px}.nav-home,.nav-play{padding:9px 10px;font-size:9px}.hero{padding:25px 6px 22px}.hero-cup{font-size:45px}.hero-stats{gap:6px}.hero-stats span{font-size:8px;padding:7px 8px}.entry{min-height:60px;padding:10px}.name{font-size:12px}.score{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.hero-cup{animation:none}}
