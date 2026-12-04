@@ -149,3 +149,40 @@
   .nav-link,.nav-account{font-size:7px;padding-left:4px;padding-right:4px}
   .nav-play{font-size:7px;padding-left:7px;padding-right:7px}
 }
+
+
+/* Prize rewards panel */
+.rewards{
+  margin:0 0 28px;padding:25px 22px 22px;
+  border:1px solid #ffd65a55;border-radius:21px;
+  background:radial-gradient(ellipse at 50% 0%,#ffd65a16,transparent 65%),linear-gradient(145deg,#ffffff0d,#ffffff04);
+  box-shadow:0 16px 36px #0003;text-align:center;
+}
+.rewards-heading h2{
+  margin:6px 0 5px;font-family:'Barlow Condensed',Impact,sans-serif;
+  font-size:36px;letter-spacing:1px;
+}
+.rewards-heading p{margin:0 0 19px;color:var(--muted);font-size:12px;line-height:1.6}
+.reward-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.reward-card{
+  min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;padding:17px 10px 15px;border:1px solid #ffffff20;border-radius:16px;
+  background:linear-gradient(155deg,#ffffff10,#ffffff04);
+}
+.reward-first{border-color:#ffd65a99;background:linear-gradient(155deg,#ffd65a24,#ffffff05);box-shadow:inset 0 1px #ffd65a22}
+.reward-medal{font-size:27px;line-height:1.2}
+.reward-place{font-size:9px;font-weight:950;letter-spacing:1.2px;color:#dce3f0}
+.reward-card strong{font-family:'Barlow Condensed',Impact,sans-serif;font-size:37px;line-height:1;color:var(--gold);font-weight:900}
+.reward-caption{font-size:8px;letter-spacing:1.3px;font-weight:900;color:#8f9bb2}
+@media(max-width:650px){
+ .rewards{padding:19px 13px 15px;margin-bottom:23px}
+ .rewards-heading h2{font-size:31px}
+ .rewards-heading p{font-size:11px;margin-bottom:14px}
+ .reward-cards{gap:7px}
+ .reward-card{padding:13px 5px 12px;border-radius:13px;gap:5px}
+ .reward-medal{font-size:23px}
+ .reward-place{font-size:8px;letter-spacing:.5px}
+ .reward-card strong{font-size:31px}
+ .reward-caption{font-size:7px;letter-spacing:.6px}
+}
+@media(max-width:350px){.reward-card strong{font-size:27px}.reward-place{font-size:7px}}
