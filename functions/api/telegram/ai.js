@@ -675,16 +675,15 @@ async function handleText({ request, env, message }) {
 
   const value = normalize(userText);
   const reply = (text, replyMarkup, parseMode) => send(env, chatId, text, message.message_id, replyMarkup, parseMode);
-  const command = userText.split(/\\s+/)[0].toLowerCase().replace(/@\\w+$/, "");
 
   // Health/help commands must work even if the optional conversation-state D1 table is unavailable.
-  if (/^\\/(?:start|ping)(?:@\\w+)?$/i.test(userText)) {
-    return reply("🟢 <b>CRICZONE BOT IS ONLINE</b>\\n\\n<i>What would you like to find?</i>\\n\\n• Send a team matchup\\n• Send a broadcaster name\\n• Send a channel name\\n\\n<blockquote>Example: <code>India vs New Zealand</code></blockquote>", undefined, "HTML");
+  if (/^\/(?:start|ping)(?:@\w+)?$/i.test(userText)) {
+    return reply("🟢 <b>CRICZONE BOT IS ONLINE</b>\n\n<i>What would you like to find?</i>\n\n• Send a team matchup\n• Send a broadcaster name\n• Send a channel name\n\n<blockquote>Example: <code>India vs New Zealand</code></blockquote>", undefined, "HTML");
   }
-  if (/^\\/help(?:@\\w+)?$/i.test(userText)) {
-    return reply("📖 <b>CRICZONE HELP</b>\\n\\n🏏 <b>Match:</b> <code>India vs New Zealand</code>\\n📺 <b>Broadcaster:</b> <code>Sony Sports</code>\\n🔎 <b>Channel:</b> <code>Sony Sports Ten 1 HD</code>", undefined, "HTML");
+  if (/^\/help(?:@\w+)?$/i.test(userText)) {
+    return reply("📖 <b>CRICZONE HELP</b>\n\n🏏 <b>Match:</b> <code>India vs New Zealand</code>\n📺 <b>Broadcaster:</b> <code>Sony Sports</code>\n🔎 <b>Channel:</b> <code>Sony Sports Ten 1 HD</code>", undefined, "HTML");
   }
-  if (/^\\/(?:users|userstats|exportusers|broadcast|cancelbroadcast)(?:@\\w+)?(?:\\s|$)/i.test(userText)) {
+  if (/^\/(?:users|userstats|exportusers|broadcast|cancelbroadcast)(?:@\w+)?(?:\s|$)/i.test(userText)) {
     return reply("🔐 Admin commands are available in the bot's private chat. Open @CRICZONE_ADMIN_BOT and send the command there.");
   }
 
@@ -694,7 +693,7 @@ async function handleText({ request, env, message }) {
     await ensureTable(env.TELEGRAM_DB);
   } catch (error) {
     console.error("CRICZONE group conversation table unavailable", error);
-    return reply("⚠️ <b>CRICZONE search is temporarily unavailable.</b>\\n\\nThe bot is online, but its conversation database is not responding. Please try again shortly.", undefined, "HTML");
+    return reply("⚠️ <b>CRICZONE search is temporarily unavailable.</b>\n\nThe bot is online, but its conversation database is not responding. Please try again shortly.", undefined, "HTML");
   }
   const memory = await loadBotMemory(request);
 
