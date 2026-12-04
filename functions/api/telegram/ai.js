@@ -235,8 +235,15 @@ async function telegramCall(env, method, payload) {
 }
 
 async function handlePrivateMessage({ env, message }) {
-  await ensureBroadcastTables(env.TELEGRAM_DB);
-  await registerPrivateUser(env.TELEGRAM_DB, message);
+  // User registration is best-effort: a D1 error must never prevent the bot replying.
+  let registrationError = null;
+  try {
+    await ensureBroadcastTables(env.TELEGRAM_DB);
+    await registerPrivateUser(env.TELEGRAM_DB, message);
+  } catch (error) {
+    registrationError = error;
+    console.error("CRICZONE audience registration failed; continuing command handling", error);
+  }
   const adminIds = getAdminIds(env);
   const senderId = String(message.from?.id || '');
   const isAdmin = adminIds.includes(senderId);
@@ -266,84 +273,81 @@ async function handlePrivateMessage({ env, message }) {
 
   if (command === '/userstats' || command === '/users' || command === '/exportusers') {
     if (!isAdmin) {
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⛔ This command is available to admins only.' });
+      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⛔ Admin access required. Send /myid and add that numeric ID to TELEGRAM_ADMIN_IDS in Cloudflare Pages settings.' });
       return;
     }
 
-    if (command === '/userstats') {
-      let snapshot;
-      try { snapshot = await getTelegramUsersSnapshot(env); }
-      catch (error) {
-        console.error('Telegram /userstats KV snapshot unavailable', error);
-        await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⚠️ User snapshot is not available yet. Please ask an admin to open the Telegram Admin Dashboard once to generate it.' });
+    // Read the live D1 audience table. Do not depend on an optional/stale KV snapshot.
+    try {
+      await ensureBroadcastTables(env.TELEGRAM_DB);
+      if (command === '/userstats') {
+        const stats = await env.TELEGRAM_DB.prepare(
+          'SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN active=1 THEN 1 ELSE 0 END),0) AS active, COALESCE(MAX(last_seen_at),0) AS last_seen FROM telegram_broadcast_users'
+        ).first();
+        const total = Number(stats?.total || 0);
+        const active = Number(stats?.active || 0);
+        await telegramCall(env, 'sendMessage', {
+          chat_id: chatId,
+          text: '👥 CRICZONE USER STATS\\n\\n📋 Total registered: ' + total + '\\n✅ Active: ' + active + '\\n🚫 Inactive: ' + (total-active) + '\\n🕒 Latest activity: ' + (stats?.last_seen ? new Date(Number(stats.last_seen)*1000).toISOString() : 'No activity') + '\\n🗂 Source: Live Telegram D1 database'
+        });
         return;
       }
-      const total = snapshot.users.length;
-      const active = Number(snapshot.counts?.active ?? snapshot.users.filter(user => user.status === 'active').length);
-      const inactive = Number(snapshot.counts?.inactive ?? (total - active));
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '👥 CRICZONE USER STATS\n\n📋 Total registered: ' + total + '\n✅ Active: ' + active + '\n🚫 Inactive/blocked: ' + inactive + '\n🕒 Last updated: ' + formatSnapshotUpdatedAt(snapshot) + '\n🗂 Source: Daily KV snapshot' });
-      return;
-    }
 
-    if (command === '/exportusers') {
-      let snapshot;
-      try { snapshot = await getTelegramUsersSnapshot(env); }
-      catch (error) {
-        console.error('Telegram /exportusers KV snapshot unavailable', error);
-        await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⚠️ User snapshot is not available yet. Please ask an admin to open the Telegram Admin Dashboard once to generate it.' });
+      const countRow = await env.TELEGRAM_DB.prepare('SELECT COUNT(*) AS total FROM telegram_broadcast_users').first();
+      const count = Number(countRow?.total || 0);
+      if (command === '/exportusers') {
+        const result = await env.TELEGRAM_DB.prepare(
+          'SELECT user_id,first_name,last_name,username,started_at,last_seen_at,active FROM telegram_broadcast_users ORDER BY last_seen_at DESC'
+        ).all();
+        const rows = result.results || [];
+        if (!rows.length) {
+          await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '📭 No registered users found in Telegram D1.' });
+          return;
+        }
+        const csvEscape = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+        const csv = ['user_id,first_name,last_name,username,registered_at,last_seen_at,active'].concat(rows.map(row => [
+          row.user_id,row.first_name,row.last_name,row.username,row.started_at,row.last_seen_at,row.active
+        ].map(csvEscape).join(','))).join('\\n');
+        const form = new FormData();
+        form.append('chat_id', String(chatId));
+        form.append('caption', '📥 CRICZONE live D1 users export (' + rows.length + ' users)');
+        form.append('document', new Blob([csv], {type:'text/csv;charset=utf-8'}), 'criczone_registered_users.csv');
+        const response = await fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/sendDocument', {method:'POST',body:form});
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+          console.error('CRICZONE D1 user export failed', result);
+          await telegramCall(env, 'sendMessage', {chat_id:chatId,text:'⚠️ CSV export failed: ' + String(result.description || 'Telegram API error')});
+        }
         return;
       }
-      const rows = snapshot.users.map(user => ({
-        user_id: user.user_id, first_name: user.first_name, last_name: user.last_name,
-        username: user.username, started_at: user.started_at, last_seen_at: user.last_seen_at,
-        active: user.status === 'active' ? 1 : 0
-      }));
+
+      const parts = text.split(/\\s+/);
+      const page = Math.max(1, parseInt(parts[1] || '1',10) || 1);
+      const perPage = 10;
+      const offset = (page-1)*perPage;
+      const result = await env.TELEGRAM_DB.prepare(
+        'SELECT user_id,first_name,last_name,username,started_at,active FROM telegram_broadcast_users ORDER BY last_seen_at DESC LIMIT ? OFFSET ?'
+      ).bind(perPage,offset).all();
+      const rows = result.results || [];
+      const pages = Math.max(1,Math.ceil(count/perPage));
       if (!rows.length) {
-        await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '📭 No registered users found to export.' });
+        await telegramCall(env,'sendMessage',{chat_id:chatId,text:page===1?'📭 No registered users found.':'❌ Page not found. Total pages: '+pages});
         return;
       }
-      const csvEscape = (value) => '"' + String(value ?? '').replace(/"/g, '""') + '"';
-      const csv = ['user_id,first_name,last_name,username,registered_at,last_seen_at,active'].concat(rows.map(row => [
-        row.user_id, row.first_name, row.last_name, row.username,
-        row.started_at, row.last_seen_at, row.active
-      ].map(csvEscape).join(','))).join('\n');
-      const form = new FormData();
-      form.append('chat_id', String(chatId));
-      form.append('caption', '📥 CRICZONE registered users export (' + rows.length + ' users)\n🕒 Last updated: ' + formatSnapshotUpdatedAt(snapshot));
-      form.append('document', new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'criczone_registered_users.csv');
-      const response = await fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/sendDocument', { method: 'POST', body: form });
-      const result = await response.json();
-      if (!response.ok || !result.ok) console.error('CRICZONE user export failed', result);
-      return;
+      const lines = rows.map((u,i) => {
+        const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'No name';
+        const username=u.username?'@'+u.username:'No username';
+        const registered=u.started_at?new Date(Number(u.started_at)*1000).toISOString().slice(0,10):'Unknown';
+        return (i+1+offset)+'. '+name+'\\n   '+username+'\\n   ID: '+u.user_id+'\\n   Registered: '+registered+'\\n   Status: '+(Number(u.active)?'Active':'Inactive');
+      });
+      await telegramCall(env,'sendMessage',{
+        chat_id:chatId,
+        text:'👥 CRICZONE REGISTERED USERS\\nPage '+page+'/'+pages+' • Total: '+count+'\\n🗂 Source: Live Telegram D1 database\\n\\n'+lines.join('\\n\\n')+'\\n\\nNext page: /users '+(page+1)
+      });
+    } catch (error) {
+      console.error('CRICZONE D1 user command failed',error);
+      await telegramCall(env,'sendMessage',{chat_id:chatId,text:'⚠️ Could not read the Telegram D1 users table. Database error: '+String(error?.message||error).slice(0,250)});
     }
-
-    let snapshot;
-    try { snapshot = await getTelegramUsersSnapshot(env); }
-    catch (error) {
-      console.error('Telegram /users KV snapshot unavailable', error);
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⚠️ User snapshot is not available yet. Please ask an admin to open the Telegram Admin Dashboard once to generate it.' });
-      return;
-    }
-    const parts = text.split(/\s+/);
-    const page = Math.max(1, parseInt(parts[1] || '1', 10) || 1);
-    const perPage = 10;
-    const count = snapshot.users.length;
-    const list = snapshot.users.slice((page-1)*perPage, page*perPage).map(user => ({
-      user_id: user.user_id, first_name: user.first_name, last_name: user.last_name,
-      username: user.username, started_at: user.started_at, active: user.status === 'active' ? 1 : 0
-    }));
-    if (!list.length) {
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: page === 1 ? '📭 No registered users found.' : '❌ Page not found. Total pages: ' + Math.max(1, Math.ceil(count/perPage)) });
-      return;
-    }
-    const lines = list.map((u, i) => {
-      const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'No name';
-      const username = u.username ? '@' + u.username : 'No username';
-      const registered = u.started_at ? new Date(Number(u.started_at)*1000).toISOString().slice(0,10) : 'Unknown';
-      return (i+1+(page-1)*perPage) + '. ' + name + '\n   ' + username + '\n   ID: ' + u.user_id + '\n   Registered: ' + registered + '\n   Status: ' + (Number(u.active) ? 'Active' : 'Inactive');
-    });
-    const pages = Math.max(1, Math.ceil(count/perPage));
-    await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '👥 CRICZONE REGISTERED USERS\nPage ' + page + '/' + pages + ' • Total: ' + count + '\n🕒 Last updated: ' + formatSnapshotUpdatedAt(snapshot) + '\n\n' + lines.join('\n\n') + '\n\nNext page: /users ' + (page+1) });
     return;
   }
 
