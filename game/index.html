@@ -74,11 +74,31 @@ button{font:inherit;touch-action:manipulation}
 @media(max-height:700px){.app{gap:9px}.arena{min-height:270px}.target{width:clamp(125px,30vh,155px)}.nameplate{font-size:10px}.glove{font-size:64px}.panel{padding:22px 20px}.panel h1{font-size:29px}.punch-btn{padding:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Player profile + local leaderboard */
+#playerNameInput{display:block;width:100%;margin:18px 0 4px;padding:15px 16px;border:1px solid #ffffff35;border-radius:14px;background:#0d1428;color:#fff;font:600 16px inherit;outline:none;text-align:center;box-shadow:inset 0 2px 8px #0004}
+#playerNameInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd34e24}
+#playerNameInput::placeholder{color:#8490a8}
+.sub-btn{width:100%;margin-top:12px;padding:11px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff0b;color:#cbd3e2;font-weight:800;font-size:12px;letter-spacing:.7px}
+.leaderboard{margin-top:20px;text-align:left;border-top:1px solid #ffffff20;padding-top:15px}
+.leader-title{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:12px;font-weight:1000;letter-spacing:1px}
+.leader-title small{font-size:9px;color:#aeb7ca;letter-spacing:1.2px}
+.leader-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:190px;overflow:auto}
+.leader-list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08;font-size:12px}
+.leader-list li:first-child{border-color:#ffd34e55;background:#ffd34e12}
+.leader-list .rank{color:var(--gold);font-weight:1000}
+.leader-list .player{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.leader-list .points{font-variant-numeric:tabular-nums;font-weight:1000;color:#fff}
+.leader-list .empty-board{display:block;color:#aeb7ca;text-align:center;padding:12px;font-size:11px}
+.board-note{font-size:10px!important;color:#8994aa!important;text-align:center;margin:8px 0 0}
+.result-board{margin:14px 0 6px}
+@media(max-height:760px){.panel{max-height:94svh;overflow:auto}.leader-list{max-height:125px}.leaderboard{margin-top:12px;padding-top:10px}}
+
 </style>
 </head>
 <body>
 <main class="app">
-  <div class="topline"><div class="brand">CRICZONE ARCADE</div><div class="tag">PUNCH CHALLENGE · 60 SEC</div></div>
+  <div class="topline"><div class="brand">CRICZONE ARCADE</div><div class="tag">PLAYER: <span id="playerTag">GUEST</span></div></div>
   <section class="stats" aria-label="Game statistics">
     <div class="stat"><small>PUNCHES</small><strong id="score">0</strong></div>
     <div class="stat"><small>TIME LEFT</small><strong id="time">60</strong></div>
@@ -103,9 +123,23 @@ button{font:inherit;touch-action:manipulation}
 <div class="overlay" id="overlay">
   <div class="panel">
     <div class="eyebrow">CRICZONE ARCADE PRESENTS</div>
-    <h1>GAMBHIR<br>PUNCH CHALLENGE</h1>
-    <p>You have <b>60 seconds</b>. Throw as many punches as possible and beat your high score!</p>
-    <button class="start-btn" id="start">START GAME</button>
+    <section id="nameStep">
+      <h1>ENTER YOUR<br>PLAYER NAME</h1>
+      <p>Your name will be saved on this device. It stays here until browser/site data is cleared.</p>
+      <input id="playerNameInput" type="text" maxlength="18" autocomplete="nickname" placeholder="Enter your name" aria-label="Player name">
+      <button class="start-btn" id="saveName">SAVE & CONTINUE</button>
+    </section>
+    <section id="welcomeStep" class="hidden">
+      <h1>GAMBHIR<br>PUNCH CHALLENGE</h1>
+      <p>Ready, <b id="welcomeName">Player</b>? You have <b>60 seconds</b> to set your best score!</p>
+      <button class="start-btn" id="start">START GAME</button>
+      <button class="sub-btn" id="changeName" type="button">CHANGE PLAYER NAME</button>
+    </section>
+    <section class="leaderboard">
+      <div class="leader-title">🏆 DEVICE LEADERBOARD <small>TOP 10</small></div>
+      <ol id="leaderList" class="leader-list"><li class="empty-board">No scores yet — play the first round!</li></ol>
+      <p class="board-note">Scores saved only on this device/browser.</p>
+    </section>
   </div>
 </div>
 <div class="overlay hidden" id="endOverlay">
@@ -114,19 +148,29 @@ button{font:inherit;touch-action:manipulation}
     <div class="result" id="finalScore">0</div>
     <p>Total punches landed</p>
     <p id="bestLine"></p>
+    <div class="leaderboard result-board"><div class="leader-title">🏆 LEADERBOARD <small>TOP 10</small></div><ol id="resultLeaderList" class="leader-list"></ol></div>
     <button class="start-btn" id="again">PLAY AGAIN</button>
+    <button class="sub-btn" id="resultName" type="button">CHANGE PLAYER NAME</button>
   </div>
 </div>
 <script>
 (()=> {
  const $=id=>document.getElementById(id);
  const scoreEl=$('score'),timeEl=$('time'),bar=$('bar'),overlay=$('overlay'),endOverlay=$('endOverlay');
- let score=0,remaining=60,started=false,interval=null,best=0;
- try{best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}
- function begin(){score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');clearInterval(interval);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
- function finish(){started=false;clearInterval(interval);$('finalScore').textContent=score;$('bestLine').textContent=score>best?'🏆 NEW PERSONAL BEST!':('Best score: '+best);if(score>best){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}endOverlay.classList.remove('hidden')}
+ const NAME_KEY='gambhirPunchPlayerName',BOARD_KEY='gambhirPunchLeaderboard';
+ let score=0,remaining=60,started=false,interval=null,best=0,playerName='';
+ const readBoard=()=>{try{const v=JSON.parse(localStorage.getItem(BOARD_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+ const writeBoard=v=>{try{localStorage.setItem(BOARD_KEY,JSON.stringify(v))}catch(e){}};
+ function renderBoard(id){const list=$(id);if(!list)return;list.replaceChildren();const rows=readBoard().sort((a,b)=>b.score-a.score||a.time-b.time).slice(0,10);if(!rows.length){const li=document.createElement('li');li.className='empty-board';li.textContent='No scores yet — play the first round!';list.append(li);return}rows.forEach((row,i)=>{const li=document.createElement('li'),rank=document.createElement('span'),name=document.createElement('span'),points=document.createElement('span');rank.className='rank';rank.textContent=['🥇','🥈','🥉'][i]||('#'+(i+1));name.className='player';name.textContent=row.name||'Player';points.className='points';points.textContent=String(row.score)+' punches';li.append(rank,name,points);list.append(li)})}
+ function showNameStep(){ $('nameStep').classList.remove('hidden');$('welcomeStep').classList.add('hidden');$('playerNameInput').value=playerName;setTimeout(()=>$('playerNameInput').focus(),100)}
+ function showWelcome(){ $('nameStep').classList.add('hidden');$('welcomeStep').classList.remove('hidden');$('welcomeName').textContent=playerName;$('playerTag').textContent=playerName.toUpperCase();renderBoard('leaderList') }
+ function saveName(){const value=$('playerNameInput').value.trim().replace(/\s+/g,' ');if(!value){$('playerNameInput').focus();$('playerNameInput').setCustomValidity('Please enter your player name');$('playerNameInput').reportValidity();return}playerName=value.slice(0,18);try{localStorage.setItem(NAME_KEY,playerName)}catch(e){}showWelcome()}
+ try{playerName=localStorage.getItem(NAME_KEY)||'';best=Number(localStorage.getItem('gambhirPunchBest')||0)}catch(e){}
+ if(playerName){showWelcome()}else{showNameStep()}
+ function begin(){if(!playerName){showNameStep();return}score=0;remaining=60;started=true;scoreEl.textContent='0';timeEl.textContent='60';bar.style.width='100%';overlay.classList.add('hidden');endOverlay.classList.add('hidden');clearInterval(interval);interval=setInterval(()=>{remaining=Math.max(0,remaining-1);timeEl.textContent=remaining;bar.style.width=(remaining/60*100)+'%';if(remaining<=0)finish()},1000)}
+ function finish(){started=false;clearInterval(interval);$('finalScore').textContent=score;const isBest=score>best;$('bestLine').textContent=isBest?'🏆 NEW PERSONAL BEST!':('Personal best: '+best);if(isBest){best=score;try{localStorage.setItem('gambhirPunchBest',String(best))}catch(e){}}if(score>0){const board=readBoard();board.push({name:playerName,score,time:Date.now()});board.sort((a,b)=>b.score-a.score||a.time-b.time);writeBoard(board.slice(0,50))}renderBoard('resultLeaderList');renderBoard('leaderList');endOverlay.classList.remove('hidden')}
  function punch(){if(!started)return;score++;scoreEl.textContent=score;const target=$('target'),glove=$('glove'),hit=$('hitText');target.classList.remove('hit');glove.classList.remove('swing');hit.classList.remove('show');void target.offsetWidth;target.classList.add('hit');glove.classList.add('swing');hit.textContent=['OOF!','POW!','BAM!','THWACK!'][Math.floor(Math.random()*4)];hit.classList.add('show');if(navigator.vibrate)navigator.vibrate(18);setTimeout(()=>target.classList.remove('hit'),130);setTimeout(()=>glove.classList.remove('swing'),250)}
- $('start').addEventListener('click',begin);$('again').addEventListener('click',begin);$('punch').addEventListener('pointerdown',e=>{e.preventDefault();punch()});$('target').addEventListener('pointerdown',e=>{e.preventDefault();punch()});document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();punch()}});
+ $('saveName').addEventListener('click',saveName);$('playerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});$('start').addEventListener('click',begin);$('again').addEventListener('click',begin);$('changeName').addEventListener('click',()=>{showNameStep()});$('resultName').addEventListener('click',()=>{endOverlay.classList.add('hidden');overlay.classList.remove('hidden');showNameStep()});$('punch').addEventListener('pointerdown',e=>{e.preventDefault();punch()});$('target').addEventListener('pointerdown',e=>{e.preventDefault();punch()});document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();punch()}});
 })();
 </script>
 </body>
