@@ -236,12 +236,10 @@ async function telegramCall(env, method, payload) {
 
 async function handlePrivateMessage({ env, message }) {
   // User registration is best-effort: a D1 error must never prevent the bot replying.
-  let registrationError = null;
   try {
     await ensureBroadcastTables(env.TELEGRAM_DB);
     await registerPrivateUser(env.TELEGRAM_DB, message);
   } catch (error) {
-    registrationError = error;
     console.error("CRICZONE audience registration failed; continuing command handling", error);
   }
   const adminIds = getAdminIds(env);
@@ -288,7 +286,7 @@ async function handlePrivateMessage({ env, message }) {
         const active = Number(stats?.active || 0);
         await telegramCall(env, 'sendMessage', {
           chat_id: chatId,
-          text: '👥 CRICZONE USER STATS\\n\\n📋 Total registered: ' + total + '\\n✅ Active: ' + active + '\\n🚫 Inactive: ' + (total-active) + '\\n🕒 Latest activity: ' + (stats?.last_seen ? new Date(Number(stats.last_seen)*1000).toISOString() : 'No activity') + '\\n🗂 Source: Live Telegram D1 database'
+          text: '👥 CRICZONE USER STATS\n\n📋 Total registered: ' + total + '\n✅ Active: ' + active + '\n🚫 Inactive: ' + (total-active) + '\n🕒 Latest activity: ' + (stats?.last_seen ? new Date(Number(stats.last_seen)*1000).toISOString() : 'No activity') + '\n🗂 Source: Live Telegram D1 database'
         });
         return;
       }
@@ -307,7 +305,7 @@ async function handlePrivateMessage({ env, message }) {
         const csvEscape = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
         const csv = ['user_id,first_name,last_name,username,registered_at,last_seen_at,active'].concat(rows.map(row => [
           row.user_id,row.first_name,row.last_name,row.username,row.started_at,row.last_seen_at,row.active
-        ].map(csvEscape).join(','))).join('\\n');
+        ].map(csvEscape).join(','))).join('\n');
         const form = new FormData();
         form.append('chat_id', String(chatId));
         form.append('caption', '📥 CRICZONE live D1 users export (' + rows.length + ' users)');
@@ -321,7 +319,7 @@ async function handlePrivateMessage({ env, message }) {
         return;
       }
 
-      const parts = text.split(/\\s+/);
+      const parts = text.split(/\s+/);
       const page = Math.max(1, parseInt(parts[1] || '1',10) || 1);
       const perPage = 10;
       const offset = (page-1)*perPage;
@@ -338,11 +336,11 @@ async function handlePrivateMessage({ env, message }) {
         const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'No name';
         const username=u.username?'@'+u.username:'No username';
         const registered=u.started_at?new Date(Number(u.started_at)*1000).toISOString().slice(0,10):'Unknown';
-        return (i+1+offset)+'. '+name+'\\n   '+username+'\\n   ID: '+u.user_id+'\\n   Registered: '+registered+'\\n   Status: '+(Number(u.active)?'Active':'Inactive');
+        return (i+1+offset)+'. '+name+'\n   '+username+'\n   ID: '+u.user_id+'\n   Registered: '+registered+'\n   Status: '+(Number(u.active)?'Active':'Inactive');
       });
       await telegramCall(env,'sendMessage',{
         chat_id:chatId,
-        text:'👥 CRICZONE REGISTERED USERS\\nPage '+page+'/'+pages+' • Total: '+count+'\\n🗂 Source: Live Telegram D1 database\\n\\n'+lines.join('\\n\\n')+'\\n\\nNext page: /users '+(page+1)
+        text:'👥 CRICZONE REGISTERED USERS\nPage '+page+'/'+pages+' • Total: '+count+'\n🗂 Source: Live Telegram D1 database\n\n'+lines.join('\n\n')+'\n\nNext page: /users '+(page+1)
       });
     } catch (error) {
       console.error('CRICZONE D1 user command failed',error);
@@ -1303,6 +1301,32 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true, received: true });
 }
 
-export async function onRequestGet() {
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  if (url.searchParams.get("setupwebhook") === "1") {
+    if (!env.BOT_TOKEN || !env.TELEGRAM_WEBHOOK_SECRET) {
+      return json({ ok: false, error: "BOT_TOKEN or TELEGRAM_WEBHOOK_SECRET binding missing" }, 503);
+    }
+    const webhookUrl = url.origin + "/api/telegram/webhook";
+    const setup = await telegramCall(env, "setWebhook", {
+      url: webhookUrl,
+      secret_token: env.TELEGRAM_WEBHOOK_SECRET,
+      allowed_updates: ["message", "edited_message", "callback_query", "chat_member", "chat_join_request"],
+      drop_pending_updates: false
+    });
+    if (!setup.response.ok || !setup.result.ok) {
+      console.error("CRICZONE setWebhook failed", setup.result);
+      return json({ ok: false, error: "Telegram setWebhook failed", details: setup.result }, 502);
+    }
+    const info = await telegramCall(env, "getWebhookInfo", {});
+    return json({
+      ok: Boolean(info.response.ok && info.result.ok),
+      webhook_set: true,
+      url: info.result?.result?.url || webhookUrl,
+      pending_update_count: info.result?.result?.pending_update_count ?? null,
+      last_error_message: info.result?.result?.last_error_message || null,
+      allowed_updates: info.result?.result?.allowed_updates || []
+    });
+  }
   return json({ ok: true, service: "CRICZONE rule-based group assistant", ai: false });
 }
