@@ -365,9 +365,10 @@ function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("sh
 function channelName(item){return String(item.name||item.title||item.channelName||item.channel_name||item.label||item.id||"Unnamed Channel")}
 function channelLogo(item){return item.logo||item.logoUrl||item.image||item.icon||""}
 function safeHttpUrl(value){try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.href:""}catch(e){return ""}}
-// Per-channel iframe restrictions are intentionally preserved for embed security.
+// SKY1 and M2 require unsandboxed embeds; all other channels keep their sandbox.
 function applyChannelFramePolicy(frame,item){
- if(String(item.id||"").trim().toLowerCase()==="sky1"){
+ const channelId=String(item.id||"").trim().toLowerCase();
+ if(channelId==="sky1"||channelId==="m2"){
   frame.removeAttribute("sandbox");
  }else{
   frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
