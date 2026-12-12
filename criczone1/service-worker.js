@@ -1,7 +1,7 @@
 "use strict";
 
 /* CRICZONE1 shell cache only. Live JSON feeds, player URLs and media are never cached. */
-const CACHE_NAME = "criczone1-shell-v2";
+const CACHE_NAME = "criczone1-shell-v3";
 const SCOPE_URL = self.registration.scope;
 const SHELL_URLS = [
   new URL("./", SCOPE_URL).href,
