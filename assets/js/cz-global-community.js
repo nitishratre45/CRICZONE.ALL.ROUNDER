@@ -170,7 +170,29 @@
     setPopupPhoto(popupPhotoIndex+1);
   },1000);
 
-  function closePopup(){popup.classList.remove("cz-show");}
+  var popupVisible = false;
+  var nextPopupTimer = null;
+
+  function showPopup() {
+    if (popupVisible || document.hidden) {
+      // If the page is in the background, retry shortly after it becomes active.
+      nextPopupTimer = window.setTimeout(showPopup, 5000);
+      return;
+    }
+    popupVisible = true;
+    popup.classList.add("cz-show");
+    popup.querySelector(".cz-community-close").focus({preventScroll:true});
+  }
+
+  function closePopup() {
+    popup.classList.remove("cz-show");
+    if (!popupVisible) return;
+    popupVisible = false;
+    // Bring the popup back one minute after the user dismisses it.
+    if (nextPopupTimer) window.clearTimeout(nextPopupTimer);
+    nextPopupTimer = window.setTimeout(showPopup, 60000);
+  }
+
   /* Navigate directly to the invite in the same tab so desktop Telegram/browser handoff is not blocked as a popup. */
   var joinLink=popup.querySelector(".cz-community-join");
   joinLink.addEventListener("click",function(event){
@@ -181,14 +203,18 @@
   /* Dismiss only through the explicit close button. */
   popup.querySelector(".cz-community-close").addEventListener("click",closePopup);
 
-  /* Hide the loading screen after 2 seconds; show the community popup at 5 seconds. */
+  /* Hide the loading screen after 2 seconds; show the first community popup at 5 seconds. */
   window.setTimeout(function(){
     window.clearInterval(rotateTimer);
     loader.classList.add("cz-hide");
   },2000);
-  window.setTimeout(function(){
-    popup.classList.add("cz-show");
-    popup.querySelector(".cz-community-close").focus({preventScroll:true});
-  },5000);
-  window.addEventListener("pagehide",function(){if(rotateTimer)window.clearInterval(rotateTimer);window.clearInterval(popupRotate);window.clearInterval(brandPhotoTimer);legacyObserver.disconnect();});
+  nextPopupTimer = window.setTimeout(showPopup, 5000);
+
+  window.addEventListener("pagehide",function(){
+    if(rotateTimer)window.clearInterval(rotateTimer);
+    window.clearInterval(popupRotate);
+    window.clearInterval(brandPhotoTimer);
+    if(nextPopupTimer)window.clearTimeout(nextPopupTimer);
+    legacyObserver.disconnect();
+  });
 })();
