@@ -157,14 +157,7 @@
   `;
   document.head.appendChild(style);
 
-  function removeLegacyPopups() {
-    ["cz-tg-local-modal","cz5-tg-modal","telegramModal","tgOverlay"].forEach(function(id){
-      var el=document.getElementById(id); if(el) el.remove();
-    });
-  }
-  removeLegacyPopups();
-  var legacyObserver = new MutationObserver(removeLegacyPopups);
-  legacyObserver.observe(document.documentElement,{childList:true,subtree:true});
+
 
   var loader=document.createElement("div");
   loader.id="cz-global-loader";
