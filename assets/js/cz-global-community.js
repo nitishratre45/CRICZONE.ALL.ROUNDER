@@ -170,10 +170,7 @@
     showPhotoPair(loadImages,photoIndex);
   }
   setPhoto(0);
-  // Show Rohit for 1 second, then Virat for 1 second; loader still ends at 2 seconds.
-  var rotateTimer=window.setInterval(function(){
-    if(!document.hidden)setPhoto(photoIndex+1);
-  },1000);
+  // Loader photo rotation starts/stops with page visibility in startRuntime().
 
   var popup=document.createElement("div");
   popup.id="cz-global-community";
@@ -187,7 +184,6 @@
   }
   setPopupPhoto(0);
   var popupVisible = false;
-  var popupHasOpened = false;
   var popupTimer = null;
   var popupDueAt = 0;
   var popupRemaining = 5000;
@@ -212,7 +208,6 @@
   function showPopup() {
     if (popupVisible || document.hidden) return;
     popupVisible = true;
-    popupHasOpened = true;
     returnFocusTo = document.activeElement;
     popup.classList.add("cz-show");
     popup.setAttribute("aria-hidden","false");
