@@ -143,18 +143,6 @@ const joinTelegramBtn =
 const headerSearchBtn =
   document.getElementById('headerSearchBtn');
 
-const telegramModal =
-  document.getElementById('telegramModal');
-
-const popupClose =
-  document.getElementById('popupClose');
-
-const closeButton =
-  document.getElementById('closeButton');
-
-const joinButton =
-  document.getElementById('joinButton');
-
 const translateIndicator =
   document.getElementById('translateIndicator');
 
@@ -445,148 +433,12 @@ function setupFilters() {
 ========================================================= */
 
 function setupTelegram() {
-
+  // The shared Global JS owns the community popup. Keep this page's inline CTA only.
   if (joinTelegramBtn) {
-
-    joinTelegramBtn.addEventListener(
-      'click',
-      () => {
-
-        window.open(
-          TELEGRAM_LINK,
-          '_blank',
-          'noopener,noreferrer'
-        );
-
-      }
-    );
-
+    joinTelegramBtn.addEventListener('click', () => {
+      window.open(TELEGRAM_LINK, '_blank', 'noopener,noreferrer');
+    });
   }
-
-
-  if (joinButton) {
-
-    joinButton.addEventListener(
-      'click',
-      () => {
-
-        sessionStorage.setItem(
-          'criczone_telegram',
-          'joined'
-        );
-
-        closeTelegramPopup();
-
-      }
-    );
-
-  }
-
-
-  if (closeButton) {
-
-    closeButton.addEventListener(
-      'click',
-      () => {
-
-        sessionStorage.setItem(
-          'criczone_telegram',
-          'dismissed'
-        );
-
-        closeTelegramPopup();
-
-      }
-    );
-
-  }
-
-
-  if (popupClose) {
-
-    popupClose.addEventListener(
-      'click',
-      closeTelegramPopup
-    );
-
-  }
-
-
-  if (telegramModal) {
-
-    telegramModal.addEventListener(
-      'click',
-      event => {
-
-        if (
-          event.target ===
-          telegramModal
-        ) {
-
-          closeTelegramPopup();
-
-        }
-
-      }
-    );
-
-  }
-
-
-  if (
-    !sessionStorage.getItem(
-      'criczone_telegram'
-    )
-  ) {
-
-    setTimeout(
-      () =>
-        openTelegramPopup(),
-      1400
-    );
-
-  }
-
-}
-
-
-function openTelegramPopup() {
-
-  if (!telegramModal) return;
-
-  telegramModal.classList.remove(
-    'hidden'
-  );
-
-  telegramModal.setAttribute(
-    'aria-hidden',
-    'false'
-  );
-
-  document.body.classList.add(
-    'modal-open'
-  );
-
-}
-
-
-function closeTelegramPopup() {
-
-  if (!telegramModal) return;
-
-  telegramModal.classList.add(
-    'hidden'
-  );
-
-  telegramModal.setAttribute(
-    'aria-hidden',
-    'true'
-  );
-
-  document.body.classList.remove(
-    'modal-open'
-  );
-
 }
 
 
