@@ -7,6 +7,7 @@
     { name: "ROHIT SHARMA", src: "https://www.bcci.tv/_next/image?q=75&url=%2Fapi%2Fteam-assets%3Fpathname%3Dsquad%252F11326.png%26brand%3Dbcci%26fallback%3Dfallback-player-men&w=3840" },
     { name: "VIRAT KOHLI", src: "https://static-files.cricket-australia.pulselive.com/headshots/440/10917-camedia.png" }
   ];
+  var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   // Preload both portraits so the 1-second swap is immediate and reliable.
   photos.forEach(function(photo){var preload=new Image();preload.decoding="async";preload.src=photo.src;});
   var telegram = "https://t.me/+pN15_8gc54s2NDU1";
@@ -38,12 +39,18 @@
   /* Replace cricket emoji in site navbar/brand marks with rotating player portraits. */
   var logoPhotoIndex = 0;
   function updateBrandPhotos(root) {
-    var scope = root && root.querySelectorAll ? root : document;
-    var candidates = scope.querySelectorAll(".cz-brand-mark,.brand-mark,.brand-icon,.logo-icon,[class*='brand-mark']");
+    var selector = ".cz-brand-mark,.brand-mark,.brand-icon,.logo-icon,[class*='brand-mark']";
+    var candidates = [];
+    if (!root || root.nodeType === 9) {
+      candidates = Array.from(document.querySelectorAll(selector));
+    } else if (root.nodeType === 1) {
+      if (root.matches(selector)) candidates.push(root);
+      candidates = candidates.concat(Array.from(root.querySelectorAll(selector)));
+    }
     candidates.forEach(function (el) {
       if (el.dataset.czPlayerLogo === "1") return;
       var hasCricketEmoji = (el.textContent || "").trim() === "🏏";
-      var isLogoContainer = /brand-mark|brand-icon|logo-icon/i.test(el.className || "");
+      var isLogoContainer = /brand-mark|brand-icon|logo-icon/i.test(String(el.className || ""));
       if (!hasCricketEmoji && !isLogoContainer) return;
       if (!hasCricketEmoji && el.querySelector("img,svg")) return;
       el.dataset.czPlayerLogo = "1";
@@ -56,16 +63,38 @@
   brandPhotoStyle.textContent = ".cz-player-brand-photo{position:relative!important;isolation:isolate!important;overflow:hidden!important;padding:0!important;border:1px solid rgba(105,205,255,.28)!important;outline:0!important;box-shadow:0 3px 12px rgba(0,0,0,.22),0 0 14px rgba(40,160,255,.08)!important;background:#101b2b!important;border-radius:11px!important;transform:translateZ(0);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}.cz-player-brand-photo:after{content:\"\";position:absolute;inset:-40% auto -40% -75%;width:42%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.24),transparent);transform:skewX(-18deg);animation:cz-brand-sheen 6s ease-in-out infinite}.cz-player-brand-img{position:absolute!important;inset:0!important;z-index:0;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 20%!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:inherit!important;opacity:0;transition:opacity .22s ease,transform .28s ease!important}.cz-player-brand-photo:hover{transform:translateY(-2px) scale(1.035)!important;border-color:rgba(105,205,255,.65)!important;box-shadow:0 7px 18px rgba(0,0,0,.28),0 0 18px rgba(40,160,255,.2)!important}.cz-player-brand-photo:hover .cz-player-brand-img{transform:scale(1.06)!important}@keyframes cz-brand-sheen{0%,68%,100%{left:-75%;opacity:0}74%{opacity:1}92%{left:140%;opacity:0}}@media(prefers-reduced-motion:reduce){.cz-player-brand-photo,.cz-player-brand-img{transition:none!important}.cz-player-brand-photo:after{animation:none!important}.cz-player-brand-photo:hover,.cz-player-brand-photo:hover .cz-player-brand-img{transform:none!important}}";
   document.head.appendChild(brandPhotoStyle);
   updateBrandPhotos(document);
-  var brandObserver = new MutationObserver(function(){ updateBrandPhotos(document); });
-  brandObserver.observe(document.documentElement,{childList:true,subtree:true});
-  // Navbar portraits rotate every 15s, and background tabs do no image work.
-  var brandPhotoTimer=window.setInterval(function(){
-    if(document.hidden)return;
+  var brandObserver = null;
+  var brandScanQueued = false;
+  function startBrandObserver() {
+    if (brandObserver || !document.documentElement) return;
+    brandObserver = new MutationObserver(function(records) {
+      if (brandScanQueued) return;
+      brandScanQueued = true;
+      window.requestAnimationFrame(function() {
+        brandScanQueued = false;
+        records.forEach(function(record) {
+          record.addedNodes.forEach(function(node) {
+            if (node.nodeType === 1) updateBrandPhotos(node);
+          });
+        });
+      });
+    });
+    brandObserver.observe(document.documentElement,{childList:true,subtree:true});
+  }
+  function stopBrandObserver() {
+    if (brandObserver) brandObserver.disconnect();
+    brandObserver = null;
+    brandScanQueued = false;
+  }
+  startBrandObserver();
+  var brandPhotoTimer = null;
+  function rotateBrandPhotos() {
+    if (document.hidden || reducedMotion.matches) return;
     logoPhotoIndex = (logoPhotoIndex + 1) % photos.length;
     document.querySelectorAll(".cz-player-brand-photo").forEach(function(container){
       showPhotoPair(Array.from(container.querySelectorAll(".cz-player-brand-img")),logoPhotoIndex);
     });
-  },15000);
+  }
   var style = document.createElement("style");
   style.textContent = `
     #cz-global-loader{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#17112c 0%,#090910 42%,#050509 100%);color:#f7f5ff;font-family:Inter,system-ui,sans-serif;opacity:1;visibility:visible;transition:opacity .45s,visibility .45s}
@@ -164,34 +193,78 @@
     showPhotoPair(popupImages,popupPhotoIndex);
   }
   setPopupPhoto(0);
-  // Popup portrait alternates Rohit/Virat every 1 second while visible.
-  var popupRotate=window.setInterval(function(){
-    if(document.hidden)return;
-    setPopupPhoto(popupPhotoIndex+1);
-  },1000);
-
   var popupVisible = false;
-  var nextPopupTimer = null;
+  var popupHasOpened = false;
+  var popupTimer = null;
+  var popupDueAt = 0;
+  var popupRemaining = 5000;
+  var returnFocusTo = null;
+  var popupCloseButton = popup.querySelector(".cz-community-close");
+
+  popup.setAttribute("aria-hidden","true");
+  popup.setAttribute("tabindex","-1");
+
+  function schedulePopup(delay) {
+    if (popupTimer) window.clearTimeout(popupTimer);
+    popupRemaining = Math.max(0, delay);
+    popupDueAt = Date.now() + popupRemaining;
+    if (document.hidden) return;
+    popupTimer = window.setTimeout(function() {
+      popupTimer = null;
+      popupRemaining = 0;
+      showPopup();
+    }, popupRemaining);
+  }
 
   function showPopup() {
-    if (popupVisible || document.hidden) {
-      // If the page is in the background, retry shortly after it becomes active.
-      nextPopupTimer = window.setTimeout(showPopup, 5000);
-      return;
-    }
+    if (popupVisible || document.hidden) return;
     popupVisible = true;
+    popupHasOpened = true;
+    returnFocusTo = document.activeElement;
     popup.classList.add("cz-show");
-    popup.querySelector(".cz-community-close").focus({preventScroll:true});
+    popup.setAttribute("aria-hidden","false");
+    popupCloseButton.focus({preventScroll:true});
   }
 
   function closePopup() {
-    popup.classList.remove("cz-show");
     if (!popupVisible) return;
     popupVisible = false;
-    // Bring the popup back one minute after the user dismisses it.
-    if (nextPopupTimer) window.clearTimeout(nextPopupTimer);
-    nextPopupTimer = window.setTimeout(showPopup, 60000);
+    popup.classList.remove("cz-show");
+    popup.setAttribute("aria-hidden","true");
+    if (returnFocusTo && typeof returnFocusTo.focus === "function") {
+      returnFocusTo.focus({preventScroll:true});
+    }
+    returnFocusTo = null;
+    schedulePopup(60000);
   }
+
+  function handlePopupKeys(event) {
+    if (!popupVisible) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePopup();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var focusable = Array.from(popup.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+      .filter(function(el){ return el.offsetWidth || el.offsetHeight || el.getClientRects().length; });
+    if (!focusable.length) {
+      event.preventDefault();
+      popupCloseButton.focus();
+      return;
+    }
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  }
+
+  popup.addEventListener("click",function(event){
+    if(event.target === popup) closePopup();
+  });
+  document.addEventListener("keydown",handlePopupKeys);
 
   /* Navigate directly to the invite in the same tab so desktop Telegram/browser handoff is not blocked as a popup. */
   var joinLink=popup.querySelector(".cz-community-join");
@@ -201,20 +274,86 @@
   });
 
   /* Dismiss only through the explicit close button. */
-  popup.querySelector(".cz-community-close").addEventListener("click",closePopup);
+  popupCloseButton.addEventListener("click",closePopup);
 
-  /* Hide the loading screen after 2 seconds; show the first community popup at 5 seconds. */
-  window.setTimeout(function(){
-    window.clearInterval(rotateTimer);
-    loader.classList.add("cz-hide");
-  },2000);
-  nextPopupTimer = window.setTimeout(showPopup, 5000);
+  var rotateTimer = null;
+  var popupRotate = null;
+  var brandPhotoTimer = null;
+  var loaderTimer = null;
+  var legacyObserver = null;
 
-  window.addEventListener("pagehide",function(){
-    if(rotateTimer)window.clearInterval(rotateTimer);
-    window.clearInterval(popupRotate);
-    window.clearInterval(brandPhotoTimer);
-    if(nextPopupTimer)window.clearTimeout(nextPopupTimer);
-    legacyObserver.disconnect();
+  function removeLegacyPopups(root) {
+    var ids = ["cz-tg-local-modal","cz5-tg-modal","telegramModal","tgOverlay"];
+    ids.forEach(function(id) {
+      if (root && root.nodeType === 1 && root.id === id) root.remove();
+      if (root && root.querySelectorAll) root.querySelectorAll("#" + id).forEach(function(el){el.remove();});
+      var existing = document.getElementById(id);
+      if (existing) existing.remove();
+    });
+  }
+
+  function startLegacyObserver() {
+    if (legacyObserver || !document.documentElement) return;
+    legacyObserver = new MutationObserver(function(records) {
+      records.forEach(function(record) {
+        record.addedNodes.forEach(function(node) {
+          if (node.nodeType === 1) removeLegacyPopups(node);
+        });
+      });
+    });
+    legacyObserver.observe(document.documentElement,{childList:true,subtree:true});
+    removeLegacyPopups(document);
+  }
+
+  function startRuntime() {
+    startBrandObserver();
+    startLegacyObserver();
+    if (!document.hidden && !reducedMotion.matches) {
+      if (!brandPhotoTimer) brandPhotoTimer = window.setInterval(rotateBrandPhotos,15000);
+      if (!popupRotate) popupRotate = window.setInterval(function(){
+        if (popupVisible && !document.hidden) setPopupPhoto(popupPhotoIndex+1);
+      },1000);
+      if (!rotateTimer && !loader.classList.contains("cz-hide")) {
+        rotateTimer = window.setInterval(function(){setPhoto(photoIndex+1);},1000);
+      }
+    }
+    if (!loaderTimer && !loader.classList.contains("cz-hide")) {
+      loaderTimer = window.setTimeout(function(){
+        if (rotateTimer) window.clearInterval(rotateTimer);
+        rotateTimer = null;
+        loader.classList.add("cz-hide");
+        loaderTimer = null;
+      },2000);
+    }
+    if (!popupVisible && !popupTimer) {
+      schedulePopup(popupHasOpened ? 60000 : popupRemaining);
+    }
+  }
+
+  function stopRuntime() {
+    if (rotateTimer) window.clearInterval(rotateTimer);
+    if (popupRotate) window.clearInterval(popupRotate);
+    if (brandPhotoTimer) window.clearInterval(brandPhotoTimer);
+    if (loaderTimer) window.clearTimeout(loaderTimer);
+    if (popupTimer) {
+      popupRemaining = Math.max(0,popupDueAt-Date.now());
+      window.clearTimeout(popupTimer);
+    }
+    rotateTimer = popupRotate = brandPhotoTimer = loaderTimer = popupTimer = null;
+    stopBrandObserver();
+    if (legacyObserver) legacyObserver.disconnect();
+    legacyObserver = null;
+  }
+
+  document.addEventListener("visibilitychange",function(){
+    if (document.hidden) stopRuntime();
+    else startRuntime();
   });
+  window.addEventListener("pagehide",stopRuntime);
+  window.addEventListener("pageshow",function(event){
+    if (event.persisted) startRuntime();
+  });
+
+  /* Preserve the original 2-second loader and 5-second first popup timings. */
+  startRuntime();
 })();
