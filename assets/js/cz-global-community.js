@@ -319,7 +319,7 @@
       },2000);
     }
     if (!popupVisible && !popupTimer) {
-      schedulePopup(popupHasOpened ? 60000 : popupRemaining);
+      schedulePopup(popupRemaining);
     }
   }
 
