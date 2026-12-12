@@ -2977,18 +2977,6 @@ document.addEventListener(
     }
 
 
-    if (
-      event.key === 'Escape' &&
-      telegramModal &&
-      !telegramModal.classList.contains(
-        'hidden'
-      )
-    ) {
-
-      closeTelegramPopup();
-
-    }
-
   }
 );
 
