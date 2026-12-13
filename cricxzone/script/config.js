@@ -162,7 +162,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "bg": "#38dcff",
         "text": "#04222b"
       },
-      "watchUrl": "/home/live/sa-vs-ban.html"
+      "watchUrl": "/cricxzone/home/live/sa-vs-ban.html"
     }
   ];;
 }
