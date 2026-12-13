@@ -126,7 +126,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
       "poster": "https://imgh.in/host/nfj8gf",
       "date": "13 December 2026 - 7:30 AM",
       "colors": "green",
-      "watchUrl": "/home/live/aus-vs-nz.html"
+      "watchUrl": "/cricxzone/home/live/aus-vs-nz.html"
     },
     {
       "tournament": "International League T20 2026",
