@@ -92,46 +92,18 @@ window.CRICZONEHelper = (function () {
 if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
   CRICZONE_CONF.heroMatches = [
     {
-      "tournament": "ASIA CUP RISING STARS 2026 - SEMI-FINAL",
+      "tournament": "sri lanka tour of india 2026",
       "homeTeam": {
-        "name": "INDIA A",
+        "name": "INDIA ",
         "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
       },
       "awayTeam": {
-        "name": "SRI LANKA A",
+        "name": "SRI LANKA ",
         "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
       },
       "poster": "https://i.ibb.co/ksTy0Cr9/photo-2026-11-26-10-08-23.jpg",
-      "date": "26 NOVEMBER 2026 - 3:30 AM",
-      "watchUrl": "/cricxzone/home/live/asiacup.html"
+      "date": " 9 DEC 2026 - 2:00 PM",
+      "watchUrl": "/cricxzone/home/live/indvssri.html"
     },
-    {
-      "tournament": "ASIA CUP RISING STARS 2026",
-      "homeTeam": {
-        "name": "INDIA A",
-        "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
-      },
-      "awayTeam": {
-        "name": "UAE",
-        "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
-      },
-      "poster": "https://i.ibb.co/B5CpTRMZ/Neon-Asia-Cup-Rising-Stars-Duo.png",
-      "date": "24 NOVEMBER 2026 - 11:30 AM",
-      "watchUrl": "/cricxzone/home/live/asiacup.html"
-    },
-    {
-      "tournament": "INDIA TOUR OF NEW ZEALAND 2026 - 2ND TEST",
-      "homeTeam": {
-        "name": "India",
-        "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
-      },
-      "awayTeam": {
-        "name": "New Zealand",
-        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
-      },
-      "poster": "https://imgh.in/host/x98v9c",
-      "date": "27 NOVEMBER - 1 DECEMBER 2026 - 3:30 AM",
-      "watchUrl": "/cricxzone/home/live/ind-vs-nz.html"
-    }
   ];
 }
