@@ -29,8 +29,8 @@
       willow:              "https://sonujson-v5.pages.dev/Data/willow.json",
       willowLive:          "https://sonujson-v5.pages.dev/Data/willow.json",
       willowSnapshot:      "",
-      fancode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
-      fanCode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
+      fancode:             "https://sportlink-fancode10.pages.dev/fan.json",
+      fanCode:             "https://sportlink-fancode10.pages.dev/fan.json",
       fancodeSnapshot:     "",
       fanCodeSnapshot:     "",
       worldSports:         "https://matchdekho.in/api/world-sports.json",
@@ -57,7 +57,7 @@
     playerBase: "",
     routes: {
       willowPlayer:  "/cricxzone/watch/willow/",
-      fancodePlayer: "/fancodeweb/fc-play.html",
+      fancodePlayer: "/fancodeweb/fc-play",
       fancodePage: "/cricxzone/watch/fancode/",
       sonyPlayer:    "/cricxzone/watch/sliv/"
     },
