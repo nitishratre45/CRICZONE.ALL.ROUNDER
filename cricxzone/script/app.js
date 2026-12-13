@@ -66,6 +66,11 @@
     });
   }
 
+  function cssColor(value, fallback) {
+    const color = String(value || "").trim();
+    return /^(#[0-9a-f]{3,8}|rgba?\\([0-9.,%\\s]+\\)|hsla?\\([0-9.,%\\s]+\\)|[a-z]{3,20})$/i.test(color) ? color : fallback;
+  }
+
   function teamValue(team, key) {
     if (team && typeof team === "object") return team[key] || "";
     return "";
@@ -137,7 +142,7 @@
             </div>
           </div>
           <div class="action-buttons">
-            <a href="${watchUrl}" class="watch-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
+            <a href="${watchUrl}" class="watch-btn" style="background-color:${cssColor(config.heroButton && config.heroButton.bg, "#ffffff")};color:${cssColor(config.heroButton && config.heroButton.text, "#0c0e12")}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
           </div>
         </div>
         </div>
