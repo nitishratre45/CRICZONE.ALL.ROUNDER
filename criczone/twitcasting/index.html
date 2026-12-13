@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CRICZONE | TwitCasting Group Live</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05070d;font-family:Inter,system-ui,Arial,sans-serif}
+#loading{position:fixed;inset:0;z-index:2;display:grid;place-content:center;gap:14px;text-align:center;color:#cbd5e1;background:radial-gradient(ellipse at 50% 30%,#14264a 0,transparent 55%),#070b16;transition:opacity .25s ease}
+#loading.hide{opacity:0;pointer-events:none}
+.brand{font-weight:800;letter-spacing:.12em;color:#f8fafc;font-size:18px}
+.sub{font-size:11px;letter-spacing:.16em;color:#8fa4c8}
+.spinner{width:34px;height:34px;margin:auto;border:3px solid #253453;border-top-color:#39b8ff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
+#fallback{position:fixed;z-index:3;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 16px;border:1px solid #334155;border-radius:999px;background:#111827;color:#e5e7eb;text-decoration:none;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="loading"><div class="spinner"></div><div class="brand">CRICZONE</div><div class="sub">TWITCASTING GROUP LIVE</div></div>
+<iframe id="twitcastingFrame" src="https://twitcasting.tv/g:105835583030711496043" title="TwitCasting Group Live" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<a id="fallback" href="https://twitcasting.tv/g:105835583030711496043" target="_blank" rel="noopener noreferrer">OPEN ON TWITCASTING</a>
+<script>
+const frame=document.getElementById("twitcastingFrame");
+frame.addEventListener("load",()=>document.getElementById("loading").classList.add("hide"),{once:true});
+</script>
+</body>
+</html>
