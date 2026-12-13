@@ -111,7 +111,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
       "poster": "https://imgh.in/host/t5kjkj",
       "date": "13 December 2026 - 2:00 PM",
       "colors": "orange",
-      "watchUrl": "/home/live/ind-vs-sl.html"
+      "watchUrl": "/cricxzone/home/live/ind-vs-sl.html"
     },
     {
       "tournament": "New Zealand tour of Australia, 2026-27",
