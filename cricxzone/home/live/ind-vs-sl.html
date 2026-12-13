@@ -64,5 +64,9 @@ footer{border-top:1px solid var(--line);padding:23px 14px;text-align:center;colo
 </main>
 <footer>© <span id="year"></span> <strong>CRICZONE</strong> · Cricket, live and in focus.</footer>
 <script>
-(function(){'use strict';var p=document.getElementById('matchPlayer'),e=document.getElementById('playerEmpty'),cards=[].slice.call(document.querySelectorAll('.channel'));function load(c){var u=c.getAttribute('data-url');if(!u)return;cards.forEach(function(x){x.classList.toggle('active',x===c);});p.src=u;e.style.display='none';}cards.forEach(function(c){c.addEventListener('click',function(){load(c);});});if(cards.length)load(cards[0]);document.getElementById('year').textContent=new Date().getFullYear();})();
+(function(){'use strict';var p=document.getElementById('matchPlayer'),e=document.getElementById('playerEmpty'),cards=[].slice.call(document.querySelectorAll('.channel'));function load(c){var u=c.getAttribute('data-url');if(!u)return;cards.forEach(function(x){x.classList.toggle('active',x===c);});p.src=u;e.style.display='none';}cards.forEach(function(c){c.addEventListener('click',function(){load(c);});});if(cards.length)load(cards[0]);
+// Keep fixture badges aligned with the current India calendar date.
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+document.querySelectorAll('.fixture').forEach(function(card){var dateText=(card.querySelector('strong')||{}).textContent||'',parts=dateText.trim().split(/\\s+/);if(parts.length!==3)return;var months={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};var day=parseInt(parts[0],10),month=months[parts[1]],year=parseInt(parts[2],10);if(!Number.isFinite(day)||month===undefined||!Number.isFinite(year))return;var fixtureDate=new Date(year,month,day),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),badge=card.querySelector('.fixture-top em');if(!badge)return;badge.textContent=fixtureDate.getTime()===today.getTime()?'TODAY':fixtureDate<today?'PAST':'UPCOMING';});
+document.getElementById('year').textContent=new Date().getFullYear();})();
 </script></body></html>
