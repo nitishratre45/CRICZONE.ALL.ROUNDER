@@ -68,7 +68,7 @@
 
   function cssColor(value, fallback) {
     const color = String(value || "").trim();
-    return /^(#[0-9a-f]{3,8}|rgba?\([0-9.,%\s]+\)|hsla?\([0-9.,%\s]+\)|[a-z]{3,20})$/i.test(color) ? color : fallback;
+    return /^(#[0-9a-f]{3,8}|rgba?\\([0-9.,%\\s]+\\)|hsla?\\([0-9.,%\\s]+\\)|[a-z]{3,20})$/i.test(color) ? color : fallback;
   }
 
   function teamValue(team, key) {
