@@ -44,8 +44,8 @@ footer{border-top:1px solid var(--line);padding:22px 14px;text-align:center;colo
 <div class="scorebar"><div class="team"><img src="https://flagpedia.net/data/flags/w1160/za.webp" alt="South Africa flag"><span>South Africa</span></div><span class="vs">VS</span><div class="team"><img src="https://flagpedia.net/data/flags/w1160/bd.webp" alt="Bangladesh flag"><span>Bangladesh</span></div></div>
 <p class="kicker">Bangladesh Tour of South Africa · 2026</p><h1 class="match-title">South Africa vs Bangladesh</h1><p class="match-sub">3rd T20I · 13 December 2026 · 9:30 PM IST · SuperSport Park, Centurion</p>
 <section class="player" aria-label="Live match player"><iframe id="matchPlayer" title="South Africa vs Bangladesh live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="empty" id="playerEmpty">Select a channel below to load the live player.</div></section>
-<div class="section-head"><span class="material-icons-round">live_tv</span><h2>Available Live Channels</h2></div><div class="channels" id="channels"><button class="channel active" type="button" data-url="https://sonucdn-v6.pages.dev/addon?id=B0HRL1YW4J">Willow<small>DASH</small></button>
-<button class="channel" type="button" data-url="https://sonucdn-v5.pages.dev/channel/willow-2">EuroSports<small>DASH</small></button></div>
+<div class="section-head"><span class="material-icons-round">live_tv</span><h2>Available Live Channels</h2></div><div class="channels" id="channels"><button class="channel active" type="button" data-channel-id="sa-ban-willow" data-url="https://sonucdn-v6.pages.dev/addon?id=B0HRL1YW4J">Willow<small>DASH</small></button>
+<button class="channel" type="button" data-channel-id="sa-ban-eurosports" data-url="https://sonucdn-v5.pages.dev/channel/willow-2">EuroSports<small>DASH</small></button></div>
 <p class="note">Choose a channel to load its dedicated series feed in the player. If one feed is unavailable, try the alternative channel. Stream access and availability are controlled by the respective providers.</p>
 <div class="section-head"><span class="material-icons-round">sports_cricket</span><h2>Match Information</h2></div>
 <div class="info-grid"><div class="info"><b>Competition</b><span>Bangladesh Tour of South Africa · 2026</span></div><div class="info"><b>Format</b><span>Twenty20 International</span></div><div class="info"><b>Date & Time</b><span>13 December 2026 · 9:30 PM IST</span></div><div class="info"><b>Venue</b><span>SuperSport Park, Centurion</span></div></div>
@@ -53,6 +53,14 @@ footer{border-top:1px solid var(--line);padding:22px 14px;text-align:center;colo
 </main>
 <footer>© <span id="year"></span> <strong>CRICZONE</strong> · Cricket, live and in focus.</footer>
 <script>
-(function(){'use strict';var p=document.getElementById('matchPlayer'),e=document.getElementById('playerEmpty'),cards=[].slice.call(document.querySelectorAll('.channel'));function load(c){var u=c.getAttribute('data-url');if(!u)return;cards.forEach(function(x){x.classList.toggle('active',x===c);});p.src=u;e.style.display='none';}cards.forEach(function(c){c.addEventListener('click',function(){load(c);});});if(cards.length)load(cards[0]);document.getElementById('year').textContent=new Date().getFullYear();})();
+(function(){'use strict';
+var p=document.getElementById('matchPlayer'),e=document.getElementById('playerEmpty'),cards=[].slice.call(document.querySelectorAll('.channel'));
+function find(id){return cards.find(function(c){return c.getAttribute('data-channel-id')===id;});}
+function setUrl(c,replace){var u=new URL(window.location.href);u.searchParams.set('channel',c.getAttribute('data-channel-id'));history[replace?'replaceState':'pushState']({channel:c.getAttribute('data-channel-id')},'',u);}
+function load(c,updateUrl){if(!c)return;var u=c.getAttribute('data-url');if(!u)return;cards.forEach(function(x){x.classList.toggle('active',x===c);});if(p.getAttribute('src')!==u)p.src=u;e.style.display='none';if(updateUrl)setUrl(c,false);}
+cards.forEach(function(c){c.addEventListener('click',function(){load(c,true);});});
+var requested=new URLSearchParams(location.search).get('channel'),initial=find(requested)||cards[0];if(initial){load(initial,false);if(!requested||!find(requested))setUrl(initial,true);}
+window.addEventListener('popstate',function(){var id=new URLSearchParams(location.search).get('channel');load(find(id)||cards[0],false);});
+document.getElementById('year').textContent=new Date().getFullYear();})();
 </script>
 </body></html>
