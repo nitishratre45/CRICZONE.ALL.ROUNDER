@@ -99,18 +99,70 @@ window.CRICZONEHelper = (function () {
 if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
   CRICZONE_CONF.heroMatches = [
     {
-      "tournament": "sri lanka tour of india 2026",
+      "tournament": "Sri Lanka Tour Of India 2026",
       "homeTeam": {
-        "name": "INDIA ",
+        "name": "India",
         "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
       },
       "awayTeam": {
-        "name": "SRI LANKA ",
+        "name": "Sri Lanka",
         "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
       },
-      "poster": "https://i.imgur.com/4QX4A7I.jpeg",
-      "date": " 13 - 19 DEC 2026 - 2:00 PM",
-      "watchUrl": "/cricxzone/home/live/indvssri.html"
+      "poster": "https://imgh.in/host/t5kjkj",
+      "date": "13 December 2026 - 2:00 PM",
+      "colors": "orange",
+      "watchUrl": "/home/live/ind-vs-sl.html"
     },
-  ];
+    {
+      "tournament": "New Zealand tour of Australia, 2026-27",
+      "homeTeam": {
+        "name": "Australia",
+        "logo": "https://flagpedia.net/data/flags/w1160/au.webp"
+      },
+      "awayTeam": {
+        "name": "New Zealand",
+        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
+      },
+      "poster": "https://imgh.in/host/nfj8gf",
+      "date": "13 December 2026 - 7:30 AM",
+      "colors": "green",
+      "watchUrl": "/home/live/aus-vs-nz.html"
+    },
+    {
+      "tournament": "International League T20 2026",
+      "homeTeam": {
+        "name": "MI Emirates",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "awayTeam": {
+        "name": "Dubai Capitals",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251076_53162_MIE_DC_FC-APP.jpg",
+      "date": "13 December 2026 - 3:30 PM",
+      "colors": {
+        "bg": "#fbbf24",
+        "text": "#2a1a00"
+      },
+      "watchUrl": "/home/live/ilt20.html"
+    },
+    {
+      "tournament": "Bangladesh Tour Of SouthAfrica 2026",
+      "homeTeam": {
+        "name": "South Africa",
+        "logo": "https://flagpedia.net/data/flags/w1160/za.webp"
+      },
+      "awayTeam": {
+        "name": "Bangladesh",
+        "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
+      "date": "13 December 2026, 09:00 PM",
+      "colors": {
+        "bg": "#38dcff",
+        "text": "#04222b"
+      },
+      "watchUrl": "/home/live/sa-vs-ban.html"
+    }
+  ];;
 }
