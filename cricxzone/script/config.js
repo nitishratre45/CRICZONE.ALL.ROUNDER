@@ -54,7 +54,7 @@ var CRICZONE_CONF = {
 
   routes: {
     willowPlayer:  "/cricxzone/watch/willow/",
-    fancodePlayer: "/fancodeweb/fc-play.html",
+    fancodePlayer: "/fancodeweb/fc-play",
     fancodePage:   "/cricxzone/watch/fancode/",
     sonyPlayer:    "/cricxzone/watch/sliv/"
   },
