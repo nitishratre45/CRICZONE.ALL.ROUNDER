@@ -3065,8 +3065,8 @@ async function switchQuality(
           true
         );
 
-        xhr.setRequestHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-        xhr.setRequestHeader('Pragma', 'no-cache');
+        // Avoid custom request headers: they trigger a CORS preflight
+        // that the raw GitHub feed may reject (browser reports HTTP 0).
 
 
         xhr.timeout =
