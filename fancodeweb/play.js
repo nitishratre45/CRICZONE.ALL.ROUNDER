@@ -3053,11 +3053,20 @@ async function switchQuality(
           new XMLHttpRequest();
 
 
+        // Always read the latest FanCode event list. Old event IDs can
+        // disappear when the provider refreshes its JSON feed.
+        const freshUrl =
+          url + (url.indexOf('?') === -1 ? '?' : '&') +
+          '_cz=' + Date.now();
+
         xhr.open(
           'GET',
-          url,
+          freshUrl,
           true
         );
+
+        xhr.setRequestHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        xhr.setRequestHeader('Pragma', 'no-cache');
 
 
         xhr.timeout =
@@ -3183,7 +3192,7 @@ async function switchQuality(
     if (!match) {
 
       throw new Error(
-        `Match "${matchId}" not found`
+        `Match "${matchId}" is no longer in the latest FanCode feed. Return to the FanCode listings and open the refreshed event card.`
       );
 
     }
