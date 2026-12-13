@@ -127,26 +127,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
       "date": "13 December 2026 · 2:00 PM IST",
       "colors": "orange",
       "watchUrl": "/cricxzone/home/live/ind-vs-sl.html"
-    },
-    {
-      "tournament": "DP World ILT20 Season 5 · Match 28",
-      "homeTeam": {
-        "name": "MI Emirates",
-        "logo": ""
-      },
-      "awayTeam": {
-        "name": "Dubai Capitals",
-        "logo": ""
-      },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251076_53162_MIE_DC_FC-APP.jpg",
-      "date": "13 December 2026 · 3:30 PM IST · Zayed Cricket Stadium, Abu Dhabi",
-      "colors": {
-        "bg": "#fbbf24",
-        "text": "#2a1a00"
-      },
-      "watchUrl": "/cricxzone/watch/cricket/"
-    },
-    {
+    },{
       "tournament": "Bangladesh Tour of South Africa 2026 · 3rd T20I",
       "homeTeam": {
         "name": "South Africa",
@@ -163,24 +144,5 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "text": "#04222b"
       },
       "watchUrl": "/cricxzone/home/live/sa-vs-ban.html"
-    },
-    {
-      "tournament": "DP World ILT20 Season 5 · Match 29",
-      "homeTeam": {
-        "name": "Gulf Giants",
-        "logo": ""
-      },
-      "awayTeam": {
-        "name": "Desert Vipers",
-        "logo": ""
-      },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251076_53162_MIE_DC_FC-APP.jpg",
-      "date": "13 December 2026 · 8:00 PM IST · Dubai International Cricket Stadium, Dubai",
-      "colors": {
-        "bg": "#fbbf24",
-        "text": "#2a1a00"
-      },
-      "watchUrl": "/cricxzone/watch/cricket/"
-    }
-  ];
+    }];
 }
