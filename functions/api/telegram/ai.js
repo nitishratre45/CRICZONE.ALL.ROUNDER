@@ -666,6 +666,16 @@ async function handleText({ request, env, message }) {
       "<blockquote>Example: <code>India vs New Zealand</code></blockquote>";
     return reply(matchPrompt, undefined, "HTML");
   }
+  // BBL shortcut: show only FanCode Web and Cricbuzz links.
+  if (/^bbl(?:\\s+(?:channels|links))?$/i.test(value)) {
+    await clearState(env.TELEGRAM_DB, chatId, userId);
+    return reply("🏏 <b>BBL LINKS</b>", {
+      inline_keyboard: [
+        [{ text: "🎬 FANCODE WEB", url: "https://criczone.pages.dev/fanios/" }],
+        [{ text: "🏏 CRICBUZZ", url: "https://criczone.pages.dev/criczonebuzz/" }]
+      ]
+    }, "HTML");
+  }
   // Ignore ordinary chat; this assistant only answers identifiable cricket/channel requests.
   const casual = /^(?:welcome|ok|okay|k|hmm|acha|achha|ho gaya|ho gya|done|great|nice|good|❤️+|🙏+|👍+|😊+|😍+)$/i;
   if (casual.test(value)) return;
@@ -712,16 +722,6 @@ async function handleText({ request, env, message }) {
   if (value === "sony") {
     await clearState(env.TELEGRAM_DB, chatId, userId);
     return reply("📺 <b>SONY SPORTS DIRECTORY</b>\n\n<i>Explore all available Sony Sports channels in one place.</i>\n\n<blockquote>Tap the button below to open the complete directory. 🏏</blockquote>", buildChannelKeyboard([{ name: "📺 OPEN SONY DIRECTORY", page_url: "https://criczone.pages.dev/criczone6/" }]), "HTML");
-  }
-  // BBL shortcut: show only FanCode Web and Cricbuzz links.
-  if (/^bbl(?:\\s+(?:channels|links))?$/i.test(value)) {
-    await clearState(env.TELEGRAM_DB, chatId, userId);
-    return reply("🏏 <b>BBL LINKS</b>", {
-      inline_keyboard: [
-        [{ text: "🎬 FANCODE WEB", url: "https://criczone.pages.dev/fanios/" }],
-        [{ text: "🏏 CRICBUZZ", url: "https://criczone.pages.dev/criczonebuzz/" }]
-      ]
-    }, "HTML");
   }
   if (/^(?:fancode|fan code)\\s+web$/i.test(value) || /^(?:fancode|fan code)$/i.test(value)) {
     await clearState(env.TELEGRAM_DB, chatId, userId);
