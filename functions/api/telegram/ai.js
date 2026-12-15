@@ -657,6 +657,11 @@ async function handleText({ request, env, message }) {
       const style = ["success", "primary", "danger"][index % 3];
       return [{ text: name, callback_data: "provider:" + name, style }];
     });
+    providerButtons.push([{
+      text: "MATCH CENTER",
+      url: "https://criczone.pages.dev/cricxzone/watch/cricket/",
+      style: "primary"
+    }]);
     return reply(
       "🏏 <b>CRICZONE MATCH CENTER</b>\n" +
       "<i>Find your live cricket stream in seconds.</i>\n\n" +
