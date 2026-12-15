@@ -652,11 +652,18 @@ async function handleText({ request, env, message }) {
         userText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") +
         "</b>\n\n⚠️ Broadcaster list is temporarily unavailable. Please try again shortly.", undefined, "HTML");
     }
+    const providerIcons = { "sony sports": "📺", "star sports": "⭐", "fancode": "🎬", "willow": "🏏", "sky": "🌤️", "fox": "🦊", "tnt": "🔴" };
+    const providerButtons = providers.map(provider => {
+      const name = String(provider.name).trim();
+      return [{ text: (providerIcons[name.toLowerCase()] || "🏏") + "  " + name, callback_data: "provider:" + name }];
+    });
     return reply(
-      "🏏 <b>CRICZONE MATCH CENTER</b>\n<i>Live cricket • Find your match stream</i>\n\n" +
-      "<blockquote>🏆 <b>" + userText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</b></blockquote>" +
-      "📡 <b>SELECT YOUR BROADCASTER</b>\n<i>Choose a broadcaster to continue.</i>",
-      { inline_keyboard: providers.map(provider => [{ text: String(provider.name).slice(0, 64), callback_data: "provider:" + provider.name }]) },
+      "🏏 <b>CRICZONE MATCH CENTER</b>\\n" +
+      "<i>Find your live cricket stream in seconds.</i>\\n\\n" +
+      "<blockquote>🏆 <b>" + userText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</b></blockquote>\\n" +
+      "👇 <b>CHOOSE YOUR BROADCASTER</b>\\n" +
+      "<i>Select a provider below to view available channels.</i>",
+      { inline_keyboard: providerButtons },
       "HTML"
     );
   }
