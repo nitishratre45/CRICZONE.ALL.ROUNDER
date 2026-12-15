@@ -770,9 +770,9 @@ async function handleText({ request, env, message }) {
     return reply("📺 <b>SONY SPORTS DIRECTORY</b>\n\n<i>Explore all available Sony Sports channels in one place.</i>\n\n<blockquote>Tap the button below to open the complete directory. 🏏</blockquote>", buildChannelKeyboard([{ name: "📺 OPEN SONY DIRECTORY", page_url: "https://criczone.pages.dev/criczone6/" }]), "HTML");
   }
 
-  if (/^(?:fancode|fan code)\\s+web$/i.test(value)) {
+  if (/^(?:fancode|fan code)\\s+web$/i.test(value) || /^(?:fancode|fan code)$/i.test(value)) {
     await clearState(env.TELEGRAM_DB, chatId, userId);
-      return reply("🎬 <b>FANCODE WEB</b>\n\n<i>Explore the available FanCode channels on CRICZONE.</i>\n\n<blockquote>Tap the button below to open FanCode. 🔗</blockquote>", buildChannelKeyboard([{ name: "🎬 FANCODE WEB (PRIMARY)", page_url: "https://criczone.pages.dev/fancodeweb/" }, { name: "🛟 OLD FANCODE WEB (BACKUP)", page_url: "https://criczone.pages.dev/criczonefancode/" }]), "HTML");
+      return reply("🎬 <b>FANCODE WEB</b>\n\n<i>Explore the available FanCode channels on CRICZONE.</i>\n\n<blockquote>Tap the button below to open FanCode. 🔗</blockquote>", buildChannelKeyboard([{ name: "🎬 FANCODE WEB (PRIMARY)", page_url: "https://criczone.pages.dev/fancodeweb/" }, { name: "📱 FANCODE iOS", page_url: "https://criczone.pages.dev/fanios/" }, { name: "🛟 OLD FANCODE WEB (BACKUP)", page_url: "https://criczone.pages.dev/criczonefancode/" }]), "HTML");
   }
 
   // Willow and Cricbuzz share the CRICZONE Buzz destination.
@@ -899,6 +899,7 @@ async function handleText({ request, env, message }) {
       const key = normalize(mentionedProvider.name);
       if (key === "fancode") {
         buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
+        buttons.push([{ text: "📱 FanCode iOS", url: "https://criczone.pages.dev/fanios/" }]);
         buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
       }
       const title = mentionedProvider.name.toUpperCase();
@@ -933,6 +934,7 @@ async function handleText({ request, env, message }) {
           const providerKey = normalize(requestedProvider.name);
           if (providerKey === "fancode") {
             buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
+        buttons.push([{ text: "📱 FanCode iOS", url: "https://criczone.pages.dev/fanios/" }]);
             buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
           }
           if (providerKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczone6/" }]);
@@ -1029,6 +1031,7 @@ async function handleText({ request, env, message }) {
         const selectedProviderKey = normalize(selectedProvider.name);
         if (selectedProviderKey === "fancode") {
           buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
+        buttons.push([{ text: "📱 FanCode iOS", url: "https://criczone.pages.dev/fanios/" }]);
           buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
         }
         if (selectedProviderKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczone6/" }]);
