@@ -607,10 +607,7 @@ async function isBotAddressed(message, env) {
   const identity = await getTelegramBotIdentity(env);
   if (!identity) return false;
   if (identity.id && Number(message.reply_to_message?.from?.id) === identity.id) return true;
-  if (identity.username && new RegExp("@" + identity.username.replace(/[.*+?^${}()|[\]\\]/g, "\\function firstName(message) {
-  return message?.from?.first_name || message?.from?.username || "there";
-}
-"), "i").test(text)) return true;
+  if (identity.username && text.toLowerCase().includes("@" + identity.username)) return true;
   const entities = [...(message.entities || []), ...(message.caption_entities || [])];
   return Boolean(identity.id && entities.some(entity =>
     entity.type === "text_mention" && Number(entity.user?.id) === identity.id
