@@ -2,9 +2,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
-
 const normalize = (value) => String(value || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-
 let botMemoryCache = null;
 let botMemoryCacheAt = 0;
 async function loadBotMemory(request) {
@@ -35,8 +33,6 @@ async function loadBotMemory(request) {
     ] };
   }
 }
-
-
 function buildChannelKeyboard(items, fallbackLabel = "Open channel") {
   const rows = [];
   const seen = new Set();
@@ -50,7 +46,6 @@ function buildChannelKeyboard(items, fallbackLabel = "Open channel") {
   }
   return rows.length ? { inline_keyboard: rows } : null;
 }
-
 function buildInlineLinkKeyboard(text) {
   const lines = String(text || "").split(/\r?\n/);
   const rows = [];
@@ -103,7 +98,6 @@ async function send(env, chatId, text, replyTo, replyMarkup, parseMode) {
     remaining = remaining.slice(cut).replace(/^\n+/, "");
   }
   if (remaining || !chunks.length) chunks.push(remaining);
-
   let result = { ok: true };
   for (let index = 0; index < chunks.length; index++) {
     const response = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
@@ -126,9 +120,6 @@ async function send(env, chatId, text, replyTo, replyMarkup, parseMode) {
   }
   return result;
 }
-
-
-
 // ---- Private audience collection and admin broadcast (isolated from group search) ----
 async function ensureBroadcastTables(db) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS telegram_broadcast_users (
@@ -178,17 +169,14 @@ async function ensureBroadcastTables(db) {
     blocked INTEGER NOT NULL DEFAULT 0
   )`).run();
 }
-
 function escapeTelegramHtml(value) {
   return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');
 }
-
 async function getTelegramUserCounts(db){const r=await db.prepare("SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN active=1 THEN 1 ELSE 0 END),0) AS active FROM telegram_broadcast_users").first();const total=Number(r?.total||0),active=Number(r?.active||0);return{total,active,inactive:total-active,generated_at:new Date().toISOString()};}
 function formatSnapshotUpdatedAt(v){const d=new Date(v||"");if(!Number.isFinite(d.getTime()))return"Unknown";return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(d)+" IST";}
 function getAdminIds(env) {
   return String(env.TELEGRAM_ADMIN_IDS || '').split(',').map(v => v.trim()).filter(Boolean);
 }
-
 async function registerPrivateUser(db, message) {
   const user = message.from;
   if (!user?.id || user.is_bot) return;
@@ -202,7 +190,6 @@ async function registerPrivateUser(db, message) {
     .bind(String(user.id),String(message.chat.id),String(user.first_name || ''),String(user.last_name || ''),
       String(user.username || ''),now,now).run();
 }
-
 async function telegramCall(env, method, payload) {
   const response = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
@@ -210,7 +197,6 @@ async function telegramCall(env, method, payload) {
   const result = await response.json();
   return { response, result };
 }
-
 async function handlePrivateMessage({ env, message }) {
   await ensureBroadcastTables(env.TELEGRAM_DB);
   await registerPrivateUser(env.TELEGRAM_DB, message);
@@ -220,12 +206,10 @@ async function handlePrivateMessage({ env, message }) {
   const chatId = message.chat.id;
   const text = String(message.text || message.caption || '').trim();
   const command = text.split(/\s+/)[0].toLowerCase().replace(/@[\w]+$/, '');
-
   if (command === '/start') {
     await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '👋 Welcome to CRICZONE! 🏏\n\nSend me a private message anytime to stay registered for CRICZONE announcements.' });
     return;
   }
-
   if (command === '/cancelbroadcast') {
     if (!isAdmin) {
       await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⛔ This command is available to admins only.' });
@@ -235,12 +219,10 @@ async function handlePrivateMessage({ env, message }) {
     await telegramCall(env, 'sendMessage', { chat_id: chatId, text: 'Broadcast setup cancelled.' });
     return;
   }
-
   if (command === '/myid') {
     await telegramCall(env, 'sendMessage', { chat_id: chatId, text: `🆔 Your Telegram ID: ${senderId}\n\nAdmin broadcast setup requires this ID in TELEGRAM_ADMIN_IDS.` });
     return;
   }
-
   if (command === '/userstats' || command === '/users' || command === '/exportusers') {
     if (!isAdmin) { await telegramCall(env,'sendMessage',{chat_id:chatId,text:'⛔ This command is available to admins only.'}); return; }
     await ensureBroadcastTables(env.TELEGRAM_DB);
@@ -259,7 +241,6 @@ async function handlePrivateMessage({ env, message }) {
     const lines=list.map((u,i)=>{const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'No name',username=u.username?'@'+u.username:'No username',registered=u.started_at?new Date(Number(u.started_at)*1000).toISOString().slice(0,10):'Unknown';return(i+1+offset)+'. '+name+'\n   '+username+'\n   ID: '+u.user_id+'\n   Registered: '+registered+'\n   Status: '+(Number(u.active)?'Active':'Inactive');}),pages=Math.max(1,Math.ceil(count/perPage));
     await telegramCall(env,'sendMessage',{chat_id:chatId,text:'👥 CRICZONE REGISTERED USERS\nPage '+page+'/'+pages+' • Total: '+count+'\n🗄 Source: D1 database\n\n'+lines.join('\n\n')+'\n\nNext page: /users '+(page+1)});return;
   }
-
   if (command === '/broadcast') {
     if (!isAdmin) {
       await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⛔ This command is available to admins only.' });
@@ -271,7 +252,6 @@ async function handlePrivateMessage({ env, message }) {
     await telegramCall(env, 'sendMessage', { chat_id: chatId, parse_mode: 'HTML', text: '📢 <b>CRICZONE BROADCAST</b>\n\n<i>Send the text, photo, video or supported media you want to broadcast.</i>\n\n<blockquote>🔐 You will get a preview and must confirm before anything is sent.</blockquote>' });
     return;
   }
-
   if (command === '/sendto') {
     if (!isAdmin) {
       await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⛔ This command is available to admins only.' });
@@ -294,7 +274,6 @@ async function handlePrivateMessage({ env, message }) {
     await telegramCall(env,'sendMessage',{chat_id:chatId,parse_mode:'HTML',text:'✉️ <b>PRIVATE MESSAGE SETUP</b>\n\nPreparing a message for <b>'+escapeTelegramHtml(name)+'</b>\n<code>ID: '+targetId+'</code>\n\n<i>Now send the text, photo, video or supported media you want to deliver.</i>\n\n<blockquote>🛡️ Nothing will be sent until you confirm.</blockquote>'});
     return;
   }
-
   if (isAdmin) {
     const state = await env.TELEGRAM_DB.prepare('SELECT * FROM telegram_broadcast_states WHERE admin_id=?').bind(senderId).first();
     const waitingMatch = /^waiting_message(?::(\d+))?$/.exec(String(state?.step || ''));
@@ -324,7 +303,6 @@ async function handlePrivateMessage({ env, message }) {
     }
   }
 }
-
 async function ensureTable(db) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS telegram_ai_conversations (
     chat_id TEXT NOT NULL,
@@ -336,7 +314,6 @@ async function ensureTable(db) {
     PRIMARY KEY (chat_id, user_id)
   )`).run();
 }
-
 async function getState(db, chatId, userId) {
   const state = await db.prepare("SELECT * FROM telegram_ai_conversations WHERE chat_id = ? AND user_id = ?")
     .bind(String(chatId), String(userId)).first();
@@ -347,7 +324,6 @@ async function getState(db, chatId, userId) {
   }
   return state;
 }
-
 async function getRecentSonyState(db, chatId) {
   // Anonymous-admin mode can change Telegram's sender identity between messages.
   return await db.prepare(`SELECT * FROM telegram_ai_conversations
@@ -355,19 +331,16 @@ async function getRecentSonyState(db, chatId) {
     ORDER BY updated_at DESC LIMIT 1`)
     .bind(String(chatId), Math.floor(Date.now() / 1000) - 1800).first();
 }
-
 async function saveState(db, chatId, userId, step, topic = "", provider = "") {
   await db.prepare(`INSERT INTO telegram_ai_conversations (chat_id,user_id,step,topic,provider,updated_at)
     VALUES (?,?,?,?,?,?)
     ON CONFLICT(chat_id,user_id) DO UPDATE SET step=excluded.step,topic=excluded.topic,provider=excluded.provider,updated_at=excluded.updated_at`)
     .bind(String(chatId), String(userId), step, topic, provider, Math.floor(Date.now()/1000)).run();
 }
-
 async function clearState(db, chatId, userId) {
   await db.prepare("DELETE FROM telegram_ai_conversations WHERE chat_id = ? AND user_id = ?")
     .bind(String(chatId), String(userId)).run();
 }
-
 const DATA_FEEDS = [
   { key: "sports_v7", folder: "criczone", url: "https://sonujson-v7.pages.dev/Data/sports.json" },
   { key: "directory_v3", folder: "criczone2", url: "https://allrounder3-0.pages.dev/id.json" },
@@ -382,7 +355,6 @@ const DATA_FEEDS = [
   { key: "jtv2", folder: "criczone2", url: "https://cdn.jsdelivr.net/gh/sportlive18/jio-tv-auto-update-playlist@main/jtv2.json" },
   { key: "sports_logos", folder: "criczone6", url: "https://aryanstreams2.pages.dev/data/sports.json" }
 ];
-
 const FOLDER_URLS = {
   all: "https://criczone.pages.dev/all/",
   criczone: "https://criczone.pages.dev/criczone/",
@@ -396,7 +368,6 @@ const FOLDER_URLS = {
   fancodeweb: "https://criczone.pages.dev/fancodeweb/",
   sony: "https://criczone.pages.dev/sony/"
 };
-
 function parseM3U(text, feed) {
   const records = [];
   let current = null;
@@ -421,7 +392,6 @@ function parseM3U(text, feed) {
   }
   return records;
 }
-
 function collectRecords(node, out, feed, depth = 0, folderPath = []) {
   if (depth > 12 || node == null) return;
   if (Array.isArray(node)) {
@@ -429,7 +399,6 @@ function collectRecords(node, out, feed, depth = 0, folderPath = []) {
     return;
   }
   if (typeof node !== "object") return;
-
   const pick = (...keys) => keys.map(k => node[k]).find(v => v !== undefined && v !== null && v !== "");
   const name = pick("name","title","channel_name","channelName","channel","label","station","display_name","t","contentName","event_name","team_name","match","event");
   const id = pick("id","channel_id","channelId","content_id","cid","event_id","team_id","key","match_id","fixture_id");
@@ -439,7 +408,6 @@ function collectRecords(node, out, feed, depth = 0, folderPath = []) {
   const streamOnly = typeof safeUrl === "string" && /\.(m3u8|mpd|mp4|ts)(\?|$)/i.test(safeUrl);
   const folder = String(pick("folder","folder_name","directory") || feed.folder || folderPath.filter(Boolean).join(" / "));
   const url = safeUrl && !streamOnly ? safeUrl : (FOLDER_URLS[feed.folder] || "https://criczone.pages.dev/");
-
   if (name || id) {
     out.push({
       name: String(name || id),
@@ -450,7 +418,6 @@ function collectRecords(node, out, feed, depth = 0, folderPath = []) {
       source: feed.key
     });
   }
-
   for (const [key, value] of Object.entries(node)) {
     if (value && typeof value === "object") {
       const nextPath = Array.isArray(value) ? folderPath : [...folderPath, key];
@@ -458,7 +425,6 @@ function collectRecords(node, out, feed, depth = 0, folderPath = []) {
     }
   }
 }
-
 async function loadAllData(request) {
   const origin = new URL(request.url).origin;
   const response = await fetch(origin + "/api/telegram/database", {
@@ -476,7 +442,6 @@ async function loadAllData(request) {
     summary: database.summary
   };
 }
-
 function findMatches(records, query, provider = "") {
   const q = normalize(query);
   if (!q) return [];
@@ -484,7 +449,6 @@ function findMatches(records, query, provider = "") {
   const queryTokens = q.split(" ").filter(Boolean);
   const genericNames = new Set(["sony", "star", "sports", "sport", "live", "tv", "channel"]);
   const candidates = [];
-
   for (const item of records) {
     const name = String(item.name || "").trim();
     const normalizedName = normalize(name);
@@ -508,7 +472,6 @@ function findMatches(records, query, provider = "") {
   }
   return [...unique.values()].slice(0, 30).map(({ _score, _normalizedName, ...item }) => item);
 }
-
 function editDistance(a, b) {
   const left = String(a || ""), right = String(b || "");
   if (Math.abs(left.length - right.length) > 2) return 99;
@@ -526,14 +489,12 @@ function editDistance(a, b) {
   }
   return previous[right.length];
 }
-
 function closeWord(a, b) {
   if (!a || !b) return false;
   if (a === b || a.startsWith(b) || b.startsWith(a)) return true;
   const limit = Math.min(a.length, b.length) >= 7 ? 2 : (Math.min(a.length, b.length) >= 4 ? 1 : 0);
   return limit > 0 && editDistance(a, b) <= limit;
 }
-
 function findWillowMatches(matches, query) {
   const normalized = normalize(query)
     .replace(/\bnewzealand\b/g, "new zealand")
@@ -556,7 +517,6 @@ function findWillowMatches(matches, query) {
       return wanted.every(word => eventTokens.some(candidate => closeWord(word, candidate)));
     });
   };
-
   let found = [];
   if (parts.length === 2) {
     found = matches.filter(item => sideMatches(item.name, parts[0]) && sideMatches(item.name, parts[1]));
@@ -571,11 +531,9 @@ function findWillowMatches(matches, query) {
   }
   return found.slice(0, 5);
 }
-
 function firstName(message) {
   return message?.from?.first_name || message?.from?.username || "there";
 }
-
 let telegramBotIdentity = null;
 let telegramBotIdentityAt = 0;
 async function getTelegramBotIdentity(env) {
@@ -596,7 +554,6 @@ async function getTelegramBotIdentity(env) {
   const username = String(env.TELEGRAM_BOT_USERNAME || "").replace(/^@/, "").toLowerCase();
   return username ? { id: 0, username } : null;
 }
-
 async function isBotAddressed(message, env) {
   const text = String(message.text || message.caption || "");
   const hasMention = /@[a-z0-9_]{5,}/i.test(text) ||
@@ -613,7 +570,6 @@ async function isBotAddressed(message, env) {
     entity.type === "text_mention" && Number(entity.user?.id) === identity.id
   ));
 }
-
 async function generateGroupAIReply(message, env) {
   const userText = String(message.text || message.caption || "").trim().slice(0, 3000);
   const repliedText = String(message.reply_to_message?.text || message.reply_to_message?.caption || "").trim().slice(0, 1200);
@@ -625,7 +581,6 @@ async function generateGroupAIReply(message, env) {
     ...(repliedText ? [{ role: "assistant", content: repliedText }] : []),
     { role: "user", content: userText }
   ];
-
   try {
     if (env.AI && typeof env.AI.run === "function") {
       const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
@@ -662,7 +617,6 @@ async function generateGroupAIReply(message, env) {
     return "⚠️ Abhi reply generate nahi ho paaya. Thodi der baad dobara try karo. 🏏";
   }
 }
-
 async function handleText({ request, env, message }) {
   const chatId = message.chat.id;
   // Anonymous group admins are represented by sender_chat (and often GroupAnonymousBot).
@@ -670,12 +624,10 @@ async function handleText({ request, env, message }) {
   const userId = message.sender_chat?.id ? "sender_chat:" + message.sender_chat.id : message.from?.id;
   const userText = String(message.text || "").trim();
   if (!userId || !userText || (message.from?.is_bot && !message.sender_chat) || message.chat.type === "private") return;
-
   await ensureTable(env.TELEGRAM_DB);
   const value = normalize(userText);
   const memory = await loadBotMemory(request);
   const reply = (text, replyMarkup, parseMode) => send(env, chatId, text, message.message_id, replyMarkup, parseMode);
-
   // Match requests must be acknowledged before loading external channel feeds.
   // Feed outages must never make a valid "IND vs PAK" group message silently fail.
   if (/\b(?:vs|versus|v|against)\b/i.test(value)) {
@@ -696,18 +648,15 @@ async function handleText({ request, env, message }) {
       "HTML"
     );
   }
-
   // Respond warmly to gratitude without loading channel feeds or changing conversation state.
   const gratitude = /^(?:thanks?|thank\s*u|thank\s+you|thankyou|thanku|thnks|thx|ty|many\s+thanks|thanks\s+a\s+lot|thank\s+you\s+so\s+much|thankyou\s+so\s+much|shukriya|dhanyawad)(?:\s+(?:so\s+much|a\s+lot|bro|bhai|dear|❤️+|🙏+))*[.!\s❤️🙏😊]*$/i;
   if (gratitude.test(userText.trim())) {
     return reply("❤️ <b>You’re most welcome!</b> 😊\n\n<i>We’re happy to have you in the CRICZONE family.</i>\n\n<blockquote>Enjoy the cricket! 🏏💙</blockquote>", undefined, "HTML");
   }
-
   const greeting = /^(?:hi|hello|hellow|helo|hey|hii+|helo+|namaste|good morning|good afternoon|good evening)[.!\\s😊👋❤️]*$/i;
   if (greeting.test(userText.trim())) {
     return reply("👋 <b>Welcome to CRICZONE!</b> 🏏\n\n<i>Your cricket channel finder is ready.</i>\n\nSend a channel name or broadcaster, or type <code>match</code> to find a match.\n\n<blockquote>Example: <b>India vs New Zealand</b></blockquote>🌐 I’ll find the CRICZONE link for you.", undefined, "HTML");
   }
-
   // Ask for the teams when someone sends only the word "match".
   // A complete query such as "India vs New Zealand" continues to the match finder below.
   if (/^(?:match|matches)$/i.test(value)) {
@@ -717,11 +666,9 @@ async function handleText({ request, env, message }) {
       "<blockquote>Example: <code>India vs New Zealand</code></blockquote>";
     return reply(matchPrompt, undefined, "HTML");
   }
-
   // Ignore ordinary chat; this assistant only answers identifiable cricket/channel requests.
   const casual = /^(?:welcome|ok|okay|k|hmm|acha|achha|ho gaya|ho gya|done|great|nice|good|❤️+|🙏+|👍+|😊+|😍+)$/i;
   if (casual.test(value)) return;
-
   if (/^\/(cancel|stop)(@\w+)?$/i.test(userText)) {
     await clearState(env.TELEGRAM_DB, chatId, userId);
     return reply("✅ <b>Request cancelled</b>\n\n<i>Your current search has been cleared.</i>", undefined, "HTML");
@@ -732,7 +679,6 @@ async function handleText({ request, env, message }) {
   if (/^\/help(@\w+)?$/i.test(userText)) {
     return reply("📖 <b>CRICZONE HELP</b>\n\n<i>Search for cricket channels in a few simple ways:</i>\n\n🏏 <b>Match:</b> <code>India vs New Zealand</code>\n📺 <b>Broadcaster:</b> <code>Sony Sports</code>\n🔎 <b>Channel:</b> <code>Sony Sports Ten 1 HD</code>\n\n<blockquote>Choose a broadcaster button to see its available channels.</blockquote>", undefined, "HTML");
   }
-
   const state = await getState(env.TELEGRAM_DB, chatId, userId);
   let data;
   try {
@@ -746,7 +692,6 @@ async function handleText({ request, env, message }) {
   if (!data.records.length && !data.matches.length && !/\b(?:vs|versus|v|against)\b/i.test(value)) {
     return reply("⚠️ <b>Channel list unavailable</b>\n\n<i>The channel directory is empty or temporarily unavailable.</i>\n\n<blockquote>Please contact a CRICZONE admin for help.</blockquote>", undefined, "HTML");
   }
-
   // A direct "IOS Sony" request returns only the three iOS-compatible Sony iframe channels.
   if (/^ios sony(?: channels?)?$/.test(value)) {
     const iosSony = (memory.sony_channel_sets?.primary || []).filter(item =>
@@ -762,19 +707,16 @@ async function handleText({ request, env, message }) {
       );
     }
   }
-
   // A standalone "Sony" request returns the complete Sony channel directory.
   // Use only the two Sony source folders and always share the Sony page base URL.
   if (value === "sony") {
     await clearState(env.TELEGRAM_DB, chatId, userId);
     return reply("📺 <b>SONY SPORTS DIRECTORY</b>\n\n<i>Explore all available Sony Sports channels in one place.</i>\n\n<blockquote>Tap the button below to open the complete directory. 🏏</blockquote>", buildChannelKeyboard([{ name: "📺 OPEN SONY DIRECTORY", page_url: "https://criczone.pages.dev/criczone6/" }]), "HTML");
   }
-
   if (/^(?:fancode|fan code)\\s+web$/i.test(value) || /^(?:fancode|fan code)$/i.test(value)) {
     await clearState(env.TELEGRAM_DB, chatId, userId);
       return reply("🎬 <b>FANCODE WEB</b>\n\n<i>Explore the available FanCode channels on CRICZONE.</i>\n\n<blockquote>Tap the button below to open FanCode. 🔗</blockquote>", buildChannelKeyboard([{ name: "🎬 FANCODE WEB", page_url: "https://criczone.pages.dev/fanios/" }]), "HTML");
   }
-
   // Willow and Cricbuzz share the CRICZONE Buzz destination.
   // Use one clean CTA button instead of exposing a raw URL in the message body.
   if (/^(?:willow(?:\s+(?:channels|web))?|cricbuzz(?:\s+channels)?)$/i.test(value)) {
@@ -792,7 +734,6 @@ async function handleText({ request, env, message }) {
       "HTML"
     );
   }
-
   // Match search works for any teams and uses all channel feeds, not only Willow fixtures.
   const isTeamMatchQuery = /\b(?:vs|versus|v|against)\b/i.test(value);
   const providerDefinitions = memory.providers.map(provider => ({
@@ -852,9 +793,7 @@ async function handleText({ request, env, message }) {
       .filter(item => item && item.type !== "match" && item.name && (item.page_url || item.url))
       .map(item => [String(item.folder || "criczone") + "|" + String(item.id || "") + "|" + normalize(item.name), item])
   ).values()];
-
   const providerHasChannels = (provider) => getProviderChannels(provider).length > 0;
-
   // Deterministic Sony Sports directory: always return each curated channel URL.
   // Keep this before broad broadcaster/website intent handling to prevent a page-only reply.
   if (/^(?:sony\s+sports|sony\s+ten(?:\s+sports)?)$/i.test(value)) {
@@ -873,7 +812,6 @@ async function handleText({ request, env, message }) {
     }
     return reply("⚠️ <b>Sony Sports channels unavailable</b>\n\n<i>Please try again shortly.</i>", undefined, "HTML");
   }
-
   // Detect broadcaster intent anywhere in a natural group message, not only exact names
   // or English "link" requests. Keep specific numbered channel searches on the normal matcher.
   const mentionedProvider = providerDefinitions.find(provider => {
@@ -905,7 +843,6 @@ async function handleText({ request, env, message }) {
     }
     return reply("⚠️ <b>" + mentionedProvider.name.toUpperCase() + " options are temporarily unavailable</b>\n\n<i>Please try again shortly.</i>", undefined, "HTML");
   }
-
   // Natural-language broadcaster link requests, e.g. "Sony HD link?" or "Fox hd link".
   const linkIntent = /\b(?:link|url|website|web|send|show|give|hd|4k)\b/i.test(userText);
   const channelQuery = userText
@@ -931,9 +868,7 @@ async function handleText({ request, env, message }) {
             .map(item => [{ text: String(item.name).slice(0, 64), url: item.page_url || item.url }]);
           const providerKey = normalize(requestedProvider.name);
           if (providerKey === "fancode") {
-            buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
-        buttons.push([{ text: "📱 FanCode iOS", url: "https://criczone.pages.dev/fanios/" }]);
-            buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
+        buttons.push([{ text: "🎬 FANCODE WEB", url: "https://criczone.pages.dev/fanios/" }]);
           }
           if (providerKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczone6/" }]);
           const message = "📺 <b>" + requestedProvider.name.toUpperCase() + " CHANNELS (" + list.length + ")</b>\n\n<i>Choose a channel button below to open it.</i>";
@@ -942,7 +877,6 @@ async function handleText({ request, env, message }) {
       }
     }
   }
-
   if (isTeamMatchQuery) {
     const availableProviders = providerDefinitions.filter(provider => providerHasChannels(provider));
     await saveState(env.TELEGRAM_DB, chatId, userId, "awaiting_provider", userText, "");
@@ -967,7 +901,6 @@ async function handleText({ request, env, message }) {
       "⚡ <i>Pick a broadcaster to continue.</i>";
     return reply(matchMessage, providerKeyboard, "HTML");
   }
-
   // Show Sony alternate links only after the user reports primary playback trouble.
   const sonyFailureReport = /\b(?:not\s+working|does\s+not\s+work|doesnt\s+work|not\s+playing|not\s+opening|not\s+loading|nhi\s+chal(?:\s+raha)?|nahi\s+chal(?:\s+raha|\s+rha)?|nahin\s+chal(?:\s+raha)?|kaam\s+nahi\s+kar|work\s+nahi|backup|alternate)\b/i.test(value);
   const recentSonyState = sonyFailureReport
@@ -987,12 +920,10 @@ async function handleText({ request, env, message }) {
     }
     return reply("⚠️ <b>Sony backup channels unavailable</b>\n\n<i>Please try again later. The backup directory may be temporarily offline.</i>", undefined, "HTML");
   }
-
   const requestedProvider = providerDefinitions.find(provider =>
     normalize(provider.name) === value ||
     provider.keys.some(key => normalize(key) === value)
   );
-
   // Allow a provider name to be queried directly, even without a preceding match query.
   // Exact "sony" is handled above as the Sony folder shortcut; "sony sports" lists sports channels.
   if (requestedProvider && (state?.step === "awaiting_provider" || value !== "sony")) {
@@ -1014,7 +945,6 @@ async function handleText({ request, env, message }) {
     }
     return reply("⚠️ <b>No " + requestedProvider.name.toUpperCase() + " channels found</b>\n\n<i>There are no matching channels in the current directory right now.</i>", undefined, "HTML");
   }
-
   if (state?.step === "awaiting_provider") {
     const selectedProvider = providerDefinitions.find(provider =>
       normalize(provider.name) === value ||
@@ -1028,9 +958,7 @@ async function handleText({ request, env, message }) {
           .map(item => [{ text: String(item.name).slice(0, 64), url: item.page_url || item.url }]);
         const selectedProviderKey = normalize(selectedProvider.name);
         if (selectedProviderKey === "fancode") {
-          buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
-        buttons.push([{ text: "📱 FanCode iOS", url: "https://criczone.pages.dev/fanios/" }]);
-          buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
+        buttons.push([{ text: "🎬 FANCODE WEB", url: "https://criczone.pages.dev/fanios/" }]);
         }
         if (selectedProviderKey === "sony sports") buttons.push([{ text: "Sony Web", url: "https://criczone.pages.dev/criczone6/" }]);
         const message = "📺 <b>" + selectedProvider.name.toUpperCase() + " CHANNELS (" + unique.length + ")</b>\n\n<i>Choose a channel button below to open it.</i>";
@@ -1039,7 +967,6 @@ async function handleText({ request, env, message }) {
       return reply("⚠️ <b>No " + selectedProvider.name.toUpperCase() + " channels found</b>\n\n<i>The current feeds did not return channels for this broadcaster.</i>", undefined, "HTML");
     }
   }
-
   if (state?.step === "awaiting_channel") {
     // First respect the selected provider; if stale or incomplete group state filters it out,
     // retry globally so a fully-qualified channel name still works in every group.
@@ -1060,7 +987,6 @@ async function handleText({ request, env, message }) {
     if (!pageUrl) return reply("⚠️ <b>Channel page unavailable</b>\n\n<i>I found </i><b>" + selected.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</b><i>, but its CRICZONE page URL is missing.</i>", undefined, "HTML");
     return reply("📺 <b>CHANNEL READY</b>\n\n<code>" + selected.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</code>\n\n<blockquote><i>Tap the button below to open this channel.</i> 🔗</blockquote>", buildChannelKeyboard([selected]), "HTML");
   }
-
   const channelMatches = findMatches(channelSearchRecords, channelQuery || userText);
   if (channelMatches.length) {
     if (/fancode/i.test(userText)) {
@@ -1071,23 +997,19 @@ async function handleText({ request, env, message }) {
     return reply("🔎 <b>CHANNEL MATCHES</b>\n\n<i>Here are the closest matches for your search:</i>\n\n" + lines.join("\n") + "\n\n<blockquote>Choose a channel button below to open it. 🔗</blockquote>", buildChannelKeyboard(matches), "HTML");
     return reply("🔎 <b>CHANNEL MATCHES</b>\n\n<i>Choose the channel link that matches your search:</i>\n\n" + lines.join("\n\n"));
   }
-
   // Give useful guidance for likely channel searches instead of a confusing generic error.
   if (userText.length >= 3 && /\\b(?:sports|sport|channel|hd|4k|cricket|sony|star|sky|fox|tnt|willow|fancode)\\b/i.test(userText)) {
     return reply("❌ <b>No exact channel match found</b> 🤔\n\n<i>Try a shorter or more specific channel name.</i>\n\n<blockquote>Example: <code>Star Sports 2</code>\nSend /help to see search examples.</blockquote>", undefined, "HTML");
   }
-
   // Only use conversational AI when a member explicitly mentions the bot
   // or replies directly to one of this bot's messages.
   if (await isBotAddressed(message, env)) {
     const answer = await generateGroupAIReply(message, env);
     return reply(answer);
   }
-
   // Do not interrupt unrelated group conversation.
   return;
 }
-
 export async function onRequestPost({ request, env }) {
   const secret = env.TELEGRAM_WEBHOOK_SECRET;
   if (!secret || request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== secret) {
@@ -1146,7 +1068,6 @@ export async function onRequestPost({ request, env }) {
     }
     return json({ ok: true, received: true, member_update: true });
   }
-
   // Automatically approve Telegram channel join requests.
   // The bot must be an administrator in the channel with the invite-users right.
   const joinRequest = update?.chat_join_request;
@@ -1208,7 +1129,6 @@ export async function onRequestPost({ request, env }) {
     }
     return json({ ok: true, received: true, join_request_approved: true });
   }
-
   const callback = update?.callback_query;
   if (callback) {
     const broadcastAction = String(callback.data || '');
@@ -1307,7 +1227,6 @@ export async function onRequestPost({ request, env }) {
     }
     return json({ ok: true, received: true });
   }
-
   const message = update?.message || update?.edited_message;
   if (message?.chat?.type === "private") {
     try {
@@ -1329,7 +1248,6 @@ export async function onRequestPost({ request, env }) {
   }
   return json({ ok: true, received: true });
 }
-
 export async function onRequestGet() {
   return json({ ok: true, service: "CRICZONE rule-based group assistant", ai: false });
 }
