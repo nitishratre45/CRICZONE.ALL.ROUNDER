@@ -720,7 +720,9 @@ async function handleText({ request, env, message }) {
     console.error("CRICZONE data load error", error);
     return reply("⚠️ <b>Channel data temporarily unavailable</b>\n\n<i>Please try again in a little while.</i>", undefined, "HTML");
   }
-  if (!data.records.length && !data.matches.length) {
+  // Do not block match queries just because the channel directory is temporarily empty.
+  // The match intent handler below can still acknowledge the request and explain the next step.
+  if (!data.records.length && !data.matches.length && !/\b(?:vs|versus|v|against)\b/i.test(value)) {
     return reply("⚠️ <b>Channel list unavailable</b>\n\n<i>The channel directory is empty or temporarily unavailable.</i>\n\n<blockquote>Please contact a CRICZONE admin for help.</blockquote>", undefined, "HTML");
   }
 
