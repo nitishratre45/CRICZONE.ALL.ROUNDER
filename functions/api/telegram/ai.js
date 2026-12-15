@@ -41,7 +41,7 @@ function buildChannelKeyboard(items, fallbackLabel = "Open channel") {
     if (!/^https:\/\/(?:criczone\.pages\.dev|t\.me)\//i.test(url) || seen.has(url)) continue;
     seen.add(url);
     const label = String(item?.name || fallbackLabel).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 64) || fallbackLabel;
-    rows.push([{ text: label, url }]);
+    rows.push([{ text: label, url, style: ["success", "primary", "danger"][rows.length % 3] }]);
     if (rows.length >= 30) break;
   }
   return rows.length ? { inline_keyboard: rows } : null;
@@ -74,7 +74,7 @@ function buildInlineLinkKeyboard(text) {
     // Telegram inline button labels support up to 64 characters.
     // Keep full names whenever they fit the Bot API limit.
     if (label.length > 64) label = label.slice(0, 64).trimEnd();
-    const button = { text: label, url };
+    const button = { text: label, url, style: ["success", "primary", "danger"][rows.length % 3] };
     // Telegram does not expose screen width to bots, so use one full-width
     // button per row. This is the safest layout across narrow phones and desktop.
     rows.push([button]);
@@ -671,8 +671,8 @@ async function handleText({ request, env, message }) {
     await clearState(env.TELEGRAM_DB, chatId, userId);
     return reply("🏏 <b>BBL LINKS</b>", {
       inline_keyboard: [
-        [{ text: "🎬 FANCODE WEB", url: "https://criczone.pages.dev/fanios/" }],
-        [{ text: "🏏 CRICBUZZ", url: "https://criczone.pages.dev/criczonebuzz/" }]
+        [{ text: "🎬 FANCODE WEB", url: "https://criczone.pages.dev/fanios/", style: "success" }],
+        [{ text: "🏏 CRICBUZZ", url: "https://criczone.pages.dev/criczonebuzz/", style: "primary" }]
       ]
     }, "HTML");
   }
