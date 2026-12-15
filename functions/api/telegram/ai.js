@@ -183,31 +183,8 @@ function escapeTelegramHtml(value) {
   return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');
 }
 
-const TELEGRAM_USERS_SNAPSHOT_KEY = "telegram:admin:users:snapshot:v1";
-
-async function getTelegramUsersSnapshot(env) {
-  if (!env.MATCHCENTER_KV) throw new Error("MATCHCENTER_KV binding is not configured");
-  const snapshot = await env.MATCHCENTER_KV.get(TELEGRAM_USERS_SNAPSHOT_KEY, "json");
-  if (!snapshot || snapshot.version !== 1 || !Array.isArray(snapshot.users)) throw new Error("Telegram users snapshot is not available yet");
-  return snapshot;
-}
-
-function formatSnapshotUpdatedAt(snapshot) {
-  const value = snapshot?.generated_at || "";
-  const date = new Date(value);
-  if (!Number.isFinite(date.getTime())) return "Unknown";
-  return new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true
-  }).format(date) + " IST";
-}
-
+async function getTelegramUserCounts(db){const r=await db.prepare("SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN active=1 THEN 1 ELSE 0 END),0) AS active FROM telegram_broadcast_users").first();const total=Number(r?.total||0),active=Number(r?.active||0);return{total,active,inactive:total-active,generated_at:new Date().toISOString()};}
+function formatSnapshotUpdatedAt(v){const d=new Date(v||"");if(!Number.isFinite(d.getTime()))return"Unknown";return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(d)+" IST";}
 function getAdminIds(env) {
   return String(env.TELEGRAM_ADMIN_IDS || '').split(',').map(v => v.trim()).filter(Boolean);
 }
@@ -265,86 +242,22 @@ async function handlePrivateMessage({ env, message }) {
   }
 
   if (command === '/userstats' || command === '/users' || command === '/exportusers') {
-    if (!isAdmin) {
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⛔ This command is available to admins only.' });
-      return;
-    }
-
-    if (command === '/userstats') {
-      let snapshot;
-      try { snapshot = await getTelegramUsersSnapshot(env); }
-      catch (error) {
-        console.error('Telegram /userstats KV snapshot unavailable', error);
-        await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⚠️ User snapshot is not available yet. Please ask an admin to open the Telegram Admin Dashboard once to generate it.' });
-        return;
-      }
-      const total = snapshot.users.length;
-      const active = Number(snapshot.counts?.active ?? snapshot.users.filter(user => user.status === 'active').length);
-      const inactive = Number(snapshot.counts?.inactive ?? (total - active));
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '👥 CRICZONE USER STATS\n\n📋 Total registered: ' + total + '\n✅ Active: ' + active + '\n🚫 Inactive/blocked: ' + inactive + '\n🕒 Last updated: ' + formatSnapshotUpdatedAt(snapshot) + '\n🗂 Source: Daily KV snapshot' });
-      return;
-    }
-
+    if (!isAdmin) { await telegramCall(env,'sendMessage',{chat_id:chatId,text:'⛔ This command is available to admins only.'}); return; }
+    await ensureBroadcastTables(env.TELEGRAM_DB);
+    if (command === '/userstats') { const s=await getTelegramUserCounts(env.TELEGRAM_DB); await telegramCall(env,'sendMessage',{chat_id:chatId,text:'👥 CRICZONE USER STATS\n\n📋 Total registered: '+s.total+'\n✅ Active: '+s.active+'\n🚫 Inactive/blocked: '+s.inactive+'\n🕒 Updated: '+formatSnapshotUpdatedAt(s.generated_at)+'\n🗄 Source: D1 database'});return; }
     if (command === '/exportusers') {
-      let snapshot;
-      try { snapshot = await getTelegramUsersSnapshot(env); }
-      catch (error) {
-        console.error('Telegram /exportusers KV snapshot unavailable', error);
-        await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⚠️ User snapshot is not available yet. Please ask an admin to open the Telegram Admin Dashboard once to generate it.' });
-        return;
-      }
-      const rows = snapshot.users.map(user => ({
-        user_id: user.user_id, first_name: user.first_name, last_name: user.last_name,
-        username: user.username, started_at: user.started_at, last_seen_at: user.last_seen_at,
-        active: user.status === 'active' ? 1 : 0
-      }));
-      if (!rows.length) {
-        await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '📭 No registered users found to export.' });
-        return;
-      }
-      const csvEscape = (value) => '"' + String(value ?? '').replace(/"/g, '""') + '"';
-      const csv = ['user_id,first_name,last_name,username,registered_at,last_seen_at,active'].concat(rows.map(row => [
-        row.user_id, row.first_name, row.last_name, row.username,
-        row.started_at, row.last_seen_at, row.active
-      ].map(csvEscape).join(','))).join('\n');
-      const form = new FormData();
-      form.append('chat_id', String(chatId));
-      form.append('caption', '📥 CRICZONE registered users export (' + rows.length + ' users)\n🕒 Last updated: ' + formatSnapshotUpdatedAt(snapshot));
-      form.append('document', new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'criczone_registered_users.csv');
-      const response = await fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/sendDocument', { method: 'POST', body: form });
-      const result = await response.json();
-      if (!response.ok || !result.ok) console.error('CRICZONE user export failed', result);
-      return;
+      const exportRows=await env.TELEGRAM_DB.prepare('SELECT user_id,first_name,last_name,username,started_at,last_seen_at,active FROM telegram_broadcast_users ORDER BY started_at DESC,user_id ASC').all(),rows=exportRows.results||[];
+      if(!rows.length){await telegramCall(env,'sendMessage',{chat_id:chatId,text:'📭 No registered users found to export.'});return;}
+      const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"',csv=['user_id,first_name,last_name,username,registered_at,last_seen_at,active'].concat(rows.map(r=>[r.user_id,r.first_name,r.last_name,r.username,r.started_at,r.last_seen_at,r.active].map(esc).join(','))).join('\n'),form=new FormData();
+      form.append('chat_id',String(chatId));form.append('caption','📥 CRICZONE registered users export ('+rows.length+' users)\n🕒 Exported: '+formatSnapshotUpdatedAt(new Date().toISOString()));form.append('document',new Blob([csv],{type:'text/csv;charset=utf-8'}),'criczone_registered_users.csv');
+      const response=await fetch('https://api.telegram.org/bot'+env.BOT_TOKEN+'/sendDocument',{method:'POST',body:form}),data=await response.json();if(!response.ok||!data.ok)console.error('CRICZONE user export failed',data);return;
     }
-
-    let snapshot;
-    try { snapshot = await getTelegramUsersSnapshot(env); }
-    catch (error) {
-      console.error('Telegram /users KV snapshot unavailable', error);
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '⚠️ User snapshot is not available yet. Please ask an admin to open the Telegram Admin Dashboard once to generate it.' });
-      return;
-    }
-    const parts = text.split(/\s+/);
-    const page = Math.max(1, parseInt(parts[1] || '1', 10) || 1);
-    const perPage = 10;
-    const count = snapshot.users.length;
-    const list = snapshot.users.slice((page-1)*perPage, page*perPage).map(user => ({
-      user_id: user.user_id, first_name: user.first_name, last_name: user.last_name,
-      username: user.username, started_at: user.started_at, active: user.status === 'active' ? 1 : 0
-    }));
-    if (!list.length) {
-      await telegramCall(env, 'sendMessage', { chat_id: chatId, text: page === 1 ? '📭 No registered users found.' : '❌ Page not found. Total pages: ' + Math.max(1, Math.ceil(count/perPage)) });
-      return;
-    }
-    const lines = list.map((u, i) => {
-      const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'No name';
-      const username = u.username ? '@' + u.username : 'No username';
-      const registered = u.started_at ? new Date(Number(u.started_at)*1000).toISOString().slice(0,10) : 'Unknown';
-      return (i+1+(page-1)*perPage) + '. ' + name + '\n   ' + username + '\n   ID: ' + u.user_id + '\n   Registered: ' + registered + '\n   Status: ' + (Number(u.active) ? 'Active' : 'Inactive');
-    });
-    const pages = Math.max(1, Math.ceil(count/perPage));
-    await telegramCall(env, 'sendMessage', { chat_id: chatId, text: '👥 CRICZONE REGISTERED USERS\nPage ' + page + '/' + pages + ' • Total: ' + count + '\n🕒 Last updated: ' + formatSnapshotUpdatedAt(snapshot) + '\n\n' + lines.join('\n\n') + '\n\nNext page: /users ' + (page+1) });
-    return;
+    const parts=text.split(/\s+/),page=Math.max(1,parseInt(parts[1]||'1',10)||1),perPage=10,offset=(page-1)*perPage;
+    const [countRow,userRows]=await Promise.all([env.TELEGRAM_DB.prepare('SELECT COUNT(*) AS total FROM telegram_broadcast_users').first(),env.TELEGRAM_DB.prepare('SELECT user_id,first_name,last_name,username,started_at,active FROM telegram_broadcast_users ORDER BY started_at DESC,user_id ASC LIMIT ? OFFSET ?').bind(perPage,offset).all()]);
+    const count=Number(countRow?.total||0),list=userRows.results||[];
+    if(!list.length){await telegramCall(env,'sendMessage',{chat_id:chatId,text:page===1?'📭 No registered users found.':'❌ Page not found. Total pages: '+Math.max(1,Math.ceil(count/perPage))});return;}
+    const lines=list.map((u,i)=>{const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'No name',username=u.username?'@'+u.username:'No username',registered=u.started_at?new Date(Number(u.started_at)*1000).toISOString().slice(0,10):'Unknown';return(i+1+offset)+'. '+name+'\n   '+username+'\n   ID: '+u.user_id+'\n   Registered: '+registered+'\n   Status: '+(Number(u.active)?'Active':'Inactive');}),pages=Math.max(1,Math.ceil(count/perPage));
+    await telegramCall(env,'sendMessage',{chat_id:chatId,text:'👥 CRICZONE REGISTERED USERS\nPage '+page+'/'+pages+' • Total: '+count+'\n🗄 Source: D1 database\n\n'+lines.join('\n\n')+'\n\nNext page: /users '+(page+1)});return;
   }
 
   if (command === '/broadcast') {
