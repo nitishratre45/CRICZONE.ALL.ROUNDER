@@ -33,6 +33,18 @@ async function loadBotMemory(request) {
     ] };
   }
 }
+function applyButtonColors(markup) {
+  if (!markup || !Array.isArray(markup.inline_keyboard)) return markup;
+  const palette = ["success", "primary", "danger"];
+  let index = 0;
+  return {
+    ...markup,
+    inline_keyboard: markup.inline_keyboard.map(row => row.map(button => ({
+      ...button,
+      style: palette[index++ % palette.length]
+    })))
+  };
+}
 function buildChannelKeyboard(items, fallbackLabel = "Open channel") {
   const rows = [];
   const seen = new Set();
@@ -85,7 +97,7 @@ function buildInlineLinkKeyboard(text) {
 async function send(env, chatId, text, replyTo, replyMarkup, parseMode) {
   // Telegram sendMessage accepts at most 4096 characters. Split on line boundaries.
   const source = String(text || "");
-  const keyboard = replyMarkup || buildInlineLinkKeyboard(source);
+  const keyboard = applyButtonColors(replyMarkup || buildInlineLinkKeyboard(source));
   // Always show the explanatory message above the inline keyboard.
   // Hiding it behind an invisible separator made buttons appear without context.
   const displaySource = source;
@@ -192,7 +204,7 @@ async function registerPrivateUser(db, message) {
 }
 async function telegramCall(env, method, payload) {
   const response = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, ...(payload.reply_markup ? { reply_markup: applyButtonColors(payload.reply_markup) } : {}) })
   });
   const result = await response.json();
   return { response, result };
@@ -1063,7 +1075,7 @@ export async function onRequestPost({ request, env }) {
             text: messageText,
             parse_mode: "HTML",
             disable_web_page_preview: true,
-            reply_markup: { inline_keyboard: buttons }
+            reply_markup: applyButtonColors({ inline_keyboard: buttons })
           })
         });
         const result = await notice.json();
@@ -1110,7 +1122,7 @@ export async function onRequestPost({ request, env }) {
             text: "🎉 <b>WELCOME TO CRICZONE!</b>\n\n✅ Your request has been approved and you are now a channel member.\n\n🏏 Stay connected for cricket updates and live channel links.\n\n👇 <i>Tap the button below to open our Telegram channel.</i>",
             parse_mode: "HTML",
             disable_web_page_preview: true,
-            reply_markup: {
+            reply_markup: applyButtonColors({
               inline_keyboard: [
                 [{
                   text: "📢 JOIN CRICZONE CHANNEL",
@@ -1121,7 +1133,7 @@ export async function onRequestPost({ request, env }) {
                   url: "https://t.me/criczonecorehub"
                 }]
               ]
-            }
+            })
           })
         });
         const noticeResult = await notice.json();
