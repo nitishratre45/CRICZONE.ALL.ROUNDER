@@ -1125,7 +1125,7 @@ export async function onRequestPost({ request, env }) {
         : "🎉 <b>WELCOME TO CRICZONE!</b> 💙\n\n🏏 Thanks for joining our cricket community! Stay connected for cricket updates and live channel links.\n\n👇 <i>Tap below to open the CRICZONE channel or Hub.</i>";
       const buttons = isLeave
         ? [[{ text: "📢 REJOIN CRICZONE", url: "https://t.me/+OQY3uyqoCoYwY2I1" }]]
-        : [[{ text: "📢 JOIN CRICZONE CHANNEL", url: "https://t.me/+OQY3uyqoCoYwY2I1" }], [{ text: "💙 JOIN CRICZONE HUB", url: "https://t.me/criczonehubb" }]];
+        : [[{ text: "📢 JOIN CRICZONE CHANNEL", url: "https://t.me/+OQY3uyqoCoYwY2I1" }], [{ text: "💙 JOIN CRICZONE HUB", url: "https://t.me/criczonecorehub" }]];
       try {
         const notice = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/sendMessage", {
           method: "POST",
@@ -1191,7 +1191,7 @@ export async function onRequestPost({ request, env }) {
                 }],
                 [{
                   text: "💙 JOIN CRICZONE HUB",
-                  url: "https://t.me/criczonehubb"
+                  url: "https://t.me/criczonecorehub"
                 }]
               ]
             }
