@@ -678,20 +678,20 @@ async function handleText({ request, env, message }) {
 
   // Match requests must be acknowledged before loading external channel feeds.
   // Feed outages must never make a valid "IND vs PAK" group message silently fail.
-  if (/\\b(?:vs|versus|v|against)\\b/i.test(value)) {
+  if (/\b(?:vs|versus|v|against)\b/i.test(value)) {
     await saveState(env.TELEGRAM_DB, chatId, userId, "awaiting_provider", userText, "");
     const providers = (Array.isArray(memory.providers) ? memory.providers : [])
       .filter(provider => provider && provider.name)
       .slice(0, 20);
     if (!providers.length) {
-      return reply("🏏 <b>CRICZONE MATCH CENTER</b>\\n\\n<b>" +
+      return reply("🏏 <b>CRICZONE MATCH CENTER</b>\n\n<b>" +
         userText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") +
-        "</b>\\n\\n⚠️ Broadcaster list is temporarily unavailable. Please try again shortly.", undefined, "HTML");
+        "</b>\n\n⚠️ Broadcaster list is temporarily unavailable. Please try again shortly.", undefined, "HTML");
     }
     return reply(
-      "🏏 <b>CRICZONE MATCH CENTER</b>\\n<i>Live cricket • Find your match stream</i>\\n\\n" +
+      "🏏 <b>CRICZONE MATCH CENTER</b>\n<i>Live cricket • Find your match stream</i>\n\n" +
       "<blockquote>🏆 <b>" + userText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</b></blockquote>" +
-      "📡 <b>SELECT YOUR BROADCASTER</b>\\n<i>Choose a broadcaster to continue.</i>",
+      "📡 <b>SELECT YOUR BROADCASTER</b>\n<i>Choose a broadcaster to continue.</i>",
       { inline_keyboard: providers.map(provider => [{ text: String(provider.name).slice(0, 64), callback_data: "provider:" + provider.name }]) },
       "HTML"
     );
