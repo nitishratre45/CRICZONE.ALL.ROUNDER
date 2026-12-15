@@ -934,8 +934,6 @@ async function handleText({ request, env, message }) {
         .filter(item => (item.page_url || item.url) && item.name)
         .map(item => [{ text: String(item.name).slice(0, 64), url: item.page_url || item.url }]);
       if (normalize(requestedProvider.name) === "fancode") {
-        channelButtons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
-        channelButtons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
       }
       const channelKeyboard = channelButtons.length ? { inline_keyboard: channelButtons } : undefined;
       const channelMessage =
