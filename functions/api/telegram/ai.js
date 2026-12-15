@@ -772,7 +772,7 @@ async function handleText({ request, env, message }) {
 
   if (/^(?:fancode|fan code)\\s+web$/i.test(value) || /^(?:fancode|fan code)$/i.test(value)) {
     await clearState(env.TELEGRAM_DB, chatId, userId);
-      return reply("🎬 <b>FANCODE WEB</b>\n\n<i>Explore the available FanCode channels on CRICZONE.</i>\n\n<blockquote>Tap the button below to open FanCode. 🔗</blockquote>", buildChannelKeyboard([{ name: "🎬 FANCODE WEB (PRIMARY)", page_url: "https://criczone.pages.dev/fancodeweb/" }, { name: "📱 FANCODE iOS", page_url: "https://criczone.pages.dev/fanios/" }, { name: "🛟 OLD FANCODE WEB (BACKUP)", page_url: "https://criczone.pages.dev/criczonefancode/" }]), "HTML");
+      return reply("🎬 <b>FANCODE WEB</b>\n\n<i>Explore the available FanCode channels on CRICZONE.</i>\n\n<blockquote>Tap the button below to open FanCode. 🔗</blockquote>", buildChannelKeyboard([{ name: "🎬 FANCODE WEB", page_url: "https://criczone.pages.dev/fanios/" }]), "HTML");
   }
 
   // Willow and Cricbuzz share the CRICZONE Buzz destination.
@@ -898,9 +898,7 @@ async function handleText({ request, env, message }) {
         .map(item => [{ text: String(item.name).slice(0, 64), url: item.page_url || item.url }]);
       const key = normalize(mentionedProvider.name);
       if (key === "fancode") {
-        buttons.push([{ text: "🎬 FanCode Web (Primary)", url: "https://criczone.pages.dev/fancodeweb/" }]);
-        buttons.push([{ text: "📱 FanCode iOS", url: "https://criczone.pages.dev/fanios/" }]);
-        buttons.push([{ text: "🛟 Old FanCode Web (Backup)", url: "https://criczone.pages.dev/criczonefancode/" }]);
+        buttons.push([{ text: "🎬 FANCODE WEB", url: "https://criczone.pages.dev/fanios/" }]);
       }
       const title = mentionedProvider.name.toUpperCase();
       return reply("📺 <b>" + title + " CHANNELS (" + list.length + ")</b>\n\n<i>I found the available " + title + " options. Choose one below to open it.</i>", { inline_keyboard: buttons }, "HTML");
