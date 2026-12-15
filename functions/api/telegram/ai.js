@@ -658,10 +658,10 @@ async function handleText({ request, env, message }) {
       return [{ text: name, callback_data: "provider:" + name, style }];
     });
     return reply(
-      "🏏 <b>CRICZONE MATCH CENTER</b>\\n" +
-      "<i>Find your live cricket stream in seconds.</i>\\n\\n" +
-      "<blockquote>🏆 <b>" + userText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</b></blockquote>\\n" +
-      "👇 <b>CHOOSE YOUR BROADCASTER</b>\\n" +
+      "🏏 <b>CRICZONE MATCH CENTER</b>\n" +
+      "<i>Find your live cricket stream in seconds.</i>\n\n" +
+      "<blockquote>🏆 <b>" + userText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</b></blockquote>\n" +
+      "👇 <b>CHOOSE YOUR BROADCASTER</b>\n" +
       "<i>Select a provider below to view available channels.</i>",
       { inline_keyboard: providerButtons },
       "HTML"
