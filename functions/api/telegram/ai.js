@@ -653,9 +653,10 @@ async function handleText({ request, env, message }) {
         "</b>\n\n⚠️ Broadcaster list is temporarily unavailable. Please try again shortly.", undefined, "HTML");
     }
     const providerIcons = { "sony sports": "📺", "star sports": "⭐", "fancode": "🎬", "willow": "🏏", "sky": "🌤️", "fox": "🦊", "tnt": "🔴" };
-    const providerButtons = providers.map(provider => {
+    const providerButtons = providers.map((provider, index) => {
       const name = String(provider.name).trim();
-      return [{ text: (providerIcons[name.toLowerCase()] || "🏏") + "  " + name, callback_data: "provider:" + name }];
+      const style = ["success", "primary", "danger"][index % 3];
+      return [{ text: (providerIcons[name.toLowerCase()] || "🏏") + "  " + name, callback_data: "provider:" + name, style }];
     });
     return reply(
       "🏏 <b>CRICZONE MATCH CENTER</b>\\n" +
