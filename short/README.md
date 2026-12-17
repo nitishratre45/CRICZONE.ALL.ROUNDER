@@ -7,6 +7,7 @@ A lightweight short-link service for the CRICZONE Cloudflare Pages site.
 - HTTP/HTTPS destination validation
 - Redirects at `/s/:code`
 - Click counter endpoint
+- Automatic 12-hour link expiry (KV TTL; expired links return 404/410)
 - QR code generation and download in the UI
 - Responsive CRICZONE-themed interface
 - Basic per-IP creation throttling
@@ -44,6 +45,7 @@ GET /api/short?code=my-link
 ```
 
 ## Notes
+- Every short link expires 12 hours after creation. Cloudflare KV TTL removes the stored key automatically; the API and redirect handler also reject and delete expired records.
 - Click counts are approximate because Cloudflare KV is eventually consistent and concurrent updates can overwrite one another.
 - QR images are fetched from QRServer when the result is displayed.
 - The creation endpoint is public and includes basic per-IP throttling, not a full anti-abuse or moderation system. For a public high-traffic launch, add CAPTCHA/Turnstile and stronger abuse controls.
