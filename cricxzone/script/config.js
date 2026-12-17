@@ -99,7 +99,7 @@ window.CRICZONEHelper = (function () {
 if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
   CRICZONE_CONF.heroMatches = [
     {
-      "tournament": "New Zealand Tour of Australia 2026-27 · 1st Test · Day 5",
+      "tournament": "New Zealand Tour of Australia 2026-27 · 2nd Test · Day 1",
       "homeTeam": {
         "name": "Australia",
         "logo": "https://flagpedia.net/data/flags/w1160/au.webp"
@@ -109,7 +109,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
       },
       "poster": "https://imgh.in/host/nfj8gf",
-      "date": "13 December 2026 · Day 5 · 7:50 AM IST",
+      "date": "17 December 2026 · Day 1 · 5:30 AM IST · Adelaide Oval, Adelaide",
       "colors": "green",
       "watchUrl": "/cricxzone/home/live/aus-vs-nz.html"
     },
