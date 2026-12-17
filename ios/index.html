@@ -255,6 +255,7 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; }
   let qualityKey   = null;
   let lastUrl      = '';
   let resetting    = false;
+  let directLoadTimer = null;
 
   /* =========================================================
      HELPERS
@@ -282,6 +283,7 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 
   function fail(message) {
     setStatus('Error');
+    if (directLoadTimer) { clearTimeout(directLoadTimer); directLoadTimer = null; }
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     hideLoading();
     showOverlay('Playback failed', message, true);
@@ -570,6 +572,7 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; }
   function teardown() {
     resetting = true;
 
+    if (directLoadTimer) { clearTimeout(directLoadTimer); directLoadTimer = null; }
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     if (player) { try { player.destroy(); } catch (e) {} player = null; }
 
@@ -661,11 +664,47 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; }
      ========================================================= */
 
   function loadDirect(url) {
+    const gen = ++streamGen;
     initPlayer([]);
+
+    // A direct file (MP4/MKV/WebM) does not emit HLS.js events.
+    // Drive the loading UI from the native media element instead.
+    let settled = false;
+    function ready() {
+      if (gen !== streamGen || settled) return;
+      settled = true;
+      if (directLoadTimer) { clearTimeout(directLoadTimer); directLoadTimer = null; }
+      hideLoading();
+      hideOverlay();
+      setStatus(video.paused ? 'Ready' : 'Playing');
+    }
+
+    function playbackError() {
+      if (gen !== streamGen || settled) return;
+      settled = true;
+      if (directLoadTimer) { clearTimeout(directLoadTimer); directLoadTimer = null; }
+      const code = video.error && video.error.code;
+      const message = code === 4
+        ? 'This browser cannot play this video format (the source may be MKV). Try opening it in a player that supports this format.'
+        : 'The video could not be loaded. The file may be unavailable, unsupported, or blocked by the source server.';
+      fail(message);
+    }
+
+    video.addEventListener('canplay', ready, { once: true });
+    video.addEventListener('playing', ready, { once: true });
+    video.addEventListener('error', playbackError, { once: true });
+
     video.src = url;
     video.load();
     hideOverlay();
-    setStatus('Ready');
+    setStatus('Loading video');
+
+    // Do not leave an endless spinner when the browser cannot decode the file.
+    directLoadTimer = setTimeout(function () {
+      if (gen !== streamGen || settled) return;
+      playbackError();
+    }, 20000);
+
     tryAutoplay();
   }
 
