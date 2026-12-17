@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Create clean, memorable CRICZONE short links in seconds.">
+  <title>CRICZONE Short URL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="CRICZONE Short URL home"><span class="brand-mark">C</span><span>CRIC<span class="brand-accent">ZONE</span><small>LINK STUDIO</small></span></a>
+    <span class="status"><i></i> LINK GENERATOR</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> SIMPLE. FAST. SHAREABLE.</div>
+      <h1>Long links.<br><span>Short stories.</span></h1>
+      <p class="hero-copy">Turn any long URL into a clean CRICZONE short link. Share it anywhere, track clicks and keep it simple.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel-heading"><div><span class="step">01</span><h2>Create a short link</h2></div><span class="secure-label">● QUICK &amp; EASY</span></div>
+      <form id="short-form" novalidate>
+        <label for="long-url">Destination URL</label>
+        <div class="input-wrap"><span class="input-icon">↗</span><input id="long-url" type="url" placeholder="https://example.com/your/very/long/link" autocomplete="url" required maxlength="2048"></div>
+        <div class="field-row">
+          <div class="field-grow"><label for="custom-code">Custom alias <span class="optional">OPTIONAL</span></label><div class="alias-wrap"><span id="origin-prefix">criczone.pages.dev/s/</span><input id="custom-code" type="text" placeholder="my-link" maxlength="32" autocomplete="off"></div></div>
+          <button class="create-btn" id="create-btn" type="submit"><span>Create link</span><b>→</b></button>
+        </div>
+        <p class="hint">3–32 characters · letters, numbers and hyphens only</p>
+        <div class="error" id="form-error" role="alert" aria-live="polite"></div>
+      </form>
+      <section class="result-card" id="result-card" hidden aria-live="polite">
+        <div class="result-top"><div><span class="success-dot">✓</span><strong>Your short link is ready</strong></div><button class="icon-btn" id="reset-btn" type="button" aria-label="Create another link">＋</button></div>
+        <div class="result-link-row"><a id="short-link" href="#" target="_blank" rel="noopener"></a><button id="copy-btn" class="copy-btn" type="button">Copy link</button></div>
+        <div class="result-bottom"><span id="destination-label"></span><span id="created-label">JUST CREATED</span></div>
+        <div class="qr-area"><img id="qr-image" alt="QR code for your short link" width="112" height="112"><div><strong>Scan to open</strong><p>Share this QR code or save the image.</p><a id="qr-download" download="criczone-qr.png" href="#">Download QR</a></div></div>
+      </section>
+    </section>
+    <section class="features">
+      <div class="feature"><span class="feature-icon">↗</span><div><strong>One-tap sharing</strong><p>Copy and share in seconds.</p></div></div>
+      <div class="feature"><span class="feature-icon">▦</span><div><strong>QR code included</strong><p>Every link gets its own QR.</p></div></div>
+      <div class="feature"><span class="feature-icon">⌁</span><div><strong>Click tracking</strong><p>See how many times it opens.</p></div></div>
+    </section>
+    <footer><span>© <span id="year"></span> CRICZONE</span><span>BUILT FOR EASY SHARING <b>✦</b></span></footer>
+  </main>
+  <script src="./script.js" defer></script>
+</body>
+</html>
