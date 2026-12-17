@@ -77,6 +77,30 @@ footer{border-top:1px solid var(--line);padding:22px 14px;text-align:center;colo
 .channel small{letter-spacing:.06em;text-transform:uppercase}
 .note{line-height:1.85;letter-spacing:.005em}
 @media(max-width:520px){.match-title{font-size:clamp(1.85rem,9vw,2.65rem);line-height:1.02;letter-spacing:-.025em}.match-hero .kicker{letter-spacing:.13em;line-height:1.7}.match-sub{font-size:.78rem;line-height:1.7}.hero-topline{letter-spacing:.14em}.match-hero .team span{letter-spacing:.04em}}
+
+/* Compact match hero: reduce the block directly below the navbar */
+.match-hero{margin:5px 0 16px;padding:18px 22px 12px;border-radius:18px}
+.match-hero .scorebar{padding:14px 4px 13px;gap:clamp(12px,3vw,34px)}
+.match-hero .team img{width:clamp(32px,5vw,48px)}
+.match-hero .vs{min-width:48px;min-height:44px;padding:5px 10px;border-radius:12px;font-size:1.3rem}
+.match-hero .kicker{font-size:.68rem;line-height:1.4}
+.match-title{font-size:clamp(1.75rem,4.8vw,3.1rem);line-height:1;margin:7px 0 8px}
+.match-sub{font-size:clamp(.72rem,1.5vw,.88rem);gap:5px 12px}
+.hero-bottom{margin-top:16px;padding-top:9px}
+@media(max-width:520px){
+ .match-hero{margin:4px 0 14px;padding:14px 10px 10px;border-radius:14px}
+ .hero-topline{font-size:.56rem;letter-spacing:.11em}
+ .match-hero .scorebar{padding:13px 0 12px;gap:8px}
+ .match-hero .team{gap:5px;font-size:.82rem}
+ .match-hero .team img{width:34px}
+ .match-hero .vs{min-width:42px;min-height:39px;font-size:1.08rem;border-radius:10px}
+ .match-hero .kicker{font-size:.57rem;letter-spacing:.1em}
+ .match-title{font-size:clamp(1.65rem,8vw,2.25rem);line-height:1;margin:6px 0 7px}
+ .match-sub{font-size:.69rem;line-height:1.5;gap:4px 8px}
+ .match-sub span:before{margin-right:5px}
+ .hero-bottom{margin-top:12px;padding-top:8px;font-size:.44rem;letter-spacing:.08em}
+}
+
 </style>
 </head>
 <body>
