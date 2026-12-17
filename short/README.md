@@ -11,16 +11,17 @@ A lightweight short-link service for the CRICZONE Cloudflare Pages site.
 - Responsive CRICZONE-themed interface
 - Basic per-IP creation throttling
 
-## Required Cloudflare setup
+## Cloudflare deployment
 
-This project uses Cloudflare Pages Functions and a KV namespace.
+The production Pages project `criczone` is connected to this repository and has the KV binding configured:
 
-1. In Cloudflare Dashboard, open **Workers & Pages → your CRICZONE Pages project → Settings → Bindings**.
-2. Add a **KV namespace binding** with the variable name **`SHORT_URLS`**.
-3. Create a KV namespace (for example, `criczone-short-urls`) and select it for the binding.
-4. Deploy the repository to Cloudflare Pages.
+- Binding variable: `SHORT_URLS`
+- KV namespace: `criczone-short-urls`
+- Binding is configured for production and preview environments.
 
-The binding name is case-sensitive. The Pages Functions live in the repository-root `functions/` directory; the UI lives in `short/`.
+If setting up another Pages environment, create a KV namespace and add it under **Settings → Bindings** using the exact variable name `SHORT_URLS`, then redeploy.
+
+The Pages Functions live in the repository-root `functions/` directory; the generator UI lives in `short/`.
 
 ## Routes
 - `/short/` — short-link generator
@@ -46,4 +47,4 @@ GET /api/short?code=my-link
 - Click counts are approximate because Cloudflare KV is eventually consistent and concurrent updates can overwrite one another.
 - QR images are fetched from QRServer when the result is displayed.
 - The creation endpoint is public and includes basic per-IP throttling, not a full anti-abuse or moderation system. For a public high-traffic launch, add CAPTCHA/Turnstile and stronger abuse controls.
-- Configure the KV binding before expecting create and redirect routes to work. Without it, the API intentionally returns a setup error.
+- Do not remove or rename the `SHORT_URLS` binding without updating the Pages Functions configuration.
