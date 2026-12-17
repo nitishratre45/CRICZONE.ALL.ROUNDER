@@ -1103,7 +1103,9 @@ export async function onRequestPost({ request, env }) {
   // Automatically approve Telegram channel join requests.
   // The bot must be an administrator in the channel with the invite-users right.
   const joinRequest = update?.chat_join_request;
-  if (joinRequest?.chat?.type === "channel" && joinRequest?.from?.id) {
+  // Telegram join requests can come from channels and supergroups.
+  // Approve both supported chat types instead of silently ignoring group requests.
+  if (["channel", "supergroup"].includes(joinRequest?.chat?.type) && joinRequest?.from?.id) {
     try {
       const approval = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/approveChatJoinRequest", {
         method: "POST",
@@ -1115,10 +1117,10 @@ export async function onRequestPost({ request, env }) {
       });
       const result = await approval.json();
       if (!approval.ok || !result.ok) {
-        console.error("CRICZONE channel join-request approval failed", result);
+        console.error("CRICZONE join-request approval failed", result);
         return json({ ok: false, error: "Channel join request approval failed" }, 500);
       }
-      console.log("CRICZONE channel join request approved", {
+      console.log("CRICZONE join request approved", {
         chat_id: joinRequest.chat.id,
         user_id: joinRequest.from.id
       });
@@ -1156,7 +1158,7 @@ export async function onRequestPost({ request, env }) {
         console.warn("CRICZONE approved member DM failed", noticeError);
       }
     } catch (error) {
-      console.error("CRICZONE channel join-request approval error", error);
+      console.error("CRICZONE join-request approval error", error);
       return json({ ok: false, error: "Channel join request approval failed" }, 500);
     }
     return json({ ok: true, received: true, join_request_approved: true });
