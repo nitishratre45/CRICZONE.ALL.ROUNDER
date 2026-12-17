@@ -1,5 +1,11 @@
 const CODE_RE = /^[A-Za-z0-9-]{3,32}$/;
 const RESERVED = new Set(["api","short","s","admin","assets","favicon"]);
+const LINK_TTL_SECONDS = 12 * 60 * 60;
+const LINK_TTL_MS = LINK_TTL_SECONDS * 1000;
+function isExpired(record) {
+  const created = Date.parse(record && record.createdAt);
+  return !Number.isFinite(created) || Date.now() >= created + LINK_TTL_MS;
+}
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
   status, headers: {"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...headers}
 });
@@ -42,7 +48,7 @@ export async function onRequest(context) {
       return json({error:"That custom alias is already taken. Try another one."},409);
     }
     const record = {url:destination,createdAt:new Date().toISOString(),clicks:0};
-    await env.SHORT_URLS.put("link:"+code,JSON.stringify(record));
+    await env.SHORT_URLS.put("link:"+code,JSON.stringify(record),{expirationTtl:LINK_TTL_SECONDS});
     const base = new URL(request.url).origin;
     return json({code,shortUrl:base+"/s/"+encodeURIComponent(code),destination:destination,createdAt:record.createdAt},201);
   }
@@ -52,7 +58,11 @@ export async function onRequest(context) {
     const raw = await env.SHORT_URLS.get("link:"+code);
     if (!raw) return json({error:"Short link not found."},404);
     const record = JSON.parse(raw);
-    return json({code,clicks:record.clicks || 0,createdAt:record.createdAt,destination:record.url});
+    if (isExpired(record)) {
+      await env.SHORT_URLS.delete("link:"+code);
+      return json({error:"This short link has expired after 12 hours."},404);
+    }
+    return json({code,clicks:record.clicks || 0,createdAt:record.createdAt,expiresAt:new Date(Date.parse(record.createdAt)+LINK_TTL_MS).toISOString(),destination:record.url});
   }
   return json({error:"Method not allowed."},405,{Allow:"GET, POST"});
 }
