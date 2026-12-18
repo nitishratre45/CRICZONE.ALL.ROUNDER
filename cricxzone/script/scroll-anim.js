@@ -2,7 +2,7 @@
   "use strict";
 
   var root = document.documentElement;
-  var cfg = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG || {};
+  var cfg = window.CRICZONE_CONFIG || {};
   var FORCE = cfg.forceScrollAnimation !== false;
 
   function reducedMotion() {
@@ -44,7 +44,7 @@
   var alreadyPlayed = false;
   try { alreadyPlayed = window.sessionStorage.getItem(SEEN_KEY) === "1"; } catch (e) { alreadyPlayed = false; }
 
-  var animating = canObserve && (FORCE || !reducedMotion()) && !alreadyPlayed;
+  var animating = canObserve && FORCE && !reducedMotion() && !alreadyPlayed;
 
   if (!animating) {
     /* Safety net: if the page was restored from the back/forward cache
@@ -60,8 +60,6 @@
   try { window.sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
 
   root.classList.add("md-anim");
-  if (FORCE && reducedMotion()) root.classList.add("md-anim-forced");
-
   var TARGETS = [
     ".poster-wrapper",
     ".section-hd",
@@ -150,9 +148,8 @@
       window.requestAnimationFrame(rescue);
     }).observe(track, { childList: true });
   });
-
-  window.setInterval(rescue, 2500);
   window.setTimeout(rescue, 400);
+  window.setTimeout(rescue, 2500);
   window.setTimeout(function () { scan(document.body || root); rescue(); }, 1200);
   window.addEventListener("load", function () { window.setTimeout(rescue, 300); });
 
