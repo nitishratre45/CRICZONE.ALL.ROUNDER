@@ -150,6 +150,24 @@ main{width:min(1500px,100%);margin:auto;padding:42px clamp(16px,4vw,48px) 70px}.
 <section class="event-grid" id="eventGrid" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
 </main>
 
+<div class="player-modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle" aria-hidden="true">
+ <div class="player-panel">
+  <div class="player-head">
+   <strong id="playerTitle">World Sports</strong>
+   <button id="playerClose" type="button" aria-label="Close player">×</button>
+  </div>
+  <div class="player-stage" id="playerStage" data-shaka-player-container>
+   <video id="eventVideo" controls playsinline autoplay></video>
+   <iframe id="eventFrame" title="World Sports stream" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
+  </div>
+  <div class="channel-bar" id="channelBar" hidden>
+   <label for="channelSelect">CHANNEL</label>
+   <select id="channelSelect" aria-label="Select stream channel"></select>
+  </div>
+  <div class="player-note" id="playerNote" role="status" aria-live="polite">Preparing player…</div>
+ </div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -319,10 +337,10 @@ search.addEventListener('input',render);
  if(menuSearch)menuSearch.addEventListener('input',()=>{const q=menuSearch.value.trim().toLowerCase();drawer.querySelectorAll('.dr-item,.dr-sub-item').forEach(x=>x.style.display=(!q||x.textContent.toLowerCase().includes(q))?'':'none');const sub=document.getElementById('drSub'),sep=drawer.querySelector('.dr-sep');if(sub)sub.style.display=q?'none':'';if(sep)sep.style.display=q?'none':'';});
 })();
 grid.addEventListener('click',function(e){var b=e.target.closest('[data-play-index]');if(!b)return;var m=all[Number(b.getAttribute('data-play-index'))];if(m)openPlayer(m,0);});
-channelSelect.addEventListener('change',function(){playStream(Number(channelSelect.value)||0);});
-document.getElementById('playerClose').addEventListener('click',closePlayer);
-modal.addEventListener('click',function(e){if(e.target===modal)closePlayer();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closePlayer();});
+if(channelSelect)channelSelect.addEventListener('change',function(){playStream(Number(channelSelect.value)||0);});
+var playerClose=document.getElementById('playerClose');if(playerClose)playerClose.addEventListener('click',closePlayer);
+if(modal)modal.addEventListener('click',function(e){if(e.target===modal)closePlayer();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal&&modal.classList.contains('open'))closePlayer();});
 var params=new URLSearchParams(location.search),wanted=params.get('id'),wantedSrc=Math.max(0,Number(params.get('src'))||0);
 load();
 var initialTimer=setInterval(function(){if(all.length&&wanted){clearInterval(initialTimer);var m=all.find(function(x){return String(x.id)===wanted;});if(m){openPlayer(m,wantedSrc);wanted='';}}},250);
