@@ -60,7 +60,7 @@ function parseTime(value,zone){if(!value)return null;var s=clean(value);if(!/[zZ
 function normKey(v){return clean(v).replace(/^0x/i,'').toLowerCase();}
 function normalizeStream(input,index){
  var raw=typeof input==='string'?{link:input}:input&&typeof input==='object'?input:null;if(!raw)return null;
- var url=clean(first(raw,['link','url','src','mpd','m3u8']));if(!url)return null;
+ var url=clean(first(raw,['pub_url','pubUrl','streamUrl','stream_url','link','url','src','mpd','m3u8']));if(!url)return null;
  var embedded='';if(url.indexOf('|')!==-1){var p=url.split('|');url=clean(p.shift());embedded=p.join('|');}
  if(!/^https?:\/\//i.test(url))return null;
  var type=clean(raw.type).toLowerCase(),isDash=type==='7'||type==='mpd'||type==='dash'||/\.mpd(?:$|[?#])/i.test(url);
