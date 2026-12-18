@@ -91,8 +91,8 @@
     var comingSoonLabel = labels.comingSoon || 'Coming Soon';
     var viewAllLabel = labels.viewAll || 'View All Events';
     var secCfg = (cfgObj.sections || {}).worldSports || {};
-    var viewAllLink = secCfg.viewAllLink || '/watch/wwsports/';
-    var basePath = String(secCfg.link || '/watch/wwsports/');
+    var viewAllLink = secCfg.viewAllLink || '/cricxzone/#worldSportsSection';
+    var playerPath = String(secCfg.playerLink || '/cricxzone/watch/wwsports/');
 
     updateSectionStatus(matches);
 
