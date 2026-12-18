@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var STAMP = String(Date.now());
+  var ASSET_VERSION = "20261218-1";
   var FILE_MODE = location.protocol === "file:";
 
   var FILES = [
@@ -95,7 +95,7 @@
     STARTED = true;
     FILES.forEach(function (name) {
       var s   = document.createElement("script");
-      s.src   = "script/" + name + (FILE_MODE ? "" : "?t=" + STAMP);
+      s.src   = "script/" + name + (FILE_MODE ? "" : "?v=" + ASSET_VERSION);
       s.async = false;
       document.head.appendChild(s);
     });
@@ -104,7 +104,6 @@
   function boot() {
     var cfg = window.CRICZONE_CONFIG;
     if (!cfg || typeof cfg !== "object") cfg = FALLBACK;
-    window.CRICZONE_CONFIG      = cfg;
     window.CRICZONE_CONFIG = cfg;
 
     if (!window.CRICZONEHelper) {
@@ -136,7 +135,7 @@
     startScripts();
   }
 
-  load("script/config.js" + (FILE_MODE ? "" : "?t=" + STAMP))
+  load("script/config.js" + (FILE_MODE ? "" : "?v=" + ASSET_VERSION))
     .then(boot)
     .catch(function () {
       if (window.console && console.warn) {
