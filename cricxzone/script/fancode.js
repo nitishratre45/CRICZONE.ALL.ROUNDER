@@ -3,7 +3,7 @@
 
   var cfg          = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG || {};
   var apis         = cfg.apis || {};
-  var API_URL      = apis.fanCode || apis.fancode || '';
+  var API_URL      = apis.fancode || apis.fanCode || '';
   var ROUTES       = cfg.routes || {};
   var PLAYER_ROUTE = ROUTES.fancodePlayer || '/fancodeweb/fc-play.html';
   var PLAYER_BASE  = cfg.playerBase || '';
@@ -140,7 +140,7 @@
   function buildPlayerUrl(matchId, languageCode) {
     var cfgObj = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG || {};
     var secCfg = (cfgObj.sections || {}).fancode || {};
-    var secLink = String(secCfg.link || '');
+    var secLink = String(secCfg.playerLink || secCfg.link || '');
     var base;
     if (secLink) {
       base = secLink;
