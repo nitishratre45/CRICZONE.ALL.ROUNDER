@@ -142,11 +142,11 @@
   function buildPlayerUrl(matchId, languageCode) {
     var cfgObj = window.CRICZONE_CONFIG || {};
     var secCfg = (cfgObj.sections || {}).fancode || {};
-    var base = String(secCfg.playerLink || cfgObj.routes && cfgObj.routes.fancodePlayer || PLAYER_ROUTE || '/criczonefancode/');
+    var base = String(secCfg.playerLink || cfgObj.routes && cfgObj.routes.fancodePlayer || '/fanios/');
     var bid = baseId(matchId);
     if (!bid) return String(secCfg.viewAllLink || '/cricxzone/watch/fancode/');
-    base = base.replace(/\/+$/, '') + '/';
-    return base + '#w?id=' + encodeURIComponent(bid);
+    base = base.replace(/\\/+$/, '') + '/';
+    return base + '?id=' + encodeURIComponent(bid);
   }
 
   function buildTitle(m) {
