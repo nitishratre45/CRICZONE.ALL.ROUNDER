@@ -793,7 +793,7 @@ async function playStream(index){
    if(s.kind==='HLS'&&video.canPlayType('application/vnd.apple.mpegurl')){
     var nativeUrl=STREAM_PROXY+encodeURIComponent(s.url);
     video.src=nativeUrl;video.load();
-    try{await video.play();note.textContent='Playing · '+s.title;return;}catch(nativeErr){console.warn('[World Sports native HLS]',nativeErr);}
+    try{await video.play();overlayMessage.hidden=true;return;}catch(nativeErr){console.warn('[World Sports native HLS]',nativeErr);}
    }
    note.textContent='This channel could not be played. Please try another channel.';overlayMessage.hidden=false;overlayMessage.classList.add('error');
   }
