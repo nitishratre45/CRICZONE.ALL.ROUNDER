@@ -51,9 +51,7 @@
   }
 
   function baseId(val) {
-    var raw = String(val || '').replace(/_[a-z]{2,12}$/i, '');
-    var cleaned = raw.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
-    return cleaned ? 'fc_' + cleaned : '';
+    return String(val || '').trim().replace(/_[a-z]{2,12}$/i, '');
   }
 
   var LANG_MAP = {
@@ -142,7 +140,7 @@
   function buildPlayerUrl(matchId, languageCode) {
     var cfgObj = window.CRICZONE_CONFIG || {};
     var secCfg = (cfgObj.sections || {}).fancode || {};
-    var base = String(secCfg.playerLink || cfgObj.routes && cfgObj.routes.fancodePlayer || '/fanios/');
+    var base = String(secCfg.playerLink || cfgObj.routes && cfgObj.routes.fancodePlayer || '/cricxzone/watch/fancode/player/');
     var bid = baseId(matchId);
     if (!bid) return String(secCfg.viewAllLink || '/cricxzone/watch/fancode/');
     base = base.replace(/\/+$/, '') + '/';
