@@ -120,7 +120,7 @@
       var isLive   = status.className === 'live';
       var rawId    = String(match.id || match.matchId || match.match_id || match.stream_id || '').trim();
       var safeMatchId = rawId ? encodeURIComponent(rawId) : '';
-      var pageUrl  = (isLive && safeMatchId && basePath.indexOf('#') === -1) ? basePath + '?id=' + safeMatchId : basePath;
+      var pageUrl  = (isLive && safeMatchId) ? playerPath + '?id=' + safeMatchId + '&src=0' : viewAllLink;
       var safeUrl  = escapeHtml(pageUrl);
       var rawTitle = match.title || match.teams || 'Event';
       var matchup  = parseMatchup(rawTitle);
@@ -134,7 +134,7 @@
         watchMarkup = '<a class="md-watch-btn" href="' + safeUrl + '" aria-label="Watch ' + imgAlt + '">' +
           '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span>' + escapeHtml(watchLabel) + '</a>';
       } else {
-        watchMarkup = '<a class="md-watch-btn md-coming-soon" href="' + escapeHtml(basePath) + '">' + escapeHtml(comingSoonLabel) + '</a>';
+        watchMarkup = '<a class="md-watch-btn md-coming-soon" href="' + escapeHtml(viewAllLink) + '">' + escapeHtml(comingSoonLabel) + '</a>';
       }
 
       var matchupHtml = '';
