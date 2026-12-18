@@ -183,7 +183,7 @@ function normalizeStream(input,index){
 function normalizeMatch(raw){
  if(!raw||typeof raw!=='object')return null;
  var ev=raw.event&&typeof raw.event==='object'?raw.event:{};
- var id=clean(first(raw,['id','matchId','match_id','slug','eventId','event_id']));if(!id)return null;
+ var id=clean(first(raw,['id','matchId','match_id','slug','eventId','event_id'])||first(ev,['id','matchId','match_id','slug','eventId','event_id']));if(!id)return null;
  var streams=[];
  ['streams','dashStreams','sources','channels','streamSources'].forEach(function(k){if(Array.isArray(raw[k]))raw[k].forEach(function(x){var s=normalizeStream(x,streams.length);if(s)streams.push(s);});});
  if(Array.isArray(ev.streams))ev.streams.forEach(function(x){var s=normalizeStream(x,streams.length);if(s)streams.push(s);});
