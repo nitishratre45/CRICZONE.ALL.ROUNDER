@@ -1943,9 +1943,20 @@
 </style>
       <link rel="stylesheet" href="../../css/fancode.css?v=1.1">
   <link rel="stylesheet" href="./fancode.css?v=1.1">
+<style id="cz-fancode-header-alignment">
+/* Keep the shared visitor counter in the header, beside Home, like Cricket 24x7. */
+#app-header{display:flex;align-items:center;gap:clamp(10px,2vw,20px)}
+#app-header #viewerBadge.cz-counter-inline{order:2;flex:0 0 auto;margin-left:auto!important}
+#app-header .profile-btn{order:3;margin-left:0!important;flex:0 0 auto}
+#app-header .hamburger{order:0}
+#app-header .logo{order:1}
+@media(max-width:760px){
+ #app-header #viewerBadge.cz-counter-inline{gap:0!important;transform:scale(.92);transform-origin:right center}
+}
+</style>
 </head>
-    <body>
-        <header>
+    <body data-counter-mount="app-header">
+        <header id="app-header">
             <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
                 <i></i>
                 <i></i>
