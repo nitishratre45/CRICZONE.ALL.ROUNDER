@@ -2319,3 +2319,37 @@ body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
 *::-webkit-scrollbar-corner{background:#080d12}
 @media(max-width:760px){*::-webkit-scrollbar{width:6px;height:6px}*::-webkit-scrollbar-thumb{border-width:1px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* CRICZONE compact reference-style footer */
+#mcFooter{--mf-accent:#8eea43;--mf-muted:#9aa8b8;background:radial-gradient(ellipse at 0% 0%,rgba(37,69,42,.17),transparent 48%),linear-gradient(125deg,#101214,#0b0e11 68%,#101416);border-top:1px solid rgba(142,234,67,.16)}
+#mcFooter::before{background:repeating-linear-gradient(135deg,transparent 0 150px,rgba(142,234,67,.018) 151px 152px,transparent 153px 300px)}
+#mcFooter .mf-webapp,#mcFooter .mf-updates{display:none!important}
+#mcFooter .mf-container{max-width:1420px;padding:0 clamp(22px,4vw,56px)}
+#mcFooter .mf-grid.mf-compact-grid{grid-template-columns:minmax(260px,1.55fr) repeat(3,minmax(140px,1fr));gap:clamp(30px,6vw,100px);padding:58px 0 42px}
+#mcFooter .mf-logo{min-height:36px}
+#mcFooter .mf-logo img{display:block;width:150px;height:auto;max-height:38px;object-fit:contain;object-position:left center}
+#mcFooter .mf-brand-tagline{margin:14px 0 12px!important;color:#9bea59!important;font-size:13px!important;font-weight:750!important;letter-spacing:.01em}
+#mcFooter .mf-brand .mf-about{max-width:340px;font-size:12px;line-height:1.8;color:#a4adb7}
+#mcFooter .mf-social{gap:9px;margin-top:18px;padding:10px 14px;border:1px solid rgba(142,234,67,.22);border-radius:9px;background:rgba(142,234,67,.055);color:#e7f4e1;font-size:11px;font-weight:650;transition:background .2s,border-color .2s}
+#mcFooter .mf-social:hover{color:#b8ff7b;border-color:rgba(142,234,67,.5);background:rgba(142,234,67,.1)}
+#mcFooter .mf-social svg{width:15px;height:15px;color:#a0ef65}
+#mcFooter .mf-col h3{display:flex;align-items:center;gap:10px;margin:5px 0 17px;color:#e8edf0;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:none}
+#mcFooter .mf-col h3:before{content:"";display:block;width:13px;height:2px;border-radius:3px;background:linear-gradient(90deg,#b8f56a,#55c83d);box-shadow:0 0 8px rgba(142,234,67,.22)}
+#mcFooter .mf-col ul{gap:5px}
+#mcFooter .mf-col a,#mcFooter .mf-col li>span{display:inline-flex;align-items:center;min-height:29px;color:#a5afb9;font-size:12px;transition:color .18s}
+#mcFooter .mf-col a:hover{color:#a8f36b}
+#mcFooter .mf-service-bar{padding:17px 0;border-color:rgba(255,255,255,.1)}
+#mcFooter .mf-service-item>svg{color:#8eea43}
+#mcFooter .mf-service-label{color:#8d9aa4}
+#mcFooter .mf-service-item time{font-size:11px;color:#c8d0d5}
+#mcFooter .mf-back-top{padding:0 14px;border:1px solid rgba(255,255,255,.13);border-radius:999px;color:#d5dce0;transition:border-color .2s,color .2s}
+#mcFooter .mf-back-top:hover{border-color:rgba(142,234,67,.45);color:#a8f36b}
+#mcFooter .mf-back-top svg{color:#9bea59}
+#mcFooter .mf-small{padding:22px 0 26px}
+#mcFooter .mf-disclaimer{max-width:1000px;color:#89949e;font-size:10px}
+#mcFooter .mf-bottom{padding-top:17px}
+#mcFooter .mf-bottom p{font-size:10px;color:#929da6}
+#mcFooter .mf-bottom p>span:not(#current-year){color:#a6ed68}
+@media(max-width:900px){#mcFooter .mf-grid.mf-compact-grid{grid-template-columns:1.4fr 1fr 1fr;gap:30px}.mf-compact-grid .mf-brand{grid-column:1/-1}}
+@media(max-width:600px){#mcFooter .mf-container{padding:0 20px}#mcFooter .mf-grid.mf-compact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding:38px 0 30px}#mcFooter .mf-compact-grid .mf-brand{grid-column:1/-1}#mcFooter .mf-brand .mf-about{max-width:100%}#mcFooter .mf-service-bar{align-items:flex-start;flex-wrap:wrap;gap:12px}#mcFooter .mf-back-top{margin-left:auto}#mcFooter .mf-bottom{align-items:flex-start;flex-direction:column;gap:5px}}
