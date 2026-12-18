@@ -51,7 +51,8 @@ main{width:min(1500px,100%);margin:auto;padding:42px clamp(16px,4vw,48px) 70px}.
 #app-header .hamburger{width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:0!important;margin:0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:11px!important;background:rgba(255,255,255,.045)!important;color:#fff!important;cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important}
 #app-header .hamburger i{display:block!important;width:20px!important;height:2px!important;min-height:2px!important;border-radius:2px!important;background:#f5f7fa!important;opacity:1!important;visibility:visible!important;transform:none!important}
 #app-header .hamburger:hover{background:rgba(89,230,67,.12)!important;border-color:rgba(89,230,67,.4)!important}
-.player-modal{display:none;position:fixed;inset:0;z-index:1250;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px}.player-modal.open{display:flex}.player-panel{width:min(1100px,100%);background:#080d14;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 25px 90px #000a}.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#101722}.player-head strong{font-size:14px}.player-head button{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#202a37;color:white;font-size:23px;cursor:pointer}.player-stage{aspect-ratio:16/9;background:#000}.player-stage video,.player-stage iframe{width:100%;height:100%;display:block;border:0;object-fit:contain}.player-note{padding:10px 14px;color:#9ba8b8;font-size:12px}.channel-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0c131d;border-top:1px solid var(--line)}.channel-bar label{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#8fa0b4}.channel-bar select{min-width:0;max-width:100%;background:#172231;color:#fff;border:1px solid #2b394a;border-radius:8px;padding:9px 12px;font:inherit;font-size:12px;outline:none}.player-stage[data-shaka-player-container]{position:relative}.player-stage video{object-fit:contain}@media(max-width:620px){.player-modal{padding:10px}.player-panel{border-radius:12px}.player-stage{aspect-ratio:16/9}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.inline-player{display:block;margin:22px 0 28px}.inline-player[hidden]{display:none!important}.inline-player-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}.inline-player-top button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.025);color:#a8b9c6;cursor:pointer}.inline-player-top button:hover{color:#fff}.player-live-tag{font-size:11px;font-weight:800;color:#ff4967}.player-stage{position:relative;aspect-ratio:16/9;width:100%;background:#000;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;box-shadow:0 24px 68px rgba(0,0,0,.6);touch-action:manipulation}.player-stage video,.player-stage iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;object-fit:contain;background:#000}.player-stage .player-note{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#d8e2ec;font-size:12px;pointer-events:none}.player-match-info{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#101a24,#080d14)}.player-match-info strong{font-size:16px}.player-match-info span{font-size:12px;color:var(--aq)}.channel-section{margin:18px 0}.channel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.channel-heading h2{margin:0;font-size:20px}.channel-heading span{font-size:12px;color:#9babb8}.channel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}.channel-card{min-height:92px;padding:12px 8px;border:1px solid #26313e;border-radius:13px;background:linear-gradient(160deg,#111e2b,#0a111a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;cursor:pointer;font-size:12px;font-weight:750}.channel-card .channel-code{width:38px;height:38px;border:1px solid #394657;border-radius:50%;display:grid;place-items:center;background:#202a38;font-size:11px}.channel-card small{font-size:10px;color:#91a4b5;font-weight:600}.channel-card.active{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37,0 0 18px #d4af3722}.channel-card:hover{border-color:#57ffc4}
+@media(max-width:620px){.player-modal{padding:10px}.player-panel{border-radius:12px}.player-stage{aspect-ratio:16/9}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -179,26 +180,26 @@ main{width:min(1500px,100%);margin:auto;padding:42px clamp(16px,4vw,48px) 70px}.
 <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search teams, events or sports…" autocomplete="off"></label>
 <button class="filter active" data-filter="all">All Events</button><button class="filter" data-filter="live">● Live</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="ended">Finished</button>
 </div>
+<section class="inline-player" id="playerModal" aria-hidden="true" hidden>
+ <div class="inline-player-top">
+  <button id="playerClose" type="button" aria-label="Back to all matches">← All matches</button>
+  <span class="player-live-tag">● LIVE PLAYER</span>
+ </div>
+ <div class="player-stage" id="playerStage" data-shaka-player-container>
+  <video id="eventVideo" controls playsinline autoplay></video>
+  <iframe id="eventFrame" title="World Sports stream" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
+  <div class="player-note" id="playerNote" role="status" aria-live="polite">Connecting to stream…</div>
+ </div>
+ <div class="player-match-info"><strong id="playerTitle">World Sports</strong><span id="playerMeta">Live event</span></div>
+ <div class="channel-section" id="channelBar">
+  <div class="channel-heading"><h2>Live Channels</h2><span id="channelCount">0 channels</span></div>
+  <div class="channel-cards" id="channelCards"></div>
+ </div>
+</section>
 <section class="event-grid" id="eventGrid" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
 </main>
 
-<div class="player-modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle" aria-hidden="true">
- <div class="player-panel">
-  <div class="player-head">
-   <strong id="playerTitle">World Sports</strong>
-   <button id="playerClose" type="button" aria-label="Close player">×</button>
-  </div>
-  <div class="player-stage" id="playerStage" data-shaka-player-container>
-   <video id="eventVideo" controls playsinline autoplay></video>
-   <iframe id="eventFrame" title="World Sports stream" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
-  </div>
-  <div class="channel-bar" id="channelBar" hidden>
-   <label for="channelSelect">CHANNEL</label>
-   <select id="channelSelect" aria-label="Select stream channel"></select>
-  </div>
-  <div class="player-note" id="playerNote" role="status" aria-live="polite">Preparing player…</div>
- </div>
-</div>
+
 
 <script>
 (function(){
@@ -210,7 +211,7 @@ var SHAKA_DIST='https://cdn.jsdelivr.net/npm/shaka-player@'+SHAKA_VERSION+'/dist
 var MAX_LIVE_MS=43200000;
 var grid=document.getElementById('eventGrid'),statusEl=document.getElementById('feedStatus'),search=document.getElementById('searchInput');
 var all=[],filter='all',activeMatch=null,activeIndex=0,player=null,overlay=null,shakaReady=null,playToken=0,refreshTimer=null;
-var modal=document.getElementById('playerModal'),video=document.getElementById('eventVideo'),frame=document.getElementById('eventFrame'),stage=document.getElementById('playerStage'),note=document.getElementById('playerNote'),channelBar=document.getElementById('channelBar'),channelSelect=document.getElementById('channelSelect');
+var modal=document.getElementById('playerModal'),video=document.getElementById('eventVideo'),frame=document.getElementById('eventFrame'),stage=document.getElementById('playerStage'),note=document.getElementById('playerNote'),channelBar=document.getElementById('channelBar'),channelCards=document.getElementById('channelCards');
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function clean(v){return v==null?'':String(v).trim();}
 function first(obj,keys){for(var i=0;i<keys.length;i++){var v=obj&&obj[keys[i]];if(v!==undefined&&v!==null&&clean(v)!=='')return v;}return '';}
@@ -301,7 +302,7 @@ async function playStream(index){
  try{
   var p=await ensureShaka();if(token!==playToken)return;
   channelBar.hidden=activeMatch.streams.length<2;
-  channelSelect.value=String(index);
+  if(channelCards)channelCards.querySelectorAll('.channel-card').forEach(function(b,i){b.classList.toggle('active',i===index);});
   var attempts=routes(s);
   for(var n=0;n<attempts.length;n++){
    if(token!==playToken)return;
@@ -330,10 +331,11 @@ async function playStream(index){
 }
 function openPlayer(m,index){
  activeMatch=m;activeIndex=Math.max(0,Math.min(index||0,m.streams.length-1));
- modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
- document.getElementById('playerTitle').textContent=m.title;
- channelSelect.innerHTML=m.streams.map(function(s,i){return '<option value="'+i+'">'+esc(s.title)+' · '+s.kind+'</option>';}).join('');
- channelBar.hidden=m.streams.length<2;
+ modal.hidden=false;modal.classList.add('open');modal.setAttribute('aria-hidden','false');grid.hidden=true;document.querySelector('.toolbar').hidden=true;document.querySelector('.page-head').hidden=true;
+ document.getElementById('playerTitle').textContent=m.title;document.getElementById('playerMeta').textContent=m.streams.length+' channels · '+(m.league||'World Sports');
+ channelBar.hidden=!m.streams.length;document.getElementById('channelCount').textContent=m.streams.length+' channels';
+ channelCards.innerHTML=m.streams.map(function(s,i){var code=s.title.split(/\\s+/).map(function(x){return x[0];}).join('').slice(0,3).toUpperCase();return '<button type="button" class="channel-card'+(i===activeIndex?' active':'')+'" data-channel-index="'+i+'"><span class="channel-code">'+esc(code)+'</span><span>'+esc(s.title)+'</span><small>'+s.kind+(s.kid?' · DRM':'')+'</small></button>';}).join('');
+ modal.scrollIntoView({behavior:'smooth',block:'start'});
  if(!m.streams.length){note.textContent='No direct stream is available in this event feed.';return;}
  var u=new URL(location.href);u.searchParams.set('id',m.id);u.searchParams.set('src',String(activeIndex));history.replaceState(null,'',u.pathname+u.search);
  playStream(activeIndex);
@@ -343,7 +345,7 @@ async function closePlayer(){
  try{if(overlay)await overlay.destroy();}catch(e){}overlay=null;
  try{if(player)await player.destroy();}catch(e){}player=null;shakaReady=null;window.__czHeaderScope=null;
  video.removeAttribute('src');frame.src='about:blank';
- modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ modal.classList.remove('open');modal.hidden=true;modal.setAttribute('aria-hidden','true');grid.hidden=false;document.querySelector('.toolbar').hidden=false;document.querySelector('.page-head').hidden=false;
  var u=new URL(location.href);u.searchParams.delete('id');u.searchParams.delete('src');history.replaceState(null,'',u.pathname+u.search);activeMatch=null;
 }
 function load(){
@@ -369,9 +371,9 @@ search.addEventListener('input',render);
  if(menuSearch)menuSearch.addEventListener('input',()=>{const q=menuSearch.value.trim().toLowerCase();drawer.querySelectorAll('.dr-item,.dr-sub-item').forEach(x=>x.style.display=(!q||x.textContent.toLowerCase().includes(q))?'':'none');const sub=document.getElementById('drSub'),sep=drawer.querySelector('.dr-sep');if(sub)sub.style.display=q?'none':'';if(sep)sep.style.display=q?'none':'';});
 })();
 grid.addEventListener('click',function(e){var b=e.target.closest('[data-play-index]');if(!b)return;var m=all[Number(b.getAttribute('data-play-index'))];if(m)openPlayer(m,0);});
-if(channelSelect)channelSelect.addEventListener('change',function(){playStream(Number(channelSelect.value)||0);});
+if(channelCards)channelCards.addEventListener('click',function(e){var b=e.target.closest('[data-channel-index]');if(b)playStream(Number(b.getAttribute('data-channel-index'))||0);});
 var playerClose=document.getElementById('playerClose');if(playerClose)playerClose.addEventListener('click',closePlayer);
-if(modal)modal.addEventListener('click',function(e){if(e.target===modal)closePlayer();});
+
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal&&modal.classList.contains('open'))closePlayer();});
 var params=new URLSearchParams(location.search),wanted=params.get('id'),wantedSrc=Math.max(0,Number(params.get('src'))||0);
 load();
