@@ -58,3 +58,7 @@ body{padding-top:0!important}
 @media(prefers-reduced-motion:reduce){
   #app-header *,.drawer,.scrim{transition:none!important;animation:none!important}
 }
+
+/* CRICZONE refreshed vector wordmark */
+#app-header .cz-logo-img{display:block!important;width:clamp(148px,15vw,188px)!important;height:auto!important;max-height:36px!important;object-fit:contain!important;object-position:left center!important;flex:0 0 auto!important}
+@media(max-width:760px){#app-header .cz-logo-img{width:145px!important;max-height:30px!important}}
