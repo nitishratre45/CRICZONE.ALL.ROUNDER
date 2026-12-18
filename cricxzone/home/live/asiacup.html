@@ -957,7 +957,7 @@
         grid.innerHTML = channels.map((ch, i) => `
           <div class="ch-card${i === activeIdx ? ' is-active' : ''}${ch.external ? ' is-ext' : ''}"
             data-index="${i}" data-channel-id="${ch.id}" role="listitem" tabindex="0"
-            aria-label="${ch.name}${ch.external ? ' — opens in new tab' : ''}">
+            aria-label="${ch.name}${ch.external ? ' — opens in this tab' : ''}">
             <div class="ch-inner">
               <span class="ch-name">${ch.name}</span>
               <span class="ch-label">${ch.label || (ch.external ? '↗ External' : 'HD Stream')}</span>
@@ -985,7 +985,7 @@
         if (!fromHistory) writeChannelToUrl(ch, false);
         setActiveCard(idx);
         if (ch.external) {
-          window.open(ch.url, '_blank', 'noopener,noreferrer');
+          window.location.assign(ch.url);
           return;
         }
         if (player && player.src !== ch.url) player.src = ch.url;
