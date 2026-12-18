@@ -88,3 +88,12 @@
 #fancodeTrack .md-card:hover .md-thumb img {
   transform: none;
 }
+
+
+/* FanCode carousel: keep complete cards inside the row while retaining horizontal swipe */
+.fancode-carousel-wrapper{width:100%;min-width:0;overflow:hidden}
+.fancode-track{width:100%;min-width:0;box-sizing:border-box;padding:6px 0 14px;gap:clamp(12px,1.2vw,20px);overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+#fancodeTrack .md-card{flex:0 0 clamp(280px,22vw,416px);width:clamp(280px,22vw,416px);max-width:calc(100vw - 40px);scroll-snap-align:start}
+#fancodeTrack .md-card:last-child{margin-right:2px}
+@media(max-width:760px){.fancode-track{padding:6px 2px 14px;gap:12px}#fancodeTrack .md-card{flex-basis:min(84vw,360px);width:min(84vw,360px)}}
+@media(max-width:380px){#fancodeTrack .md-card{flex-basis:86vw;width:86vw}}
