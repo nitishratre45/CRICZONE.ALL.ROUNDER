@@ -6,7 +6,7 @@ body{padding-top:0!important}
   box-sizing:border-box!important;width:100%!important;max-width:none!important;
   height:64px!important;min-height:64px!important;max-height:64px!important;
   margin:0!important;padding:0 clamp(18px,4vw,50px)!important;
-  gap:clamp(18px,2vw,28px)!important;overflow:visible!important;
+  gap:28px!important;overflow:visible!important;
   background:rgba(5,8,13,.96)!important;border:0!important;
   border-bottom:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important;
   backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important
