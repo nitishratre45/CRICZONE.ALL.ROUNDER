@@ -223,8 +223,24 @@
         return getJSON(SNAPSHOT_URL);
       })
       .then(function (data) {
-        var raw = data.matches || data.events || data || [];
-        var matches = (Array.isArray(raw) ? raw : []).slice(0, 20);
+        var raw = data.matches || data.events || data.data || data || [];
+        var sourceMatches = Array.isArray(raw) ? raw : [];
+        var matches = sourceMatches.map(function (item) {
+          if (!item || typeof item !== 'object') return null;
+          var event = item.event && typeof item.event === 'object' ? item.event : {};
+          var teamA = item.teamA || event.teamA || item.homeTeam || '';
+          var teamB = item.teamB || event.teamB || item.awayTeam || '';
+          var title = item.title || item.match_name || item.name || (teamA && teamB ? teamA + ' vs ' + teamB : '');
+          var start = item.date || item.time || item.startTimeIST || event.startTimeIST || item.startTimeUTC || event.startTimeUTC || '';
+          return Object.assign({}, item, {
+            id: item.id || item.matchId || item.match_id || item.slug || item.stream_id || '',
+            title: title || 'World Sports Event',
+            league: item.league || item.sport || event.name || event.type || event.category || 'World Sports',
+            thumbnail: item.thumbnail || item.poster || item.image || item.banner || event.thumbnail || event.logo || '',
+            date: start,
+            status: item.status || event.status || 'UPCOMING'
+          });
+        }).filter(function (item) { return item && item.id && item.title; }).slice(0, 20);
         renderMatches(matches);
       })
       .catch(function (err) {
