@@ -42,8 +42,8 @@
       football:    { link: "/cricxzone/watch/football/",   idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/football/"  },
       cricket:     { link: "/cricxzone/watch/cricket/",    idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/cricket/"   },
       willow:      { link: "/cricxzone/watch/willow/",     idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/willow/"    },
-      fancode:     { link: "/fancodeweb/fc-play", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/fancode/" },
-      worldSports: { link: "/cricxzone/watch/wwsports/",   idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/wwsports/"  },
+      fancode:     { link: "/cricxzone/watch/fancode/", playerLink: "/cricxzone/watch/fancode/player/", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/fancode/" },
+      worldSports: { link: "/cricxzone/#worldSportsSection", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/#worldSportsSection" },
       sonyLiv:     { link: "/cricxzone/watch/sliv/",       idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/sliv/"      }
     },
     cardLimit: 10,
@@ -57,7 +57,7 @@
     playerBase: "",
     routes: {
       willowPlayer:  "/cricxzone/watch/willow/",
-      fancodePlayer: "/fancodeweb/fc-play",
+      fancodePlayer: "/cricxzone/watch/fancode/player/",
       fancodePage: "/cricxzone/watch/fancode/",
       sonyPlayer:    "/cricxzone/watch/sliv/"
     },
@@ -102,7 +102,7 @@
   }
 
   function boot() {
-    var cfg = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG;
+    var cfg = window.CRICZONE_CONFIG;
     if (!cfg || typeof cfg !== "object") cfg = FALLBACK;
     window.CRICZONE_CONFIG      = cfg;
     window.CRICZONE_CONFIG = cfg;
@@ -110,7 +110,7 @@
     if (!window.CRICZONEHelper) {
       window.CRICZONEHelper = (function () {
         function buildUrl(sectionCfg, eventId) {
-          var c = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG || {};
+          var c = window.CRICZONE_CONFIG || {};
           var siteBase = String(c.siteBase || "").replace(/\/+$/, "");
           var base = String(sectionCfg && sectionCfg.link || "");
           if (!base) return "";
