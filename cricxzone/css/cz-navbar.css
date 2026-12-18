@@ -101,3 +101,51 @@ body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
   opacity:1!important;
   background:#fff!important;
 }
+
+/* Mobile header fit: reserve a fixed slot for the Home button beside the counter. */
+@media(max-width:760px){
+  #app-header{
+    padding:0 10px!important;
+    gap:8px!important;
+    justify-content:flex-start!important;
+  }
+  #app-header .hamburger{
+    flex:0 0 32px!important;
+    width:32px!important;
+    min-width:32px!important;
+  }
+  #app-header .cz-logo-img{
+    width:clamp(112px,34vw,145px)!important;
+    max-width:100%!important;
+  }
+  #app-header .logo{
+    flex:0 1 auto!important;
+    min-width:0!important;
+  }
+  #app-header #viewerBadge.cz-counter-inline{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:112px!important;
+    margin-left:auto!important;
+    transform:scale(.68)!important;
+    transform-origin:right center!important;
+  }
+  #app-header .profile-btn{
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    flex:0 0 30px!important;
+    width:30px!important;
+    min-width:30px!important;
+    height:30px!important;
+    margin-left:0!important;
+    position:relative!important;
+    z-index:1002!important;
+  }
+  #app-header .profile-btn svg{width:16px!important;height:16px!important}
+}
+@media(max-width:370px){
+  #app-header{padding:0 8px!important;gap:6px!important}
+  #app-header .cz-logo-img{width:clamp(104px,31vw,116px)!important}
+  #app-header #viewerBadge.cz-counter-inline{transform:scale(.60)!important;max-width:94px!important}
+}
