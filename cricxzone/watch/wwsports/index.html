@@ -679,12 +679,13 @@ var SHAKA_DIST='https://cdn.jsdelivr.net/npm/shaka-player@'+SHAKA_VERSION+'/dist
 var MAX_LIVE_MS=43200000;
 var grid=document.getElementById('eventGrid'),statusEl=document.getElementById('feedStatus'),search=document.getElementById('searchInput');
 var all=[],filter='all',activeMatch=null,activeIndex=0,player=null,overlay=null,shakaReady=null,playToken=0,refreshTimer=null;
+var playRouteIndex=0;
 var modal=document.getElementById('playerModal'),video=document.getElementById('eventVideo'),frame=document.getElementById('eventFrame'),stage=document.getElementById('playerStage'),overlayMessage=document.getElementById('playerOverlay'),note=document.getElementById('playerNote'),channelBar=document.getElementById('channelBar'),channelCards=document.getElementById('channelCards');
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function clean(v){return v==null?'':String(v).trim();}
 function first(obj,keys){for(var i=0;i<keys.length;i++){var v=obj&&obj[keys[i]];if(v!==undefined&&v!==null&&clean(v)!=='')return v;}return '';}
 function parseTime(value,zone){if(!value)return null;var s=clean(value);if(!/[zZ]|[+-]\d\d:\d\d$/.test(s))s+=zone||'+05:30';var n=Date.parse(s);return Number.isFinite(n)?n:null;}
-function normKey(v){return clean(v).replace(/^0x/i,'').toLowerCase();}
+function normKey(v){var h=clean(v).replace(/^0x/i,'').replace(/[^0-9a-f]/gi,'').toLowerCase();return h.length===32?h:'';}
 function normalizeStream(input,index){
  var raw=typeof input==='string'?{link:input}:input&&typeof input==='object'?input:null;if(!raw)return null;
  var url=clean(first(raw,['pub_url','pubUrl','streamUrl','stream_url','link','url','src','stream','mpd','m3u8']));if(!url)return null;
@@ -755,7 +756,7 @@ function ensureShaka(){
   await new Promise(function(resolve){var tries=0;(function waitForStage(){if(stage.clientWidth>0||tries++>40)return resolve();requestAnimationFrame(waitForStage);})();});
   player=new shaka.Player();
   await player.attach(video);
-  player.addEventListener('error',function(e){var d=e.detail||{};if(d.severity===2)console.warn('[World Sports Shaka]',d);});
+  player.addEventListener('error',function(e){var d=e.detail||{};if(d.severity===2){console.error('[World Sports Shaka fatal]',d);if(activeMatch&&playRouteIndex+1<routes(activeMatch.streams[activeIndex]).length){var next=playRouteIndex+1;setTimeout(function(){if(activeMatch)playStream(activeIndex,next);},0);}else if(activeMatch){note.textContent='Playback error '+(d.code||'')+'. Try another channel.';overlayMessage.hidden=false;overlayMessage.classList.add('error');}}});
   player.getNetworkingEngine().registerRequestFilter(function(type,request){
    var scope=window.__czHeaderScope;
    if(scope&&request.uris&&request.uris[0]&&request.uris[0].indexOf(scope.origin)===0)Object.assign(request.headers,scope.headers);
@@ -767,28 +768,28 @@ function ensureShaka(){
  shakaReady.catch(function(){shakaReady=null;});return shakaReady;
 }
 function routes(s){var a=[{proxy:false,swap:false}];if(s.kid)a.push({proxy:false,swap:true});a.push({proxy:true,swap:false});if(s.kid)a.push({proxy:true,swap:true});return a;}
-async function playStream(index){
+async function playStream(index,startAttempt){
  if(!activeMatch||!activeMatch.streams[index])return;
- activeIndex=index;var s=activeMatch.streams[index],token=++playToken;
+ activeIndex=index;var s=activeMatch.streams[index],token=++playToken;playRouteIndex=Number.isInteger(startAttempt)?startAttempt:0;
  note.textContent='Loading Stream…';overlayMessage.hidden=false;overlayMessage.classList.remove('error');video.hidden=false;video.muted=true;frame.hidden=true;frame.src='about:blank';
  try{
   var p=await ensureShaka();if(token!==playToken)return;
   channelBar.hidden=activeMatch.streams.length<2;
   if(channelCards)channelCards.querySelectorAll('.channel-card').forEach(function(b,i){b.classList.toggle('active',i===index);});
   var attempts=routes(s);
-  for(var n=0;n<attempts.length;n++){
+  for(var n=playRouteIndex;n<attempts.length;n++){
    if(token!==playToken)return;
-   var route=attempts[n],url=route.proxy?STREAM_PROXY+((/[&#]/.test(s.url))?encodeURIComponent(s.url):s.url):s.url;
+   var route=attempts[n];playRouteIndex=n;var url=route.proxy?STREAM_PROXY+((/[&#]/.test(s.url))?encodeURIComponent(s.url):s.url):s.url;
    try{
     var origin='';try{origin=new URL(url).origin;}catch(e){}
     window.__czHeaderScope=s.headers&&origin?{origin:origin,headers:s.headers}:null;
     await p.unload();p.resetConfiguration();
     var kid=route.swap?s.key:s.kid,key=route.swap?s.kid:s.key;
     var retry={maxAttempts:2,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:20000};
-    p.configure({drm:kid&&key?{clearKeys:{[kid]:key}}:{},manifest:{defaultPresentationDelay:4,dash:{ignoreMinBufferTime:true},retryParameters:retry},streaming:{bufferingGoal:12,rebufferingGoal:2,bufferBehind:20,ignoreTextStreamFailures:true,retryParameters:retry},abr:{enabled:true}});
+    var drmConfig={servers:{}};if(kid&&key)drmConfig.clearKeys={[kid]:key};p.configure({drm:drmConfig,manifest:{defaultPresentationDelay:4,ignoreTextStreamFailures:true,dash:{ignoreMinBufferTime:true},retryParameters:retry},streaming:{bufferingGoal:10,rebufferingGoal:2,bufferBehind:20,ignoreTextStreamFailures:true,retryParameters:retry},abr:{enabled:true}});
     var mime=/\.mpd(?:[?#]|$)/i.test(s.url)?'application/dash+xml':/\.m3u8(?:[?#]|$)/i.test(s.url)?'application/x-mpegURL':null;
     await p.load(url,null,mime);if(token!==playToken)return;
-    overlayMessage.hidden=true;video.play().catch(function(){overlayMessage.hidden=true;});return;
+    overlayMessage.hidden=true;var playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(function(err){console.warn('[World Sports autoplay]',err);});return;
    }catch(err){if(token!==playToken)return;console.warn('[World Sports playback]',err);}
   }
   if(token===playToken){
