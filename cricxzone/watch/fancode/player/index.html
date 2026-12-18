@@ -1175,10 +1175,17 @@ async function loadData(){
   return data.matches;
 }
 
+function normalizeLanguage(value){
+  var key=String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  var aliases={en:'english',eng:'english',hi:'hindi',hin:'hindi',ta:'tamil',tam:'tamil',te:'telugu',tel:'telugu',kn:'kannada',kan:'kannada',ml:'malayalam',mal:'malayalam',bn:'bengali',ben:'bengali',mr:'marathi',mar:'marathi',gu:'gujarati',guj:'gujarati'};
+  return aliases[key]||key;
+}
 function getPlayable(match){
-  if(match.status!=='LIVE')return null;
+  if(String(match.status||'').toUpperCase()!=='LIVE')return null;
   if(match.auto_streams){
     var langs=Object.keys(match.auto_streams);
+    var requested=normalizeLanguage(new URLSearchParams(location.search).get('lang'));
+    if(requested)langs.sort(function(a,b){return Number(normalizeLanguage(b)===requested)-Number(normalizeLanguage(a)===requested);});
     for(var i=0;i<langs.length;i++){
       var entry=match.auto_streams[langs[i]];
       if(entry&&entry.streams){
