@@ -138,24 +138,13 @@
   }
 
   function buildPlayerUrl(matchId, languageCode) {
-    var cfgObj = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG || {};
+    var cfgObj = window.CRICZONE_CONFIG || {};
     var secCfg = (cfgObj.sections || {}).fancode || {};
-    var secLink = String(secCfg.playerLink || secCfg.link || '');
-    var base;
-    if (secLink) {
-      base = secLink;
-    } else {
-      var routeBase = PLAYER_BASE ? String(PLAYER_BASE).replace(/\/+$/, '') : '';
-      var route = PLAYER_ROUTE.charAt(0) === '/' ? PLAYER_ROUTE : '/' + PLAYER_ROUTE;
-      base = routeBase + route;
-    }
+    var base = String(secCfg.playerLink || cfgObj.routes && cfgObj.routes.fancodePlayer || PLAYER_ROUTE || '/criczonefancode/');
     var bid = baseId(matchId);
-    if (!bid) return String(secCfg.viewAllLink || '/criczonefancode/');
-
-    var lc = String(languageCode || 'en').toLowerCase();
-    var separator = base.indexOf('?') === -1 ? '?' : '&';
-
-    return base + separator + 'id=' + encodeURIComponent(bid + '_' + lc);
+    if (!bid) return String(secCfg.viewAllLink || '/cricxzone/watch/fancode/');
+    base = base.replace(/\\/+$/, '') + '/';
+    return base + '#w?id=' + encodeURIComponent(bid);
   }
 
   function buildTitle(m) {
