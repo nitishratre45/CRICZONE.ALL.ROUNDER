@@ -242,7 +242,8 @@
         matchupHtml = '<div class="md-event-title">' + escapeHtml(rawTitle) + '</div>';
       }
 
-      html += '<article class="md-card md-' + status.className + '" data-match-id="' + escapeHtml(id) + '">' +
+      var cardWatchHref = id && !isUpcoming ? buildPlayerUrl(id) : '';
+      html += '<article class="md-card md-' + status.className + '" data-match-id="' + escapeHtml(id) + '" data-watch-href="' + escapeHtml(cardWatchHref) + '">' +
         '<div class="md-thumb">' +
           '<img src="' + imgSrc + '" alt="' + imgAlt + '" ' +
                (i < EAGER_CARDS ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async" ' +
@@ -263,6 +264,13 @@
     html += mdViewAllCard(viewAllLink, viewAllLabel);
     track.innerHTML = html;
   }
+
+  track.addEventListener('click', function (e) {
+    var card = e.target.closest('.md-card[data-watch-href]');
+    if (!card || e.target.closest('a, button')) return;
+    var href = card.getAttribute('data-watch-href');
+    if (href) window.location.assign(href);
+  });
 
   var STAMP = String(Date.now());
   var SNAPSHOT_URL = apis.willowSnapshot || '';
