@@ -22,7 +22,7 @@ var CRICZONE_CONF = {
     fanCode:             "https://sportlink-fancode10.pages.dev/fan.json",
     fancodeSnapshot:     "",
     fanCodeSnapshot:     "",
-    worldSports:         "https://matchdekho.in/api/world-sports.json",
+    worldSports:         "https://sonujson-v6.pages.dev/Data/events/allinone.json",
     worldSportsSnapshot: "",
     otherSports:         "https://sonujson-v6.pages.dev/Data/events/allinone.json",
     otherSportsSnapshot: "",
