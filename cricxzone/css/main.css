@@ -2353,3 +2353,9 @@ body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
 #mcFooter .mf-bottom p>span:not(#current-year){color:#a6ed68}
 @media(max-width:900px){#mcFooter .mf-grid.mf-compact-grid{grid-template-columns:1.4fr 1fr 1fr;gap:30px}.mf-compact-grid .mf-brand{grid-column:1/-1}}
 @media(max-width:600px){#mcFooter .mf-container{padding:0 20px}#mcFooter .mf-grid.mf-compact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding:38px 0 30px}#mcFooter .mf-compact-grid .mf-brand{grid-column:1/-1}#mcFooter .mf-brand .mf-about{max-width:100%}#mcFooter .mf-service-bar{align-items:flex-start;flex-wrap:wrap;gap:12px}#mcFooter .mf-back-top{margin-left:auto}#mcFooter .mf-bottom{align-items:flex-start;flex-direction:column;gap:5px}}
+
+
+/* Home event cards: make poster/card surfaces clearly clickable */
+#fancodeTrack .md-card[data-watch-href],#willowTrack .md-card[data-watch-href],#sonyLivTrack a.md-card,#worldSportsTrack .md-card[data-href],.event-track .event-match-card{cursor:pointer}
+#fancodeTrack .md-card[data-watch-href] .md-thumb,#willowTrack .md-card[data-watch-href] .md-thumb{cursor:pointer}
+#fancodeTrack .md-card[data-watch-href]:focus-within,#willowTrack .md-card[data-watch-href]:focus-within{outline:2px solid rgba(103,235,166,.55);outline-offset:2px}
