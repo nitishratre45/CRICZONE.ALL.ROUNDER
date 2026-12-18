@@ -77,8 +77,10 @@ function normalizeMatch(raw){
  var ev=raw.event&&typeof raw.event==='object'?raw.event:{};
  var id=clean(first(raw,['id','matchId','match_id','slug','eventId','event_id']));if(!id)return null;
  var streams=[];
- ['streams','dashStreams','sources'].forEach(function(k){if(Array.isArray(raw[k]))raw[k].forEach(function(x){var s=normalizeStream(x,streams.length);if(s)streams.push(s);});});
+ ['streams','dashStreams','sources','channels','streamSources'].forEach(function(k){if(Array.isArray(raw[k]))raw[k].forEach(function(x){var s=normalizeStream(x,streams.length);if(s)streams.push(s);});});
  if(Array.isArray(ev.streams))ev.streams.forEach(function(x){var s=normalizeStream(x,streams.length);if(s)streams.push(s);});
+ ['stream','source','pub_url','pubUrl','streamUrl','stream_url','url','mpd','m3u8'].forEach(function(k){if(raw[k]){var s=normalizeStream(raw[k],streams.length);if(s&&!streams.some(function(x){return x.url===s.url;}))streams.push(s);}});
+ if(ev&&typeof ev==='object')['stream','source','pub_url','pubUrl','streamUrl','stream_url','url','mpd','m3u8'].forEach(function(k){if(ev[k]){var s=normalizeStream(ev[k],streams.length);if(s&&!streams.some(function(x){return x.url===s.url;}))streams.push(s);}});
  var teamA=clean(first(ev,['teamA','homeTeam','team1'])||first(raw,['teamA','homeTeam','team1']));
  var teamB=clean(first(ev,['teamB','awayTeam','team2'])||first(raw,['teamB','awayTeam','team2']));
  var title=clean(first(raw,['title','name','match_name','event_name']))||clean(first(ev,['title','name']))||(teamA&&teamB?teamA+' vs '+teamB:'World Sports Event');
@@ -106,7 +108,7 @@ function render(){
  });
  if(!rows.length){grid.innerHTML='<div class="empty"><strong>No events found</strong>Try another filter or check back soon.</div>';return;}
  grid.innerHTML=rows.map(function(m){
-  var i=all.indexOf(m),status=m.status,canWatch=status==='live'&&m.streams.length>0;
+  var i=all.indexOf(m),status=m.status,canWatch=m.streams.length>0;
   var action=canWatch?'<button class="watch" type="button" data-play-index="'+i+'">▶ WATCH NOW</button>':status==='upcoming'?'<span class="watch disabled">UPCOMING</span>':status==='ended'?'<span class="watch disabled">FINISHED</span>':'<span class="watch disabled">STREAM UNAVAILABLE</span>';
   return '<article class="event-card"><div class="poster">'+(m.poster?'<img src="'+esc(m.poster)+'" alt="'+esc(m.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<span class="status '+status+'">'+(status==='live'?'● LIVE':status==='ended'?'FINISHED':'UPCOMING')+'</span></div><div class="card-body"><div class="league">'+esc(m.league)+'</div><div class="event-title">'+esc(m.title)+'</div><div class="meta">'+esc(fmtTime(m.start)||'')+(m.streams.length?' · '+m.streams.length+' channel'+(m.streams.length>1?'s':''):'')+'</div><div class="card-actions">'+action+'</div></div></article>';
  }).join('');
@@ -158,7 +160,14 @@ async function playStream(index){
     note.textContent='Playing · '+s.title;video.play().catch(function(){note.textContent='Press play to start · '+s.title;});return;
    }catch(err){if(token!==playToken)return;console.warn('[World Sports playback]',err);}
   }
-  if(token===playToken)note.textContent='This channel could not be played. Please try another channel.';
+  if(token===playToken){
+   if(s.kind==='HLS'&&video.canPlayType('application/vnd.apple.mpegurl')){
+    var nativeUrl=STREAM_PROXY+encodeURIComponent(s.url);
+    video.src=nativeUrl;video.load();
+    try{await video.play();note.textContent='Playing · '+s.title;return;}catch(nativeErr){console.warn('[World Sports native HLS]',nativeErr);}
+   }
+   note.textContent='This channel could not be played. Please try another channel.';
+  }
  }catch(err){if(token===playToken)note.textContent='Player could not start: '+(err&&err.message?err.message:'unknown error');}
 }
 function openPlayer(m,index){
