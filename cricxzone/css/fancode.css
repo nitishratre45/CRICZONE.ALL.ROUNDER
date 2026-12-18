@@ -85,7 +85,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: top center;
 }
 #fancodeTrack .md-card:hover .md-thumb img {
   transform: none;
@@ -102,10 +102,13 @@
 
 /* Ensure FanCode artwork fills every card edge-to-edge */
 #fancodeTrack .md-thumb{width:100%;aspect-ratio:16/9;overflow:hidden;background:#080e14}
-#fancodeTrack .md-thumb img{display:block;width:100%;height:100%;max-width:none;object-fit:cover!important;object-position:center!important}
+#fancodeTrack .md-thumb img{display:block;width:100%;height:100%;max-width:none;object-fit:cover!important;object-position:top center!important}
 
 /* Slightly roomier FanCode cards across desktop and mobile */
 #fancodeTrack .md-card{min-height:0}
 #fancodeTrack .md-info{padding:12px 14px;gap:6px}
 #fancodeTrack .md-thumb{aspect-ratio:16/9}
 @media(max-width:760px){#fancodeTrack .md-info{padding:11px 12px}}
+
+/* Align FanCode poster artwork from its top edge, matching the reference layout */
+#fancodeTrack .md-thumb img{object-position:top center!important}
