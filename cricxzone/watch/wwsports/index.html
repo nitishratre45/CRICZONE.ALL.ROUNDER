@@ -62,24 +62,29 @@ function normalize(x){
  var rawStatus=String(first(x,['status'])||first(ev,['status'])||'upcoming').toLowerCase();
  var s=/live|progress/.test(rawStatus)?'live':/end|finish|complete/.test(rawStatus)?'ended':/cancel|postpon/.test(rawStatus)?'ended':'upcoming';
  var date=first(x,['date','time','startTimeIST','start_time','startTimeUTC'])||first(ev,['startTimeIST','startTimeUTC','startTime','date']);
- return {id:id,title:title,poster:poster,league:first(x,['league','sport','category','tournament'])||first(ev,['name','type','category'])||'World Sports',status:s,date:date,stream:stream,raw:x};
+ return {id:id||String(title).toLowerCase().replace(/[^a-z0-9]+/g,'-'),title:title,poster:poster,league:first(x,['league','sport','category','tournament'])||first(ev,['name','type','category'])||'World Sports',status:s,date:date,stream:stream,raw:x};
 }
 function parse(payload){
  var list=Array.isArray(payload)?payload:(payload&&Array.isArray(payload.events)?payload.events:(payload&&Array.isArray(payload.matches)?payload.matches:(payload&&Array.isArray(payload.data)?payload.data:[])));
  return list.map(normalize).filter(Boolean);
 }
 function watchUrl(m){return m.stream||'';}
-function findStream(x){
- if(!x||typeof x!=='object')return '';
- var keys=['pub_url','video_url','dai_url','stream_url','streamUrl','play_url','playUrl','m3u8','hls','url','source','link'];
- for(var i=0;i<keys.length;i++){var v=x[keys[i]];if(typeof v==='string'&&/^https?:\\/\\//i.test(v))return v;}
- var nested=['event','stream','media','source','data','broadcast'];
- for(var j=0;j<nested.length;j++){var o=x[nested[j]];if(o&&typeof o==='object'){var found=findStream(o);if(found)return found;}}
+function findStream(x,depth){
+ if(!x||typeof x!=='object'||(depth||0)>7)return '';
+ var keys=['pub_url','pubUrl','video_url','videoUrl','dai_url','daiUrl','stream_url','streamUrl','play_url','playUrl','m3u8','hls','hls_url','hlsUrl','dash_url','dashUrl','manifest','source_url','sourceUrl','embed_url','embedUrl','iframe_url','iframeUrl','url','src','link'];
+ for(var i=0;i<keys.length;i++){
+  var v=x[keys[i]];
+  if(typeof v==='string'&&/^https?:\\/\\//i.test(v))return v;
+  if(v&&typeof v==='object'){var nestedValue=findStream(v,(depth||0)+1);if(nestedValue)return nestedValue;}
+ }
+ var preferred=['event','stream','streams','media','sources','source','data','broadcast','channels','channel','playback','content','video','links'];
+ for(var j=0;j<preferred.length;j++){var o=x[preferred[j]];if(o&&typeof o==='object'){var found=findStream(o,(depth||0)+1);if(found)return found;}}
+ if(Array.isArray(x)){for(var k=0;k<x.length;k++){var item=x[k];if(item&&typeof item==='object'){var foundItem=findStream(item,(depth||0)+1);if(foundItem)return foundItem;}}}
  return '';
 }
 function openPlayer(m){
  var url=m.stream||findStream(m.raw);
- if(!url){alert('Stream URL is not available for this event yet.');return;}
+ if(!url){var missing=document.getElementById('playerModal'),msg=document.getElementById('playerNote');missing.classList.add('open');missing.setAttribute('aria-hidden','false');document.getElementById('playerTitle').textContent=m.title;msg.textContent='Stream URL is not included in this event JSON. Please check the source feed.';document.body.style.overflow='hidden';return;}
  var modal=document.getElementById('playerModal'),video=document.getElementById('eventVideo'),frame=document.getElementById('eventFrame'),note=document.getElementById('playerNote');
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  document.getElementById('playerTitle').textContent=m.title;
@@ -114,7 +119,7 @@ function render(){
  });
  if(!rows.length){grid.innerHTML='<div class="empty"><strong>No events found</strong>Try another filter or check back soon.</div>';return;}
  grid.innerHTML=rows.map(function(m){
-  var stream=watchUrl(m),action= m.status==='live'?'<button class="watch" type="button" data-play-id="'+esc(m.id)+'">▶ WATCH NOW</button>':m.status==='upcoming'?'<span class="watch disabled">UPCOMING</span>':'<span class="watch disabled">EVENT ENDED</span>';
+  var stream=watchUrl(m),action= m.status==='live'?'<button class="watch" type="button" data-play-index="'+all.indexOf(m)+'">▶ WATCH NOW</button>':m.status==='upcoming'?'<span class="watch disabled">UPCOMING</span>':'<span class="watch disabled">EVENT ENDED</span>';
   return '<article class="event-card"><div class="poster">'+(m.poster?'<img src="'+esc(m.poster)+'" alt="'+esc(m.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<span class="status '+m.status+'">'+(m.status==='live'?'● LIVE':m.status==='ended'?'FINISHED':'UPCOMING')+'</span></div><div class="card-body"><div class="league">'+esc(m.league)+'</div><div class="event-title">'+esc(m.title)+'</div><div class="meta">'+esc(m.date||'')+'</div><div class="card-actions">'+action+'</div></div></article>';
  }).join('');
 }
@@ -131,8 +136,8 @@ function closeMenu(){document.getElementById('drawer').classList.remove('open');
 document.getElementById('menuClose').addEventListener('click',closeMenu);document.getElementById('scrim').addEventListener('click',closeMenu);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 grid.addEventListener('click',function(e){
- var btn=e.target.closest('[data-play-id]');if(!btn)return;
- var m=all.find(function(item){return String(item.id)===btn.getAttribute('data-play-id');});
+ var btn=e.target.closest('[data-play-index]');if(!btn)return;
+ var m=all[Number(btn.getAttribute('data-play-index'))];
  if(m)openPlayer(m);
 });
 document.getElementById('playerClose').addEventListener('click',closePlayer);
