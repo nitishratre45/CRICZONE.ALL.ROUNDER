@@ -1,859 +1,2739 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#05080d">
-<title>World Sports Events | CRICZONE</title>
-<meta name="description" content="Live and upcoming world sports events on CRICZONE.">
-<link rel="preconnect" href="https://sonujson-v6.pages.dev">
-<link rel="stylesheet" href="/cricxzone/css/cz-navbar.css?v=1.8">
-<style>
-:root{color-scheme:dark;--bg:#05080d;--panel:#0c111a;--line:rgba(255,255,255,.09);--muted:#8d9aaa;--green:#65e34c;--white:#f4f7ff}
-*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,rgba(38,90,65,.16),transparent 42%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CnpTV Live — Live Cricket Streams</title>
+<meta name="description" content="Live and upcoming cricket matches with every available stream in one place.">
+<meta name="author" content="CnpTV Live">
+<meta name="theme-color" content="#050912">
+
+<script>try{var t=localStorage.getItem("cnptv-theme");if(t!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://sonujson-v6.pages.dev" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Acme&family=Amaranth:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+
+<style>:root {
+  color-scheme: light;
+
+  --bg: #dfe6ef;
+  --head-bg: rgba(224, 232, 241, .82);
+  --card: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #edf1f7;
+  --surface-3: #e2e8f1;
+  --text: #0d1626;
+  --muted: #56637a;
+  --line: #d5dde8;
+  --line-strong: #c0cbda;
+  --teal: #0c7a79;
+  --teal-ink: #075a59;
+  --teal-soft: #d7ecea;
+  --on-teal: #ffffff;
+  --yellow: #a9770a;
+  --yellow-soft: #f7ecd0;
+  --live: #d81b47;
+  --gold: #b07d12;
+  --gold-bright: #ffd257;
+  --glow-a: rgba(12, 122, 121, .13);
+  --glow-b: rgba(214, 150, 20, .12);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 12px 26px -18px rgba(16, 24, 40, .35);
+  --shadow-lift: 0 2px 4px rgba(16, 24, 40, .06), 0 26px 40px -26px rgba(16, 24, 40, .45);
+  --radius: 1rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #07090f;
+  --head-bg: rgba(7, 9, 15, .84);
+  --card: #0e1219;
+  --surface: #0e1219;
+  --surface-2: #141a24;
+  --surface-3: #1b2330;
+  --text: #eef2f8;
+  --muted: #98a2b3;
+  --line: #1d2431;
+  --line-strong: #2b3442;
+  --teal: #2ee6d0;
+  --teal-ink: #86f4e6;
+  --teal-soft: rgba(46, 230, 208, .1);
+  --on-teal: #04100e;
+  --yellow: #f5c542;
+  --yellow-soft: rgba(245, 197, 66, .12);
+  --live: #ff2d55;
+  --gold: #f5c542;
+  --gold-bright: #ffe28a;
+  --glow-a: rgba(46, 230, 208, .11);
+  --glow-b: rgba(245, 197, 66, .07);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 16px 30px -20px rgba(0, 0, 0, .9);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, .55), 0 28px 44px -26px rgba(0, 0, 0, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; border: 0 solid var(--line); }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(62rem 34rem at 50% -22rem, var(--glow-a), transparent 72%),
+    radial-gradient(48rem 30rem at 110% 4%, var(--glow-b), transparent 68%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background-color .38s ease, color .38s ease;
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { list-style: none; padding: 0; }
+button { font: inherit; color: inherit; background: none; padding: 0; text-align: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img, svg, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: .5rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
+.page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+
+.wrap, .head-inner { text-transform: capitalize; }
+.wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 640px) { .wrap { padding: 0 1.75rem; } }
+.page-watch .wrap { max-width: 78rem; }
+
+.site-head {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--head-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+.head-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  width: 100%; max-width: 66rem; margin: 0 auto;
+  padding: .65rem 1rem;
+}
+.page-watch .head-inner { max-width: 78rem; }
+@media (min-width: 640px) { .head-inner { padding: .75rem 1.75rem; } }
+.head-left { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+
+.brand {
+  display: inline-flex; align-items: baseline; gap: .3rem;
+  font-size: 1.16rem; font-weight: 800; letter-spacing: -.02em; line-height: 1;
+}
+.brand span { color: var(--teal); }
+.brand:hover span { color: var(--teal-ink); }
+
+.back-btn {
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 2.3rem; padding: 0 .85rem 0 .6rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface);
+  font-size: .82rem; font-weight: 700;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+.back-btn:hover { border-color: var(--teal); color: var(--teal-ink); background: var(--teal-soft); }
+.back-btn svg { width: 1rem; height: 1rem; }
+
+.theme-switch {
+  position: relative; flex-shrink: 0;
+  display: inline-flex; align-items: center;
+  width: 5.15rem; height: 2.15rem;
+  padding: 0 .24rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface-2);
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.theme-switch:hover { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.theme-switch[data-on="true"] { background: var(--teal-soft); border-color: var(--teal); }
+.theme-switch .ts-knob {
+  position: absolute; top: 50%; left: .22rem;
+  display: grid; place-items: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--surface); color: var(--yellow);
+  box-shadow: 0 1px 4px rgba(16, 24, 40, .28);
+  transform: translateY(-50%);
+  transition: left .3s cubic-bezier(.34, .01, .22, 1), background-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+.theme-switch[data-on="true"] .ts-knob { left: calc(100% - 1.84rem); color: var(--teal); }
+.theme-switch .ts-knob svg { width: .95rem; height: .95rem; }
+.theme-switch .ts-label {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: .68rem; font-weight: 800; letter-spacing: .02em;
+  color: var(--text);
+  transition: left .3s cubic-bezier(.34, .01, .22, 1), right .3s cubic-bezier(.34, .01, .22, 1), color .3s ease;
+}
+.theme-switch .ts-label { left: 2.1rem; right: .4rem; text-align: left; }
+.theme-switch[data-on="true"] .ts-label { left: .4rem; right: 2.1rem; text-align: right; }
+
+.page-head { padding: 1.5rem 0 .25rem; }
+.page-head h1 {
+  font-size: clamp(1.6rem, 4.6vw, 2.1rem);
+  font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+}
+.page-head p { margin-top: .4rem; max-width: 44ch; font-size: .875rem; color: var(--muted); }
+
+.filters {
+  display: flex; gap: .4rem;
+  margin: 1rem -1rem 0; padding: .2rem 1rem;
+  overflow-x: auto; scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+@media (min-width: 640px) { .filters { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } }
+.filter {
+  display: inline-flex; align-items: center; gap: .4rem;
+  height: 2.2rem; padding: 0 .85rem; flex-shrink: 0;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface);
+  font-size: .8rem; font-weight: 700;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+.filter:hover { background: var(--surface-2); }
+.filter[aria-pressed="true"] {
+  background: var(--text); border-color: var(--text); color: var(--bg);
+}
+.filter small { font-size: .7rem; font-weight: 800; opacity: .6; }
+.filter-dot { width: .38rem; height: .38rem; border-radius: 50%; background: var(--live); }
+.filter[aria-pressed="true"] .filter-dot { background: var(--live); }
+
+.match-grid {
+  display: grid; gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.1rem;
+}
+@media (min-width: 560px) { .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; } }
+
+.match-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  width: 100%; overflow: hidden; text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.match-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .24rem .55rem;
+  border-radius: 999px;
+  font-size: .64rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.chip-live { background: var(--live); color: #fff; }
+.chip-up { background: var(--yellow-soft); color: var(--yellow); border-color: currentColor; }
+.chip-end { background: var(--surface-2); color: var(--muted); border-color: var(--line-strong); }
+.chip .dot { width: .34rem; height: .34rem; border-radius: 50%; background: currentColor; }
+.chip-live .dot { background: #fff; animation: pulse 1.8s ease-in-out infinite; }
+
+.chip-art { padding: .34rem .72rem; font-size: .72rem; letter-spacing: .05em; }
+.chip-art .dot { width: .44rem; height: .44rem; }
+.chip-art.chip-live { background: #fff; color: #0b0f16; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .6); }
+.chip-art.chip-live .dot { background: #e11d48; }
+.chip-art.chip-up { background: #fff; color: #0b0f16; border-color: transparent; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .6); }
+.chip-art.chip-end { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .4); }
+
+.card-info { display: block; padding: .6rem .75rem .7rem; }
+.card-top {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  font-size: .72rem; color: var(--muted);
+}
+.card-league { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; }
+.card-league img {
+  width: .9rem; height: .9rem; border-radius: 50%; object-fit: contain; flex-shrink: 0;
+  background: var(--surface-2);
+}
+.card-league span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.card-time {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: .25rem;
+  height: 1.5rem; padding: 0 .5rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: .68rem; font-weight: 800; letter-spacing: .01em;
+  color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.card-time.live { color: var(--live); }
+.card-time.live .dot { width: .3rem; height: .3rem; border-radius: 50%; background: currentColor; }
+
+.card-bottom {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  min-height: 2.6rem;
+  margin-top: .3rem;
+}
+.card-names {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .38rem;
+  min-width: 0;
+}
+.card-names b {
+  font-size: .95rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.28;
+}
+.card-names i {
+  font-style: normal; font-size: .62rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+}
+.card-names.one b { font-size: 1.02rem; }
+.card-cta {
+  display: inline-flex; align-items: center; gap: .3rem;
+  flex-shrink: 0;
+  height: 2rem; padding: 0 .7rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--on-teal);
+  font-size: .74rem; font-weight: 800; white-space: nowrap;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+.match-card:hover .card-cta { box-shadow: 0 8px 22px -10px var(--teal); }
+.card-cta svg { width: .8rem; height: .8rem; }
+
+.card-cta.soon {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  padding: 0 .62rem;
+}
+.card-cta.soon svg { width: .78rem; height: .78rem; color: var(--muted); }
+.match-card:hover .card-cta.soon { border-color: var(--teal); color: var(--teal-ink); background: var(--teal-soft); }
+.match-card:hover .card-cta.soon svg { color: var(--teal-ink); }
+
+.empty {
+  margin-top: 1.1rem;
+  padding: 3rem 1.25rem;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.empty h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+.empty p { margin: .4rem auto 0; max-width: 30rem; font-size: .84rem; color: var(--muted); }
+
+.boot { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; }
+.boot .brand { font-size: 1.5rem; }
+.skeleton-grid { display: grid; gap: 1rem; margin-top: 1.1rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .skeleton-grid { grid-template-columns: 1fr 1fr; } }
+.skeleton {
+  height: 15rem; border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(100deg, var(--surface-2) 20%, var(--surface-3) 40%, var(--surface-2) 60%);
+  background-size: 220% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.watch-title {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: .35rem .55rem;
+  overflow-wrap: anywhere;
+  padding: 1rem 0 .75rem;
+  text-align: center;
+  font-size: clamp(1.02rem, 3.4vw, 1.3rem);
+  font-weight: 800; letter-spacing: -.02em; line-height: 1.25;
+}
+.watch-title b { font-weight: 800; }
+.watch-title i {
+  font-style: normal; font-size: .62em; font-weight: 700;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .1em;
+}
+.wt-logo {
+  display: grid; place-items: center;
+  width: 1.55rem; height: 1.55rem; flex-shrink: 0;
+}
+.wt-logo img { width: 100%; height: 100%; object-fit: contain; }
+.wt-logo b { font-size: .6rem; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+
+.player-shell {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 559px) {
+  .player-shell { margin: 0 -1rem; border-radius: 0; border-left: 0; border-right: 0; }
+}
+.player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.player-frame video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.player-frame[data-fit="fill"] video { object-fit: fill; }
+
+.player-frame.empty {
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(46, 230, 208, .09), transparent 62%),
+    #05080e;
+}
+.player-frame[data-fit="zoom"] video { object-fit: cover; }
+.player-frame .shaka-video-container { width: 100%; height: 100%; font-family: 'Manrope', sans-serif; }
+.player-frame .shaka-controls-container { font-family: 'Manrope', sans-serif; }
+.player-frame .shaka-controls-button-panel {
+  font-size: 17px; gap: 2px;
+  padding: 0 .3rem .25rem;
+}
+.player-frame .shaka-controls-button-panel > button {
+  width: 2.15rem; height: 2.15rem; border-radius: .55rem;
+  transition: background-color .15s ease;
+}
+.player-frame .shaka-controls-button-panel > button:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+.player-frame .shaka-play-button {
+  width: 3.7rem; height: 3.7rem; padding: 0;
+  background: rgba(12, 122, 121, .62);
+  border: 1.5px solid rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .9), 0 0 30px -6px rgba(46, 230, 208, .45);
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+.player-frame .shaka-play-button:hover { background: rgba(12, 122, 121, .92); box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .9), 0 0 40px -4px rgba(46, 230, 208, .7); }
+.player-frame[data-load="failed"] .shaka-play-button,
+.player-frame[data-load="idle"] .shaka-play-button { display: none !important; }
+.player-frame[data-playing="true"] .shaka-play-button { pointer-events: none; }
+.player-frame .shaka-scrim-container {
+  background: linear-gradient(0deg, rgba(3, 6, 11, .92) 0%, rgba(3, 6, 11, .55) 28%, rgba(3, 6, 11, 0) 72%);
+}
+.player-frame .shaka-seek-bar-container { padding: 0 .3rem; margin-bottom: .15rem; }
+.player-frame .shaka-range-element {
+  height: 6px; border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
+}
+
+.player-frame .shaka-current-time {
+  flex: 0 0 auto; width: auto; min-width: 4.6rem;
+  white-space: nowrap; text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: .78rem; font-weight: 700; letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+  padding: .18rem .5rem; margin: 0 .2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .95);
+  opacity: 1;
+}
+.player-frame .shaka-overflow-menu,
+.player-frame .shaka-settings-menu { font-family: 'Manrope', sans-serif; }
+@media (max-width: 639px) {
+  .player-frame .shaka-controls-button-panel { font-size: 15px; }
+  .player-frame .shaka-play-button { width: 3.1rem; height: 3.1rem; }
+}
+
+.fit-button { display: inline-flex !important; align-items: center; justify-content: center; }
+.fit-button .fit-label {
+  font: 700 10px/1 'Manrope', sans-serif; letter-spacing: .06em;
+  padding: 4px 7px; border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  color: rgba(255, 255, 255, .92);
+  pointer-events: none; min-width: 34px; text-align: center;
+}
+.fit-button[data-mode="fill"] .fit-label,
+.fit-button[data-mode="zoom"] .fit-label {
+  border-color: var(--teal); color: var(--teal);
+}
+
+.player-message {
+  position: absolute; inset: 0; z-index: 10;
+  display: grid; place-items: center;
+  padding: 1.1rem 1.1rem 3.4rem; text-align: center; pointer-events: none;
+  background: rgba(3, 6, 11, .88);
+}
+.player-message .pm-inner { max-width: 22rem; }
+.player-message p { font-size: .84rem; font-weight: 600; color: rgba(255, 255, 255, .92); line-height: 1.5; }
+.player-message .pm-mark {
+  display: grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; margin: 0 auto .65rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+}
+.player-message .pm-mark svg { width: 1.1rem; height: 1.1rem; }
+
+.watch-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .7rem;
+  padding: .75rem .1rem 0;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.watch-meta .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+@media (max-width: 639px) { .watch-meta .sep { display: none; } }
+.watch-meta strong { color: var(--text); font-weight: 700; }
+.watch-league {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-width: 0; font-weight: 700; color: var(--text);
+}
+.watch-league img {
+  width: 1.15rem; height: 1.15rem; flex-shrink: 0;
+  border-radius: 50%; object-fit: contain;
+  background: var(--surface-2);
+}
+.watch-league span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.channels {
+  margin-top: 1.1rem;
+  padding: .9rem .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.channels-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: .5rem .9rem; flex-wrap: wrap;
+}
+.channels-head h2 {
+  font-size: 1rem; font-weight: 800; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; gap: .35rem;
+}
+.channels-head h2 svg { width: 1.05rem; height: 1.05rem; color: var(--teal); }
+.channels-head p { font-size: .73rem; color: var(--muted); }
+
+.channel-grid {
+  display: grid; gap: .5rem; margin-top: .75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) { .channel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .channel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.ch {
+  display: flex; flex-direction: column; justify-content: space-between; gap: .35rem;
+  min-width: 0;
+  padding: .55rem .6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .7rem;
+  background: var(--surface-2);
+  font-size: .78rem; font-weight: 700;
+  transition: background-color .16s, border-color .16s, color .16s, box-shadow .16s;
+}
+.ch-foot { display: flex; align-items: center; gap: .35rem; }
+.ch:hover { border-color: var(--teal); background: var(--surface-3); }
+.ch[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.ch[data-down="true"]:not([aria-pressed="true"]) { opacity: .5; }
+.ch-no {
+  display: grid; place-items: center;
+  width: 1.25rem; height: 1.25rem; flex-shrink: 0;
+  border-radius: .35rem;
+  background: var(--surface-3);
+  font-size: .62rem; font-weight: 800; color: var(--muted);
+}
+.ch[aria-pressed="true"] .ch-no { background: var(--teal); color: var(--on-teal); }
+.ch-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+.ch-kind {
+  flex-shrink: 0; margin-left: auto;
+  font-size: .55rem; font-weight: 800; letter-spacing: .05em;
+  padding: .12rem .28rem; border-radius: .3rem;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+.ch[aria-pressed="true"] .ch-kind { border-color: var(--teal); color: var(--teal-ink); }
+.ch-live { flex-shrink: 0; width: .34rem; height: .34rem; border-radius: 50%; background: var(--live); animation: pulse 1.8s ease-in-out infinite; }
+
+.no-streams {
+  margin-top: .75rem;
+  padding: .9rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: .7rem;
+  background: var(--surface-2);
+  font-size: .82rem;
+  color: var(--muted);
+}
+.no-streams b { display: block; margin-bottom: .2rem; color: var(--text); font-size: .85rem; }
+
+.watch-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.info-btn {
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 2.3rem; padding: 0 .9rem 0 .35rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface);
+  font-size: .79rem; font-weight: 800;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+.info-btn:hover, .info-btn[aria-expanded="true"] {
+  border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink);
+}
+.info-btn .info-mark {
+  display: grid; place-items: center;
+  width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  background: var(--surface-2); color: var(--text);
+  font-size: .72rem; font-weight: 800; line-height: 1; font-style: italic;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.info-btn:hover .info-mark, .info-btn[aria-expanded="true"] .info-mark { background: var(--teal); color: var(--on-teal); }
+.info-btn .share-mark {
+  display: grid; place-items: center;
+  width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  background: var(--surface-2); color: var(--text);
+  transition: background-color .16s, color .16s;
+}
+.info-btn .share-mark svg { width: .85rem; height: .85rem; }
+.info-btn:hover .share-mark { background: var(--teal); color: var(--on-teal); }
+.share-btn.copied { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink); }
+.share-btn.copied .share-mark { background: var(--teal); color: var(--on-teal); }
+
+.panel {
+  position: relative;
+  margin-top: .7rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, var(--surface-2), var(--card) 46%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: panelIn .22s ease both;
+}
+.panel::before {
+  content: "";
+  position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 26%, var(--gold-bright) 50%, var(--gold) 74%, transparent);
+}
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: 1rem 1rem .35rem;
+  background: none;
+  border-bottom: 0;
+}
+.panel-head h2 {
+  font-size: .95rem; font-weight: 800; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; gap: .45rem;
+}
+.panel-head h2 svg { width: 1rem; height: 1rem; color: var(--gold); }
+.panel-close {
+  display: grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--card);
+  transition: background-color .16s, border-color .16s, transform .16s;
+}
+.panel-close:hover { background: var(--surface-3); border-color: var(--gold); transform: rotate(90deg); }
+.panel-close svg { width: .85rem; height: .85rem; }
+.panel ul { counter-reset: dc; padding: .1rem 1rem .25rem; display: grid; }
+.panel li {
+  counter-increment: dc;
+  display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .6rem;
+  padding: .62rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: .795rem; line-height: 1.55; color: var(--muted);
+}
+.panel li:last-child { border-bottom: 0; }
+.panel li::before {
+  content: counter(dc, decimal-leading-zero);
+  font-size: .64rem; font-weight: 800; letter-spacing: .05em;
+  color: var(--gold); padding-top: .16rem;
+}
+.panel li:first-child { color: var(--text); font-weight: 700; }
+@media (min-width: 760px) {
+  .panel ul { grid-template-columns: 1fr 1fr; column-gap: 1.6rem; }
+}
+.panel-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  flex-wrap: wrap;
+  padding: .8rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+}
+.wa-link {
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 2.2rem; padding: 0 .8rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface-2);
+  font-size: .77rem; font-weight: 800;
+  transition: border-color .16s, background-color .16s;
+}
+.wa-link:hover { border-color: #25d366; background: rgba(37, 211, 102, .12); }
+.wa-link svg { width: 1rem; height: 1rem; color: #25d366; }
+.panel-foot small { font-size: .72rem; color: var(--muted); }
+
+.missing { display: grid; place-items: center; min-height: 70vh; text-align: center; padding: 2rem 1rem; }
+.missing h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.missing p { margin-top: .4rem; font-size: .85rem; color: var(--muted); }
+.missing .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 2.4rem; margin-top: 1.2rem; padding: 0 1.1rem;
+  border-radius: 999px; background: var(--teal); color: var(--on-teal);
+  font-size: .85rem; font-weight: 800;
+}
+
+@keyframes panelIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes shimmer { from { background-position: 140% 0; } to { background-position: -60% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  --poster-charcoal: oklch(.252 0 0);
+  --poster-orange: oklch(.705 .187 48);
+  --poster-blue: oklch(.652 .191 255);
+  --poster-white: oklch(.98 0 0);
+  --poster-ash: oklch(.75 .007 260);
+}
+.poster { position: relative; display: block; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; isolation: isolate; background: var(--poster-charcoal); --poster-light: var(--poster-white); }
+.poster.tone-orange { --poster-energy: var(--poster-orange); }
+.poster.tone-blue { --poster-energy: var(--poster-blue); --poster-light: var(--poster-ash); }
+.poster-ribbon { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.ribbon-shadow { transform: translateX(7px); }
+.ribbon-light { stroke-dasharray: 5 95; stroke-dashoffset: 100; opacity: .38; animation: ribbon-flow 6s linear infinite; filter: drop-shadow(0 0 5px var(--poster-energy)); }
+.poster-logo { position: absolute; z-index: 2; top: 46.5%; display: grid; place-items: center; width: 25%; height: 44%; transform: translateY(-50%); }
+.poster-logo.a { left: 12.3%; }
+.poster-logo.b { right: 12.3%; }
+.poster-logo img { width: 100%; height: 100%; object-fit: contain; }
+.poster-logo b { color: var(--poster-white); font-weight: 800; font-size: clamp(1.5rem, 5vw, 3rem); letter-spacing: -.05em; }
+.poster.single .poster-logo.a { left: 50%; transform: translate(-50%, -50%); width: 29%; height: 52%; top: 50%; }
+.poster-tournament { position: absolute; z-index: 3; top: 4%; left: 2.4%; width: 6.5%; height: 15%; color: var(--poster-white); display: grid; place-items: center; }
+.tournament-crest { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.tournament-crest img { width: 100%; height: 100%; object-fit: contain; }
+.tournament-crest b { font-size: .6rem; }
+.poster-tournament > svg { width: 100%; height: 100%; }
+.poster-chip { position: absolute; z-index: 4; top: .6rem; right: .6rem; }
+@keyframes ribbon-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ribbon-light { animation: none; stroke-dasharray: none; opacity: .07; } }
+
+.poster-logo b { display: grid; place-items: center; width: 100%; height: 100%; }
 
 
-.logo img{display:block;width:clamp(165px,18vw,215px);height:auto;max-height:42px;object-fit:contain}.profile-btn{margin-left:auto;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;color:#fff}
-/* CRICZONE shared slide drawer — keep hidden and out of document flow until opened */
-html.lock{overflow:hidden}
-.scrim{position:fixed!important;inset:0!important;z-index:1190!important;background:rgba(0,0,0,.62);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
-.scrim.open{opacity:1;visibility:visible;pointer-events:auto}
-.drawer{position:fixed!important;top:0!important;bottom:0!important;left:0!important;z-index:1200!important;width:min(354px,88vw)!important;max-width:354px!important;height:100vh;height:100dvh;display:flex!important;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#13151c,#0b0d12 45%);border-right:1px solid rgba(255,255,255,.07);box-shadow:24px 0 60px -20px rgba(0,0,0,.8);transform:translate3d(-104%,0,0);visibility:hidden;transition:transform .32s,visibility 0s linear .32s;will-change:transform}
-.drawer.open{transform:none;visibility:visible;transition:transform .35s}
-.dr-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px 20px}
-.dr-logo{display:inline-flex;align-items:center;max-width:min(230px,60vw)}
-.dr-logo img{display:none}
-.dclose{position:relative;width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
-.dclose b{position:absolute;left:50%;top:50%;width:18px;height:2.5px;margin:-1.25px 0 0 -9px;border-radius:3px;background:currentColor}
-.drawer.open .dclose b:first-child{transform:rotate(45deg)}.drawer.open .dclose b:last-child{transform:rotate(-45deg)}
-.dr-search{position:relative;display:flex;align-items:center;gap:10px;margin:6px 16px 10px;padding:0 14px;height:44px;flex:none;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
-.dr-search svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#8b90a0;stroke-width:1.8}
-.dr-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font:16px inherit}
-.dr-scroll{position:relative;flex:1;min-height:0;overflow-y:auto;padding:4px 10px 12px}
-.dr-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;margin:2px 0;border:0;border-radius:10px;background:none;color:#dfe1e7;font:500 15px inherit;text-align:left;text-decoration:none;cursor:pointer}
-.dr-item .i{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dr-item:hover{background:rgba(255,255,255,.07)}
-.dr-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
-.dr-sub.open{grid-template-rows:1fr}.dr-sub>div{min-height:0;overflow:hidden;margin-left:25px;padding-left:12px;border-left:1px solid rgba(255,255,255,.08)}
-.dr-sub-item{display:flex;align-items:center;min-height:42px;padding:0 12px;border-radius:8px;color:#b4b8c5;font-size:14px;text-decoration:none}
-.dr-foot{padding:12px 16px 18px;border-top:1px solid rgba(255,255,255,.07);color:#9aa4b2}
-.dr-login{display:block;padding:12px;border-radius:10px;background:#17231d;color:#a9ff9a;text-align:center;text-decoration:none;font-weight:800}
-.dr-legal{font-size:10px;letter-spacing:.5px;text-align:center}
-.drawer:not(.open){pointer-events:none}
+.popup-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(0, 0, 0, .92);
+      display: flex;
+      padding: 12px;
+      z-index: 99999;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
 
+    .popup-box {
+      width: 100%;
+      max-width: 340px;
+      margin: auto;
+      background: #1C1D22;
+      border: 2px solid #00BFFF;
+      border-radius: 24px;
+      padding: 29px 20px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 0 14px rgba(0, 191, 255, .30),
+        0 18px 40px rgba(0, 0, 0, .55);
+      animation: popIn .5s cubic-bezier(.175, .885, .32, 1.275) both;
+    }
 
-main{width:min(1500px,100%);margin:auto;padding:42px clamp(16px,4vw,48px) 70px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--green);text-transform:uppercase}.page-head h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.8px;line-height:1.05;margin:8px 0}.page-head p{margin:0;color:var(--muted);font-size:14px}.feed-status{border:1px solid var(--line);background:#0c111a;color:#aeb9c8;border-radius:30px;padding:8px 13px;font-size:12px;white-space:nowrap}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 22px}.search{flex:1 1 230px;min-width:0;background:#0c111a;border:1px solid var(--line);border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:9px}.search input{width:100%;height:44px;background:none;border:0;outline:0;color:#fff;font:inherit}.filter{border:1px solid var(--line);border-radius:11px;padding:0 16px;background:#0c111a;color:#b8c2d0;font-weight:700;cursor:pointer}.filter.active{background:#14351e;border-color:#367b39;color:#c9ffc2}
-.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.event-card{min-width:0;overflow:hidden;background:linear-gradient(160deg,#111925,#0a0f17 72%);border:1px solid var(--line);border-radius:17px;transition:transform .2s,border-color .2s}.event-card:hover{transform:translateY(-3px);border-color:#41634a}.poster{position:relative;aspect-ratio:16/9;background:#101a26;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:radial-gradient(circle at 15% 20%,rgba(0,232,123,.18),transparent 36%),radial-gradient(circle at 85% 85%,rgba(56,148,255,.22),transparent 42%),linear-gradient(135deg,#0c2a21,#0b1624 58%,#10203a)}.poster-fallback:before{content:'';position:absolute;width:75%;height:120%;border:1px solid rgba(218,255,248,.12);border-radius:50%;transform:rotate(-24deg)}.poster-fallback b,.poster-fallback span{position:relative;z-index:1}.poster-fallback b{font-size:clamp(15px,3vw,22px);font-weight:900;letter-spacing:.04em;color:#f4fff9;text-transform:uppercase}.poster-fallback span{font-size:10px;font-weight:800;letter-spacing:2px;color:#57ffc4;text-transform:uppercase}.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}.status{position:absolute;top:12px;left:12px;z-index:2;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:.6px;background:#303a49;color:#fff}.status.live{background:#d92342}.status.upcoming{background:#66521b;color:#ffe28a}.status.ended{background:#28313c;color:#b8c2d0}.card-body{padding:16px}.league{font-size:11px;color:#93a4b8;text-transform:uppercase;letter-spacing:1px;font-weight:800}.event-title{font-size:18px;font-weight:850;line-height:1.3;margin:8px 0 12px;letter-spacing:-.3px}.meta{font-size:12px;color:#93a0b1;min-height:18px}.card-actions{display:flex;gap:9px;margin-top:16px}.watch{display:inline-flex;justify-content:center;align-items:center;gap:8px;flex:1;min-height:41px;border:0;border-radius:10px;background:var(--green);color:#071006;font-weight:900;text-decoration:none;font-size:12px;cursor:pointer}.watch.disabled{background:#202936;color:#8793a2;cursor:default}.empty,.error,.loading{grid-column:1/-1;text-align:center;padding:56px 20px;border:1px solid var(--line);border-radius:16px;background:#0b1018;color:#9aa8b9}.empty strong,.error strong{display:block;color:#e8eef7;font-size:17px;margin-bottom:7px}.skeleton{height:250px;border-radius:16px;background:linear-gradient(100deg,#101722 20%,#1a2431 40%,#101722 60%);background-size:200% 100%;animation:shine 1.4s infinite}@keyframes shine{to{background-position:-200% 0}}
-@media(max-width:1000px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){#app-header{height:58px;padding:0 14px}main{padding-top:28px}.page-head{align-items:flex-start;flex-direction:column}.event-grid{grid-template-columns:1fr;gap:14px}.card-body{padding:14px}.event-title{font-size:17px}.toolbar{margin-top:20px}.filter{height:42px}}
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(.8) translateY(30px) }
+      60%  { opacity: 1; transform: scale(1.03) translateY(-4px) }
+      100% { opacity: 1; transform: scale(1) translateY(0) }
+    }
 
-/* CRICZONE hamburger: explicit three-line icon, independent of global CSS */
-#app-header .hamburger{width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:0!important;margin:0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:11px!important;background:rgba(255,255,255,.045)!important;color:#fff!important;cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important}
-#app-header .hamburger i{display:block!important;width:20px!important;height:2px!important;min-height:2px!important;border-radius:2px!important;background:#f5f7fa!important;opacity:1!important;visibility:visible!important;transform:none!important}
-#app-header .hamburger:hover{background:rgba(89,230,67,.12)!important;border-color:rgba(89,230,67,.4)!important}
-.inline-player{display:block;margin:22px 0 28px}.inline-player[hidden]{display:none!important}.inline-player-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}.inline-player-top button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.025);color:#a8b9c6;cursor:pointer}.inline-player-top button:hover{color:#fff}.player-live-tag{font-size:11px;font-weight:800;color:#ff4967}.player-stage{position:relative;aspect-ratio:16/9;width:100%;background:#000;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;box-shadow:0 24px 68px rgba(0,0,0,.6);touch-action:manipulation}.player-stage video,.player-stage iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;object-fit:contain;background:#000}.player-stage .player-note{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#d8e2ec;font-size:12px;pointer-events:none}.player-match-info{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#101a24,#080d14)}.player-match-info strong{font-size:16px}.player-match-info span{font-size:12px;color:var(--aq)}.channel-section{margin:18px 0}.channel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.channel-heading h2{margin:0;font-size:20px}.channel-heading span{font-size:12px;color:#9babb8}.channel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}.channel-card{min-height:92px;padding:12px 8px;border:1px solid #26313e;border-radius:13px;background:linear-gradient(160deg,#111e2b,#0a111a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;cursor:pointer;font-size:12px;font-weight:750}.channel-card .channel-code{width:38px;height:38px;border:1px solid #394657;border-radius:50%;display:grid;place-items:center;background:#202a38;font-size:11px}.channel-card small{font-size:10px;color:#91a4b5;font-weight:600}.channel-card.active{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37,0 0 18px #d4af3722}.channel-card:hover{border-color:#57ffc4}
-@media(max-width:620px){.player-modal{padding:10px}.player-panel{border-radius:12px}.player-stage{aspect-ratio:16/9}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    .popup-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1.5px solid rgba(255, 204, 0, .5);
+      border-radius: 50%;
+      background: rgba(255, 204, 0, .12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background .18s, border-color .18s, transform .18s;
+    }
 
-/* Full shared CRICZONE drawer styles copied from Willow watch page */
-.scrim {
-                position: fixed;
-                inset: 0;
-                z-index: 40;
-                background: rgba(0,0,0,.62);
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity .38s ease,visibility 0s linear .38s
-            }
+    .popup-close::after {
+      content: '';
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      bottom: -7px;
+      left: -7px;
+    }
 
-            .scrim.open {
-                opacity: 1;
-                visibility: visible;
-                transition: opacity .38s ease
-            }
+    .popup-close:hover {
+      background: rgba(255, 204, 0, .22);
+      border-color: rgba(255, 204, 0, .8);
+    }
 
-            .drawer {
-                position: fixed;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                z-index: 50;
-                width: min(86vw,340px);
-                display: flex;
-                flex-direction: column;
-                overflow: hidden;
-                background: linear-gradient(180deg,#13151c,#0b0d12 45%);
-                border-right: 1px solid rgba(255,255,255,.07);
-                box-shadow: 24px 0 60px -20px rgba(0,0,0,.8);
-                transform: translate3d(-104%,0,0);
-                visibility: hidden;
-                transition: transform .32s cubic-bezier(.4,0,1,1),visibility 0s linear .32s;
-                will-change: transform;
-                touch-action: pan-y;
-                padding-top: env(safe-area-inset-top,0px);
-                padding-bottom: env(safe-area-inset-bottom,0px)
-            }
+    .popup-close:active { transform: scale(.9) }
 
-            .drawer.open {
-                transform: none;
-                visibility: visible;
-                transition: transform .5s cubic-bezier(.32,.72,0,1)
-            }
+    .popup-close:focus-visible {
+      outline: 2px solid #ffcc00;
+      outline-offset: 2px;
+    }
 
-            .drawer::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                right: 0;
-                top: 0;
-                height: 200px;
-                background: radial-gradient(80% 100% at 0 0,rgba(245,85,5,.15),transparent),radial-gradient(60% 70% at 100% 100%,rgba(245,85,5,.07),transparent);
-                pointer-events: none
-            }
+    .popup-close svg {
+      display: block;
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
 
-            .drawer::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                right: 0;
-                width: 2px;
-                background: linear-gradient(180deg,transparent,rgba(245,85,5,.55) 18%,rgba(245,85,5,.55) 82%,transparent);
-                pointer-events: none
-            }
+    .popup-title {
+      color: #ffcc00;
+      font-family: 'Acme', sans-serif;
+      font-size: clamp(21px, 6.4vw, 27px);
+      margin-bottom: 9px;
+    }
 
-            .dr-head {
-                position: relative;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 14px 16px 10px 20px
-            }
+    .popup-text {
+      margin-bottom: 22px;
+    }
 
-            .dr-logo {
-                display: inline-flex;
-                align-items: center;
-                max-width: min(230px,60vw)
-            }
+    .popup-text b {
+      color: #fff;
+      font-family: 'Amaranth', sans-serif;
+      font-size: clamp(16px, 4.8vw, 18px);
+      letter-spacing: .4px;
+      display: block;
+    }
 
-            .dr-logo img{display:none}
+    .btn-popup {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Amaranth', sans-serif;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      transition: transform .18s;
+    }
 
-            .dclose {
-                position: relative;
-                width: 42px;
-                height: 42px;
-                flex: 0 0 42px;
-                border: 0;
-                border-radius: 50%;
-                background: rgba(255,255,255,.06);
-                color: #fff;
-                cursor: pointer;
-                transition: background-color .2s ease,transform .3s cubic-bezier(.22,1,.36,1)
-            }
+    .btn-popup:active { transform: scale(.95) }
 
-            .dclose:hover {
-                background: rgba(245,85,5,.16)
-            }
+    .btn-join-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 18px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      color: #fff;
+      background: linear-gradient(180deg, #1ba7ff, #0a7fd8);
+      box-shadow: 0 5px 18px rgba(0, 150, 255, .30);
+      transition: transform .18s, filter .18s;
+    }
 
-            .dclose:active {
-                transform: rotate(90deg) scale(.92)
-            }
+    .btn-join-main:hover { filter: brightness(1.07) }
 
-            .dclose:focus-visible {
-                outline: 2px solid #f55505;
-                outline-offset: 3px
-            }
+    .btn-join-main svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      display: block;
+    }
 
-            .dclose b {
-                position: absolute;
-                left: 50%;
-                top: 50%;
-                width: 18px;
-                height: 2.5px;
-                margin: -1.25px 0 0 -9px;
-                border-radius: 3px;
-                background: currentColor;
-                transform: rotate(0) scaleX(.2);
-                transition: transform .5s cubic-bezier(.22,1,.36,1)
-            }
+    .btn-joined-main {
+      display: block;
+      width: 90%;
+      height: 42px;
+      padding: 0 14px;
+      margin: 0 auto;
+      background: transparent;
+      color: #aab0bd;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 9px;
+      transition: color .18s, border-color .18s, transform .18s;
+    }
 
-            .drawer.open .dclose b:nth-child(1) {
-                transform: rotate(45deg) scaleX(1);
-                transition-delay: .2s
-            }
+    .btn-joined-main:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .32);
+    }
 
-            .drawer.open .dclose b:nth-child(2) {
-                transform: rotate(-45deg) scaleX(1);
-                transition-delay: .26s
-            }
+    @media (max-width: 360px) {
+      .popup-box { padding: 24px 16px 16px }
+    }
 
-            .dr-search {
-                position: relative;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                margin: 6px 16px 10px;
-                padding: 0 14px;
-                height: 44px;
-                border-radius: 12px;
-                background: rgba(255,255,255,.05);
-                border: 1px solid rgba(255,255,255,.07);
-                transition: border-color .25s ease,background-color .25s ease
-            }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
 
-            .dr-search:focus-within {
-                border-color: rgba(245,85,5,.6);
-                background: rgba(245,85,5,.06);
-                box-shadow: 0 0 0 3px rgba(245,85,5,.12)
-            }
-
-            .dr-search svg {
-                width: 18px;
-                height: 18px;
-                flex: 0 0 18px;
-                fill: none;
-                stroke: #8b90a0;
-                stroke-width: 1.8;
-                stroke-linecap: round
-            }
-
-            .dr-search input {
-                flex: 1;
-                min-width: 0;
-                border: 0;
-                outline: 0;
-                background: none;
-                color: #fff;
-                font-family: inherit;
-                font-size: 16px
-            }
-
-            .dr-search input::placeholder {
-                color: #7d8190
-            }
-
-            .dr-scroll {
-                position: relative;
-                flex: 1;
-                overflow-y: auto;
-                overscroll-behavior: contain;
-                padding: 4px 10px 12px;
-                scrollbar-width: none;
-                -ms-overflow-style: none
-            }
-
-            .dr-scroll::-webkit-scrollbar {
-                display: none
-            }
-
-            .dr-item,.dr-foot {
-                opacity: 0;
-                translate: -16px 0;
-                transition: opacity .2s ease,translate .2s ease,transform .15s ease,background-color .2s,color .2s
-            }
-
-            .drawer.open .dr-item,.drawer.open .dr-foot {
-                opacity: 1;
-                translate: 0 0;
-                transition: opacity .45s ease calc(var(--i,0)*40ms + 140ms),translate .55s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*40ms + 140ms),transform .15s ease,background-color .2s,color .2s
-            }
-
-            .dr-item {
-                position: relative;
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                width: 100%;
-                min-height: 50px;
-                padding: 0 14px;
-                margin: 2px 0;
-                border: 0;
-                border-radius: 10px;
-                background: none;
-                color: #dfe1e7;
-                font-family: inherit;
-                font-size: 15px;
-                font-weight: 500;
-                text-decoration: none;
-                text-align: left;
-                cursor: pointer
-            }
-
-            .dr-item .i {
-                width: 22px;
-                height: 22px;
-                flex: 0 0 22px;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.7;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-                opacity: .85
-            }
-
-            .dr-item:hover {
-                background: rgba(245,85,5,.09)
-            }
-
-            .dr-item:hover .i {
-                stroke: #ff7a3d;
-                opacity: 1
-            }
-
-            .dr-item:active {
-                transform: scale(.98);
-                background: rgba(255,255,255,.07)
-            }
-
-            .dr-item:focus-visible {
-                outline: 2px solid #f55505;
-                outline-offset: -2px
-            }
-
-            .dr-item[aria-current="page"] {
-                color: #fff;
-                background: linear-gradient(90deg,rgba(245,85,5,.16),transparent)
-            }
-
-            .dr-item[aria-current="page"]::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 12px;
-                bottom: 12px;
-                width: 3px;
-                border-radius: 3px;
-                background: #f55505
-            }
-
-            .dr-item[aria-current="page"] .i {
-                stroke: #f55505;
-                opacity: 1
-            }
-
-            .dr-new {
-                margin-left: auto;
-                background: #2563ff;
-                color: #fff;
-                font-size: 10px;
-                font-weight: 800;
-                letter-spacing: .6px;
-                padding: 3px 8px;
-                border-radius: 99px
-            }
-
-            .chev {
-                margin-left: auto;
-                width: 18px;
-                height: 18px;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 2;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-                opacity: .7;
-                transition: transform .35s cubic-bezier(.22,1,.36,1)
-            }
-
-            .dr-acc[aria-expanded="true"] .chev {
-                transform: rotate(180deg)
-            }
-
-            .dr-sub {
-                display: grid;
-                grid-template-rows: 0fr;
-                transition: grid-template-rows .42s cubic-bezier(.4,0,.15,1)
-            }
-
-            .dr-sub.open {
-                grid-template-rows: 1fr
-            }
-
-            .dr-sub>div {
-                min-height: 0;
-                overflow: hidden;
-                margin-left: 25px;
-                padding-left: 12px;
-                border-left: 1px solid rgba(255,255,255,.08)
-            }
-
-            .dr-sub-item {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                min-height: 42px;
-                padding: 0 12px;
-                border-radius: 8px;
-                color: #b4b8c5;
-                font-size: 14px;
-                text-decoration: none;
-                transition: background-color .2s ease,color .2s ease
-            }
-
-            .dr-sub-item::before {
-                content: "";
-                width: 5px;
-                height: 5px;
-                border-radius: 50%;
-                background: #f55505;
-                opacity: .7
-            }
-
-            .dr-sub-item:hover,.dr-sub-item:active {
-                background: rgba(255,255,255,.05);
-                color: #fff
-            }
-
-            .dr-sep {
-                height: 1px;
-                margin: 10px 14px;
-                background: rgba(255,255,255,.07)
-            }
-
-            .dr-foot {
-                position: relative;
-                padding: 12px 16px 16px;
-                border-top: 1px solid rgba(255,255,255,.07);
-                background: #0b0d12
-            }
-
-            .dr-login {
-                position: relative;
-                overflow: hidden;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 8px;
-                height: 46px;
-                border-radius: 8px;
-                background: linear-gradient(180deg,#ff7a30,#f55505 58%,#e04e04);
-                color: #fff;
-                font-size: 13px;
-                font-weight: 600;
-                letter-spacing: .2px;
-                text-decoration: none;
-                box-shadow: inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px -8px rgba(245,85,5,.55);
-                transition: background-color .2s ease,transform .15s ease,box-shadow .2s ease
-            }
-
-            .dr-login::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                width: 40%;
-                background: linear-gradient(105deg,transparent,rgba(255,255,255,.32) 50%,transparent);
-                opacity: 0;
-                transform: translate3d(-160%,0,0) skewX(-20deg)
-            }
-
-            .dr-login:hover::after {
-                opacity: 1;
-                animation: mc-shimmer 1.1s ease forwards
-            }
-
-            .dr-login:hover {
-                background: linear-gradient(180deg,#ff8a45,#ff6a22 58%,#f55505);
-                box-shadow: inset 0 1px 0 rgba(255,255,255,.32),0 10px 24px -8px rgba(245,85,5,.7)
-            }
-
-            .dr-login:active {
-                background: #c24405;
-                transform: scale(.98)
-            }
-
-            .dr-login:focus-visible {
-                outline: 2px solid #fff;
-                outline-offset: -2px
-            }
-
-            .dr-legal {
-                display: flex;
-                justify-content: center;
-                gap: 16px;
-                margin: 12px 0 0;
-                font-size: 11px;
-                color: #7d8190
-            }
-
-            .dr-legal a {
-                color: inherit;
-                text-decoration: none
-            }
-
-            .dr-legal a:hover {
-                color: #fff
-            }
-/* CRICZONE green drawer accent overrides */
-.drawer::after{background:linear-gradient(180deg,transparent,rgba(88,235,65,.55) 18%,rgba(88,235,65,.55) 82%,transparent)}
-.dr-item:hover{background:rgba(88,235,65,.09)}
-.dr-item:hover .i,.dr-item[aria-current="page"] .i{stroke:#59e645}
-.dr-item[aria-current="page"]::before{background:#59e645}
-.dr-sub-item::before{background:#59e645}
-.dr-login{background:linear-gradient(180deg,#8df66e,#45d632 58%,#28ad2c);color:#061006;box-shadow:0 8px 20px -8px rgba(75,220,55,.4)}
-.dr-login:hover{background:linear-gradient(180deg,#a3ff85,#57e644 58%,#35bd37)}
-.drawer{width:min(354px,88vw)!important;max-width:354px!important;z-index:1200!important}
-.scrim{z-index:1190!important}
-.dr-item{white-space:nowrap}
-.dr-item>span{flex:1;min-width:0;white-space:nowrap}
-.dr-item .chev{width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;flex:0 0 18px!important;display:block!important}
-
-
-/* Match the proven Cricket/Willow player layout and Shaka controls. */
-.player-stage.shell{position:relative;aspect-ratio:16/9;width:100%;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 68px rgba(0,0,0,.6);touch-action:manipulation}
-.player-stage.shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.player-stage .ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:18px;background:#0a0a0a;pointer-events:none}
-.player-stage .ov[hidden]{display:none!important}
-.player-stage .ov .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(10,173,43,.22);border-top-color:#0AAD2B;animation:playerSpin .8s linear infinite}
-.player-stage .ov p{margin:0;color:#9babb8;font-size:.75rem;font-weight:600;letter-spacing:.02em}
-.player-stage .ov.error .spin{display:none}.player-stage .ov.error p{color:#ff9aaa;max-width:420px;line-height:1.6}
-@keyframes playerSpin{to{transform:rotate(360deg)}}
-.player-match-info{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:linear-gradient(155deg,rgba(14,24,34,.98),#0a1118)}
-.player-match-info strong{font-size:clamp(.9rem,2.4vw,1.1rem);font-weight:700}.player-match-info span{margin-left:auto;font-size:.68rem;color:#9babb8}
-.channel-section{margin-top:20px}.channel-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.channel-heading h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.025em}.channel-heading span{font-size:.7rem;color:#9babb8}
-.channel-cards{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.channel-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:92px;padding:10px 8px;border:1px solid #232936;border-radius:12px;background:linear-gradient(160deg,#111621,#0f141c);cursor:pointer;color:#fff;font-weight:600;font-size:.7rem;text-align:center;transition:all .2s}
-.channel-card .channel-code{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:650;color:#fff;background:#1e222f;border:1.5px solid #374151}
-.channel-card small{display:block;margin-top:3px;color:#91a4b5;font-size:.53rem;letter-spacing:.025em;font-weight:500}
-.channel-card.active{border-color:#0AAD2B;box-shadow:inset 0 0 0 1px #0AAD2B,0 0 18px rgba(10,173,43,.14)}.channel-card.active .channel-code{border-color:#0AAD2B;color:#0AAD2B}
-.channel-card:hover{border-color:rgba(10,173,43,.48)}
-@media(min-width:500px){.channel-cards{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
-@media(max-width:620px){.player-stage.shell{aspect-ratio:16/9}.player-match-info{align-items:flex-start;flex-wrap:wrap}.player-match-info span{margin-left:0;width:100%}}
-
-</style>
+.filters.liquid { position: relative; }
+.filters-liquid {
+  position: absolute; top: 0; left: 0;
+  display: block; z-index: 0; pointer-events: none;
+}
+.filters.liquid .filter { position: relative; z-index: 1; }
+.filters.liquid .filter[aria-pressed="true"] {
+  background: transparent; border-color: transparent;
+}</style>
 </head>
-<body>
-<header id="app-header">
-            <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
-                <i></i>
-                <i></i>
-                <i></i>
-            </button>
-            <a href="/cricxzone/" class="logo" aria-label="CRICZONE home">
-                <img class="cz-logo-img" src="https://i.imgur.com/7ludRv4.png" alt="CRICZONE" width="180" height="36">
-            </a>
-            <a class="profile-btn" href="/cricxzone/" aria-label="Go To Home Page" title="Home">
-                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m3 11 9-7 9 7"></path>
-                    <path d="M5 10v10h14V10"></path>
-                    <path d="M9 20v-6h6v6"></path>
-                </svg>
-            </a>
-        </header>
-        <!-- Slide Menu (drawer) — same as the CRICZONE landing page -->
-        <div class="scrim" id="scrim"></div>
-        <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Main menu" inert>
-            <div class="dr-head">
-                <a class="dr-logo" href="/cricxzone/" aria-label="CRICZONE home">
-                    <img class="cz-logo-img" src="https://i.imgur.com/7ludRv4.png" alt="CRICZONE" width="180" height="36">
-                </a>
-                <button class="dclose" id="dclose" type="button" aria-label="Close menu">
-                    <b></b>
-                    <b></b>
-                </button>
-            </div>
-            <label class="dr-search">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="11" cy="11" r="6.5"/>
-                    <path d="m16 16 4.5 4.5"/>
-                </svg>
-                <input type="search" id="drSearch" placeholder="Search matches &amp; sports" autocomplete="off" enterkeyhint="search" aria-label="Search">
-            </label>
-            <div class="dr-scroll">
-                <nav class="dr-nav" id="drNav" aria-label="Sections">
-                    <a class="dr-item" style="--i:0" href="/cricxzone/">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
-                        </svg>
-                        <span>Home</span>
-                    </a>
-                    <a class="dr-item" style="--i:1" href="/cricxzone/watch/football/">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="m12 8 3.5 2.5-1.3 4.1H9.8L8.5 10.5z"/>
-                            <path d="M12 3v5M15.5 10.5 20 9M14.2 14.6l2.6 3.7M9.8 14.6l-2.6 3.7M8.5 10.5 4 9"/>
-                        </svg>
-                        <span>Football 24×7</span>
-                    </a>
-                    <a class="dr-item" style="--i:2" href="/cricxzone/watch/cricket/">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="m14 4 6 6-9.5 9.5a2 2 0 0 1-2.8 0l-3.2-3.2a2 2 0 0 1 0-2.8z"/>
-                            <path d="m5 19-2 2"/>
-                        </svg>
-                        <span>Cricket 24×7</span>
-                    </a>
-                    <a class="dr-item" style="--i:3" href="/cricxzone/watch/willow/" aria-current="page">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-                            <path d="M7.7 7.7a6 6 0 0 0 0 8.6M16.3 7.7a6 6 0 0 1 0 8.6M4.8 4.8a10 10 0 0 0 0 14.4M19.2 4.8a10 10 0 0 1 0 14.4"/>
-                        </svg>
-                        <span>Willow Cricbuzz</span>
-                    </a>
-                    <a class="dr-item" style="--i:4" href="/cricxzone/watch/fancode/">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3.5" y="6.5" width="17" height="12.5" rx="2"/>
-                            <path d="m8 3 4 3.5L16 3"/>
-                        </svg>
-                        <span>FanCode</span>
-                    </a>
-                    <button class="dr-item dr-acc" style="--i:5" type="button" aria-expanded="false" aria-controls="drSub">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/>
-                            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/>
-                            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/>
-                            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>
-                        </svg>
-                        <span>All Sports</span>
-                        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="m6 9 6 6 6-6"/>
-                        </svg>
-                    </button>
-                    <div class="dr-sub" id="drSub">
-                        <div>
-                            <a class="dr-sub-item" href="/cricxzone/watch/wwsports/">World Sports</a>
-                            <a class="dr-sub-item" href="/cricxzone/watch/sliv/">Sony LIV Events</a>
-                        </div>
-                    </div>
-                    <div class="dr-sep"></div>
-                    <a class="dr-item" style="--i:6" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 12V4h8l10 10-8 8z"/>
-                            <circle cx="7.5" cy="8.5" r="1.3"/>
-                        </svg>
-                        <span>Offers</span>
-                        <span class="dr-new">NEW</span>
-                    </a>
-                    <a class="dr-item" style="--i:7" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer">
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>
-                        </svg>
-                        <span>Help &amp; Support</span>
-                    </a>
-                </nav>
-            </div>
-            <div class="dr-foot" style="--i:9">
-                <a class="dr-login" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer">Join Telegram</a>
-                <p class="dr-legal">
-                    Terms
-                    Privacy
-                    Disclaimer
-                </p>
-            </div>
-        </aside>
-        <main>
-<section class="page-head"><div><div class="eyebrow">CRICZONE • LIVE & UPCOMING</div><h1>World Sports</h1><p>Explore live and upcoming events from around the world.</p></div><span class="feed-status" id="feedStatus">Connecting…</span></section>
-<div class="toolbar">
-<label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search teams, events or sports…" autocomplete="off"></label>
-<button class="filter active" data-filter="all">All Events</button><button class="filter" data-filter="live">● Live</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="ended">Finished</button>
-</div>
-<section class="inline-player" id="playerModal" aria-hidden="true" hidden>
- <div class="inline-player-top">
-  <button id="playerClose" type="button" aria-label="Back to all matches">← All matches</button>
-  <span class="player-live-tag">● LIVE PLAYER</span>
- </div>
- <div class="shell player-stage" id="playerStage" data-shaka-player-container>
-  <video id="eventVideo" playsinline webkit-playsinline preload="none" autoplay muted x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
-  <iframe id="eventFrame" title="World Sports stream" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
-  <div class="ov" id="playerOverlay"><span class="spin" aria-hidden="true"></span><p id="playerNote" role="status" aria-live="polite">Loading Stream…</p></div>
- </div>
- <div class="player-match-info"><strong id="playerTitle">World Sports</strong><span id="playerMeta">Live event</span></div>
- <div class="channel-section" id="channelBar">
-  <div class="channel-heading"><h2>Live Channels</h2><span id="channelCount">0 channels</span></div>
-  <div class="channel-cards" id="channelCards"></div>
- </div>
-</section>
-<section class="event-grid" id="eventGrid" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
-</main>
-
-
-
+<body><div id="root"></div>
 <script>
-(function(){
-'use strict';
-var API='https://sonujson-v6.pages.dev/Data/events/allinone.json';
-var STREAM_PROXY='https://stream-through-spark.lovable.app/api/proxy?u=';
-var SHAKA_VERSION='5.3.5';
-var SHAKA_DIST='https://cdn.jsdelivr.net/npm/shaka-player@'+SHAKA_VERSION+'/dist';
-var MAX_LIVE_MS=43200000;
-var grid=document.getElementById('eventGrid'),statusEl=document.getElementById('feedStatus'),search=document.getElementById('searchInput');
-var all=[],filter='all',activeMatch=null,activeIndex=0,player=null,overlay=null,shakaReady=null,playToken=0,refreshTimer=null;
-var playRouteIndex=0;
-var modal=document.getElementById('playerModal'),video=document.getElementById('eventVideo'),frame=document.getElementById('eventFrame'),stage=document.getElementById('playerStage'),overlayMessage=document.getElementById('playerOverlay'),note=document.getElementById('playerNote'),channelBar=document.getElementById('channelBar'),channelCards=document.getElementById('channelCards');
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function clean(v){return v==null?'':String(v).trim();}
-function first(obj,keys){for(var i=0;i<keys.length;i++){var v=obj&&obj[keys[i]];if(v!==undefined&&v!==null&&clean(v)!=='')return v;}return '';}
-function parseTime(value,zone){if(!value)return null;var s=clean(value);if(!/[zZ]|[+-]\d\d:\d\d$/.test(s))s+=zone||'+05:30';var n=Date.parse(s);return Number.isFinite(n)?n:null;}
-function normKey(v){var h=clean(v).replace(/^0x/i,'').replace(/[^0-9a-f]/gi,'').toLowerCase();return h.length===32?h:'';}
-function normalizeStream(input,index){
- var raw=typeof input==='string'?{link:input}:input&&typeof input==='object'?input:null;if(!raw)return null;
- var url=clean(first(raw,['pub_url','pubUrl','streamUrl','stream_url','link','url','src','stream','mpd','m3u8']));if(!url)return null;
- var embedded='';if(url.indexOf('|')!==-1){var p=url.split('|');url=clean(p.shift());embedded=p.join('|');}
- if(!/^https?:\/\//i.test(url))return null;
- var type=clean(raw.type).toLowerCase(),isDash=type==='7'||type==='mpd'||type==='dash'||/\.mpd(?:$|[?#])/i.test(url);
- var keysObj=raw.keys&&typeof raw.keys==='object'?raw.keys:{};
- var api=clean(raw.api)||(typeof raw.keys==='string'?clean(raw.keys):'')||(embedded.indexOf(':')!==-1?embedded:'');
- var pair=api.split(':'),kid=normKey(pair[0]),key=normKey(pair[1]);
- if(!kid||!key){kid=normKey(first(raw,['kid','keyId'])||first(keysObj,['kid','keyId']));key=normKey(first(raw,['key','clearKey'])||first(keysObj,['key','clearKey']));}
- if((!kid||!key)&&typeof raw.key==='string'&&raw.key.indexOf(':')!==-1){var kp=raw.key.split(':');kid=normKey(kp[0]);key=normKey(kp[1]);}
- if(!kid||!key){kid='';key='';}
- var headers={};if(raw.headers&&typeof raw.headers==='object')Object.keys(raw.headers).forEach(function(k){headers[k]=clean(raw.headers[k]);});
- var referer=clean(first(raw,['referer','referrer']));if(referer)headers.Referer=referer;
- return {id:clean(raw.id)||String(index+1),title:clean(first(raw,['title','name']))||'Channel '+(index+1),kind:isDash?'DASH':'HLS',url:url,kid:kid,key:key,headers:Object.keys(headers).length?headers:null};
-}
-function normalizeMatch(raw){
- if(!raw||typeof raw!=='object')return null;
- var ev=raw.event&&typeof raw.event==='object'?raw.event:{};
- var id=clean(first(raw,['id','matchId','match_id','slug','eventId','event_id'])||first(ev,['id','matchId','match_id','slug','eventId','event_id']));if(!id)return null;
- var streams=[];
- ['streams','dashStreams','sources','links','channels','streamSources'].forEach(function(k){if(Array.isArray(raw[k]))raw[k].forEach(function(x){var s=normalizeStream(x,streams.length);if(s)streams.push(s);});});
- if(Array.isArray(ev.streams))ev.streams.forEach(function(x){var s=normalizeStream(x,streams.length);if(s)streams.push(s);});
- ['stream','source','pub_url','pubUrl','streamUrl','stream_url','url','mpd','m3u8'].forEach(function(k){if(raw[k]){var s=normalizeStream(raw[k],streams.length);if(s&&!streams.some(function(x){return x.url===s.url;}))streams.push(s);}});
- if(ev&&typeof ev==='object')['stream','source','pub_url','pubUrl','streamUrl','stream_url','url','mpd','m3u8'].forEach(function(k){if(ev[k]){var s=normalizeStream(ev[k],streams.length);if(s&&!streams.some(function(x){return x.url===s.url;}))streams.push(s);}});
- var teamA=clean(first(ev,['teamA','homeTeam','team1'])||first(raw,['teamA','homeTeam','team1']));
- var teamB=clean(first(ev,['teamB','awayTeam','team2'])||first(raw,['teamB','awayTeam','team2']));
- var title=clean(first(raw,['title','name','match_name','event_name']))||clean(first(ev,['title','name']))||(teamA&&teamB?teamA+' vs '+teamB:'World Sports Event');
- var start=parseTime(first(ev,['startTimeIST','start_time_ist']),'+05:30')||parseTime(first(ev,['startTimeUTC','start_time_utc']), 'Z')||parseTime(first(raw,['startTimeIST','start_time_ist']),'+05:30')||parseTime(first(raw,['startTimeUTC','start_time_utc']),'Z')||parseTime(first(raw,['date','startTime','start_time','time']),'+05:30');
- var end=parseTime(first(ev,['endTimeIST','end_time_ist']),'+05:30')||parseTime(first(ev,['endTimeUTC','end_time_utc']),'Z')||parseTime(first(raw,['endTimeIST','end_time_ist']),'+05:30')||parseTime(first(raw,['endTimeUTC','end_time_utc']),'Z');
- return {id:id,title:title,teamA:teamA,teamB:teamB,league:clean(first(ev,['name','type','league','category'])||first(raw,['league','sport','category','tournament']))||'World Sports',poster:clean(first(raw,['poster','posterUrl','poster_url','thumbnail','thumbnailUrl','thumbnail_url','thumb','image','imageUrl','image_url','banner','bannerUrl','banner_url','cover','cover_image'])||first(ev,['poster','posterUrl','poster_url','thumbnail','thumbnailUrl','thumbnail_url','thumb','image','imageUrl','image_url','banner','bannerUrl','logo'])),logoA:clean(first(ev,['teamAFlag','teamALogo'])),logoB:clean(first(ev,['teamBFlag','teamBLogo'])),start:start,end:end,feedStatus:clean(first(raw,['status'])||first(ev,['status'])).toLowerCase(),streams:streams};
-}
-function parseSchedule(payload){
- var list=Array.isArray(payload)?payload:payload&&Array.isArray(payload.events)?payload.events:payload&&Array.isArray(payload.matches)?payload.matches:payload&&Array.isArray(payload.data)?payload.data:[];
- return list.map(normalizeMatch).filter(Boolean);
-}
-function getStatus(m,now){
- if(/end|finish|complete|result/.test(m.feedStatus))return 'ended';
- if(m.end&&now>=m.end)return 'ended';
- if(m.start&&now>=m.start)return !m.end&&now-m.start>MAX_LIVE_MS?'ended':'live';
- if(/live|progress/.test(m.feedStatus))return 'live';
- return 'upcoming';
-}
-function fmtTime(ms){if(!ms)return '';try{return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(ms))+' IST';}catch(e){return new Date(ms).toLocaleString();}}
-function streamKey(s){return s?[s.url,s.kind,s.kid,s.key].join('|'):'';}
-function render(){
- var q=search.value.trim().toLowerCase(),now=Date.now();
- var rows=all.map(function(m){m.status=getStatus(m,now);return m;}).filter(function(m){
-  var ok=filter==='all'||m.status===filter,txt=(m.title+' '+m.league+' '+m.teamA+' '+m.teamB).toLowerCase();return ok&&(!q||txt.indexOf(q)>-1);
- });
- if(!rows.length){grid.innerHTML='<div class="empty"><strong>No events found</strong>Try another filter or check back soon.</div>';return;}
- grid.innerHTML=rows.map(function(m){
-  var i=all.indexOf(m),status=m.status,canWatch=m.streams.length>0;
-  var action=canWatch?'<button class="watch" type="button" data-play-index="'+i+'">▶ WATCH NOW</button>':status==='upcoming'?'<span class="watch disabled">UPCOMING</span>':status==='ended'?'<span class="watch disabled">FINISHED</span>':'<span class="watch disabled">STREAM UNAVAILABLE</span>';
-  return '<article class="event-card"><div class="poster">'+(m.poster?'<div class="poster-fallback"><span>CRICZONE • WORLD SPORTS</span><b>'+esc(m.title)+'</b></div><img src="'+esc(m.poster)+'" alt="'+esc(m.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="poster-fallback"><span>CRICZONE • WORLD SPORTS</span><b>'+esc(m.title)+'</b></div>')+'<span class="status '+status+'">'+(status==='live'?'● LIVE':status==='ended'?'FINISHED':'UPCOMING')+'</span></div><div class="card-body"><div class="league">'+esc(m.league)+'</div><div class="event-title">'+esc(m.title)+'</div><div class="meta">'+esc(fmtTime(m.start)||'')+(m.streams.length?' · '+m.streams.length+' channel'+(m.streams.length>1?'s':''):'')+'</div><div class="card-actions">'+action+'</div></div></article>';
- }).join('');
-}
-function loadScript(src){return new Promise(function(resolve,reject){var old=document.querySelector('script[src="'+src+'"]');if(old){if(window.shaka)return resolve();old.addEventListener('load',resolve,{once:true});old.addEventListener('error',reject,{once:true});return;}var s=document.createElement('script');s.src=src;s.async=true;s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});}
-function ensureShaka(){
- if(shakaReady)return shakaReady;
- shakaReady=(async function(){
-  var css=SHAKA_DIST+'/controls.css';if(!document.querySelector('link[href="'+css+'"]')){var l=document.createElement('link');l.rel='stylesheet';l.href=css;document.head.appendChild(l);}
-  await loadScript('https://cdn.jsdelivr.net/npm/mux.js@7.1.0/dist/mux.min.js');
-  await loadScript(SHAKA_DIST+'/shaka-player.ui.min.js');
-  if(!window.shaka)throw Error('Shaka Player failed to load');
-  shaka.polyfill.installAll();
-  if(!shaka.Player.isBrowserSupported())throw Error('This browser does not support Shaka Player');
-  await new Promise(function(resolve){var tries=0;(function waitForStage(){if(stage.clientWidth>0||tries++>40)return resolve();requestAnimationFrame(waitForStage);})();});
-  player=new shaka.Player();
-  await player.attach(video);
-  player.addEventListener('error',function(e){var d=e.detail||{};if(d.severity===2){console.error('[World Sports Shaka fatal]',d);if(activeMatch&&playRouteIndex+1<routes(activeMatch.streams[activeIndex]).length){var next=playRouteIndex+1;setTimeout(function(){if(activeMatch)playStream(activeIndex,next);},0);}else if(activeMatch){note.textContent='Playback error '+(d.code||'')+'. Try another channel.';overlayMessage.hidden=false;overlayMessage.classList.add('error');}}});
-  player.getNetworkingEngine().registerRequestFilter(function(type,request){
-   var scope=window.__czHeaderScope;
-   if(scope&&request.uris&&request.uris[0]&&request.uris[0].indexOf(scope.origin)===0)Object.assign(request.headers,scope.headers);
-  });
-  overlay=new shaka.ui.Overlay(player,stage,video);
-  overlay.configure({controlPanelElements:['play_pause','mute','volume','time_and_duration','spacer','quality','picture_in_picture','fullscreen'],seekBarColors:{base:'#000000',buffered:'#F52545',played:'#0AAD2B'},volumeBarColors:{base:'#000000',level:'#0AAD2B'},playbackRateBarColors:{base:'#000000',level:'#0AAD2B'}});
-  return player;
- })();
- shakaReady.catch(function(){shakaReady=null;});return shakaReady;
-}
-function routes(s){var a=[{proxy:false,swap:false}];if(s.kid)a.push({proxy:false,swap:true});a.push({proxy:true,swap:false});if(s.kid)a.push({proxy:true,swap:true});return a;}
-async function playStream(index,startAttempt){
- if(!activeMatch||!activeMatch.streams[index])return;
- activeIndex=index;var s=activeMatch.streams[index],token=++playToken;playRouteIndex=Number.isInteger(startAttempt)?startAttempt:0;
- note.textContent='Loading Stream…';overlayMessage.hidden=false;overlayMessage.classList.remove('error');video.hidden=false;video.muted=true;frame.hidden=true;frame.src='about:blank';
- try{
-  var p=await ensureShaka();if(token!==playToken)return;
-  channelBar.hidden=activeMatch.streams.length<2;
-  if(channelCards)channelCards.querySelectorAll('.channel-card').forEach(function(b,i){b.classList.toggle('active',i===index);});
-  var attempts=routes(s);
-  for(var n=playRouteIndex;n<attempts.length;n++){
-   if(token!==playToken)return;
-   var route=attempts[n];playRouteIndex=n;var url=route.proxy?STREAM_PROXY+((/[&#]/.test(s.url))?encodeURIComponent(s.url):s.url):s.url;
-   try{
-    var origin='';try{origin=new URL(url).origin;}catch(e){}
-    window.__czHeaderScope=s.headers&&origin?{origin:origin,headers:s.headers}:null;
-    await p.unload();p.resetConfiguration();
-    var kid=route.swap?s.key:s.kid,key=route.swap?s.kid:s.key;
-    var retry={maxAttempts:2,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:20000};
-    var drmConfig={servers:{}};if(kid&&key)drmConfig.clearKeys={[kid]:key};p.configure({drm:drmConfig,manifest:{defaultPresentationDelay:4,ignoreTextStreamFailures:true,dash:{ignoreMinBufferTime:true},retryParameters:retry},streaming:{bufferingGoal:10,rebufferingGoal:2,bufferBehind:20,ignoreTextStreamFailures:true,retryParameters:retry},abr:{enabled:true}});
-    var mime=/\.mpd(?:[?#]|$)/i.test(s.url)?'application/dash+xml':/\.m3u8(?:[?#]|$)/i.test(s.url)?'application/x-mpegURL':null;
-    await p.load(url,null,mime);if(token!==playToken)return;
-    overlayMessage.hidden=true;var playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(function(err){console.warn('[World Sports autoplay]',err);});return;
-   }catch(err){if(token!==playToken)return;console.warn('[World Sports playback]',err);}
-  }
-  if(token===playToken){
-   if(s.kind==='HLS'&&video.canPlayType('application/vnd.apple.mpegurl')){
-    var nativeUrl=STREAM_PROXY+encodeURIComponent(s.url);
-    video.src=nativeUrl;video.load();
-    try{await video.play();overlayMessage.hidden=true;return;}catch(nativeErr){console.warn('[World Sports native HLS]',nativeErr);}
-   }
-   note.textContent='This channel could not be played. Please try another channel.';overlayMessage.hidden=false;overlayMessage.classList.add('error');
-  }
- }catch(err){if(token===playToken){note.textContent='Player could not start: '+(err&&err.message?err.message:'unknown error');overlayMessage.hidden=false;overlayMessage.classList.add('error');}}
-}
-function openPlayer(m,index){
- activeMatch=m;activeIndex=Math.max(0,Math.min(index||0,m.streams.length-1));
- modal.hidden=false;modal.classList.add('open');modal.setAttribute('aria-hidden','false');grid.hidden=true;document.querySelector('.toolbar').hidden=true;document.querySelector('.page-head').hidden=true;
- document.getElementById('playerTitle').textContent=m.title;document.getElementById('playerMeta').textContent=m.streams.length+' channels · '+(m.league||'World Sports');
- channelBar.hidden=!m.streams.length;document.getElementById('channelCount').textContent=m.streams.length+' channels';
- channelCards.innerHTML=m.streams.map(function(s,i){var code=s.title.split(/\s+/).map(function(x){return x[0];}).join('').slice(0,3).toUpperCase();return '<button type="button" class="channel-card'+(i===activeIndex?' active':'')+'" data-channel-index="'+i+'"><span class="channel-code">'+esc(code)+'</span><span>'+esc(s.title)+'</span><small>'+s.kind+(s.kid?' · DRM':'')+'</small></button>';}).join('');
- modal.scrollIntoView({behavior:'smooth',block:'start'});
- if(!m.streams.length){note.textContent='No direct stream is available in this event feed.';return;}
- var u=new URL(location.href);u.searchParams.set('id',m.id);u.searchParams.set('src',String(activeIndex));history.replaceState(null,'',u.pathname+u.search);
- playStream(activeIndex);
-}
-async function closePlayer(){
- ++playToken;try{if(player)await player.unload();}catch(e){}
- try{if(overlay)await overlay.destroy();}catch(e){}overlay=null;
- try{if(player)await player.destroy();}catch(e){}player=null;shakaReady=null;window.__czHeaderScope=null;
- video.pause();video.removeAttribute('src');video.load();frame.src='about:blank';overlayMessage.hidden=false;overlayMessage.classList.remove('error');
- modal.classList.remove('open');modal.hidden=true;modal.setAttribute('aria-hidden','true');grid.hidden=false;document.querySelector('.toolbar').hidden=false;document.querySelector('.page-head').hidden=false;
- var u=new URL(location.href);u.searchParams.delete('id');u.searchParams.delete('src');history.replaceState(null,'',u.pathname+u.search);activeMatch=null;
-}
-function load(){
- statusEl.textContent='Updating…';
- fetch(API+'?_ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(data){
-  var next=parseSchedule(data);if(next.length){all=next;statusEl.textContent=all.length+' events · Updated now';render();}
-  else if(!all.length){statusEl.textContent='No events';grid.innerHTML='<div class="empty"><strong>No events available</strong>The feed returned no events.</div>';}
-  else statusEl.textContent=all.length+' events · Feed unchanged';
-  if(activeMatch){var fresh=all.find(function(x){return x.id===activeMatch.id;});if(fresh)activeMatch=fresh;}
- }).catch(function(err){console.error('[CRICZONE World Sports]',err);statusEl.textContent='Feed unavailable';if(!all.length)grid.innerHTML='<div class="error"><strong>Could not load events</strong>Please refresh the page in a moment.</div>';});
-}
-document.querySelectorAll('[data-filter]').forEach(function(btn){btn.addEventListener('click',function(){filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(function(b){b.classList.toggle('active',b===btn);});render();});});
-search.addEventListener('input',render);
-(function(){
- const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),hamburger=document.getElementById('hamburger'),close=document.getElementById('dclose'),menuSearch=document.getElementById('drSearch');
- if(!drawer||!scrim||!hamburger||!close)return;
- let opened=false,lastFocus=null;
- function openDrawer(){if(opened)return;opened=true;lastFocus=document.activeElement;drawer.inert=false;drawer.setAttribute('aria-hidden','false');hamburger.setAttribute('aria-expanded','true');drawer.classList.add('open');scrim.classList.add('open');hamburger.classList.add('active');document.documentElement.classList.add('lock');setTimeout(()=>close.focus({preventScroll:true}),60);}
- function closeDrawer(){if(!opened)return;opened=false;drawer.classList.remove('open');scrim.classList.remove('open');hamburger.classList.remove('active');drawer.inert=true;drawer.setAttribute('aria-hidden','true');hamburger.setAttribute('aria-expanded','false');document.documentElement.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}
- hamburger.addEventListener('click',e=>{e.stopPropagation();opened?closeDrawer():openDrawer();});close.addEventListener('click',closeDrawer);scrim.addEventListener('click',closeDrawer);
- drawer.addEventListener('click',e=>{const acc=e.target.closest('.dr-acc');if(acc){const expanded=acc.getAttribute('aria-expanded')!=='true';acc.setAttribute('aria-expanded',String(expanded));const sub=document.getElementById('drSub');if(sub)sub.classList.toggle('open',expanded);return;}if(e.target.closest('a'))closeDrawer();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();if(e.key==='Tab'&&opened){const f=[...drawer.querySelectorAll('a[href],button,input')].filter(x=>x.offsetParent!==null);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}}});
- if(menuSearch)menuSearch.addEventListener('input',()=>{const q=menuSearch.value.trim().toLowerCase();drawer.querySelectorAll('.dr-item,.dr-sub-item').forEach(x=>x.style.display=(!q||x.textContent.toLowerCase().includes(q))?'':'none');const sub=document.getElementById('drSub'),sep=drawer.querySelector('.dr-sep');if(sub)sub.style.display=q?'none':'';if(sep)sep.style.display=q?'none':'';});
-})();
-grid.addEventListener('click',function(e){var b=e.target.closest('[data-play-index]');if(!b)return;var m=all[Number(b.getAttribute('data-play-index'))];if(m)openPlayer(m,0);});
-if(channelCards)channelCards.addEventListener('click',function(e){var b=e.target.closest('[data-channel-index]');if(b)playStream(Number(b.getAttribute('data-channel-index'))||0);});
-var playerClose=document.getElementById('playerClose');if(playerClose)playerClose.addEventListener('click',closePlayer);
+(() => {
+  "use strict";
 
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal&&modal.classList.contains('open'))closePlayer();});
-var params=new URLSearchParams(location.search),wanted=params.get('id'),wantedSrc=Math.max(0,Number(params.get('src'))||0);
-load();
-var initialTimer=setInterval(function(){if(all.length&&wanted){clearInterval(initialTimer);var m=all.find(function(x){return String(x.id)===wanted;});if(m){openPlayer(m,wantedSrc);wanted='';}}},250);
-setTimeout(function(){clearInterval(initialTimer);},15000);
-refreshTimer=setInterval(function(){if(!document.hidden)load();},60000);
+  const SCHEDULE_URL = "https://sonujson-v6.pages.dev/Data/events/allinone.json";
+  const STREAM_PROXY = "https://stream-sprout-proxy.lovable.app/api/proxy?u=";
+  const WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VaeylYYBPzjVNomWuZ0T";
+  const MAX_LIVE_MS = 43200000;
+  const REFRESH_MS = 60000;
+  const TIME_ZONE = "Asia/Kolkata";
+
+  const SHAKA_VERSION = "4.16.57";
+  const SHAKA_DIST = "https://cdn.jsdelivr.net/npm/shaka-player@" + SHAKA_VERSION + "/dist";
+  const MUX_JS = "https://cdn.jsdelivr.net/npm/mux.js@7.1.0/dist/mux.min.js";
+
+  const FILTERS = [
+    { id: "all", label: "All" },
+    { id: "live", label: "Live" },
+    { id: "upcoming", label: "Upcoming" }
+  ];
+
+  const DISCLAIMER_LINES = [
+    "CnpTV Live does not host, upload or store any video.",
+    "We only list links that are already public on the internet, so they are easier to find in one place.",
+    "All content belongs to its respective owners. We mean no harm to anyone's work.",
+    "Streams come from outside servers. They can stop, change or be unavailable at any time.",
+    "If you own something listed here and want it removed, message us and we will take it down quickly."
+  ];
+
+  function clean(value) {
+    return value == null ? "" : String(value).trim();
+  }
+
+  function firstDefined(object, keys) {
+    for (const key of keys) {
+      if (object[key] != null) return object[key];
+    }
+    return undefined;
+  }
+
+  function defined(value, fallback) {
+    return value != null ? value : fallback;
+  }
+
+  const ACRONYMS = /\b(icc|ipl|odi|t20|t10|u19|psl|bbl|wbbl|cpl|lpl|ilt|sa20|usa|uae|ind|aus|nz|eng|pak|sl|ban|wi|afg|hd|fhd|sd|aq|alt|in)\b/gi;
+
+  function titleCase(value) {
+    if (!value) return value || "";
+    const hasLower = /[a-z]/.test(value);
+    const base = hasLower ? value : value.toLowerCase();
+    const spaced = base.replace(/(^|[\s/·(–—-])([a-z])/g, (match, prefix, letter) => prefix + letter.toUpperCase());
+    return hasLower ? spaced : spaced.replace(ACRONYMS, (match) => match.toUpperCase());
+  }
+
+  function initials(name) {
+    return clean(name)
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((word) => word[0] || "")
+      .join("")
+      .toUpperCase() || "?";
+  }
+
+  function normalizeKeyId(value) {
+    const key = clean(value).replace(/[^0-9a-f]/gi, "").toLowerCase();
+    return key.length === 32 ? key : "";
+  }
+
+  function safeUrl(value) {
+    const raw = clean(value);
+    if (!raw) return "";
+    try {
+      const url = new URL(raw);
+      return /^https?:$/.test(url.protocol) ? url.href : "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  const dayFormatter = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });
+
+  function parseScheduleTime(value, suffix) {
+    let raw = clean(value).replace(/\s*IST$/i, "").replace(" ", "T");
+    if (!raw) return null;
+    const hasZone = /Z$|[+-]\d\d:?\d\d$/i.test(raw);
+    const ms = Date.parse(hasZone ? raw : raw + suffix);
+    return Number.isNaN(ms) ? null : ms;
+  }
+
+  function dayKey(timestamp) {
+    return dayFormatter.format(timestamp);
+  }
+
+  function clockLabel(timestamp) {
+    if (!timestamp) return "TBC";
+    return new Date(timestamp)
+      .toLocaleTimeString("en-IN", { timeZone: TIME_ZONE, hour: "numeric", minute: "2-digit", hour12: true })
+      .toUpperCase();
+  }
+
+  function dateLabel(timestamp, now) {
+    if (!timestamp) return "Date to be confirmed";
+    if (dayKey(timestamp) === dayKey(now)) return "Today";
+    if (dayKey(timestamp) === dayKey(now + 86400000)) return "Tomorrow";
+    return new Date(timestamp).toLocaleDateString("en-IN", {
+      timeZone: TIME_ZONE, weekday: "short", day: "numeric", month: "short"
+    });
+  }
+
+  function durationLabel(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const days = Math.floor(total / 86400);
+    const hours = Math.floor((total % 86400) / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    if (days) return days + "d " + hours + "h";
+    if (hours) return hours + "h " + String(minutes).padStart(2, "0") + "m";
+    return minutes + "m " + String(total % 60).padStart(2, "0") + "s";
+  }
+
+  function normalizeStream(input, index) {
+    const raw = typeof input === "string" ? { link: input } : (input && typeof input === "object" ? input : null);
+    if (!raw) return null;
+
+    let url = clean(firstDefined(raw, ["link", "url", "src", "mpd", "m3u8"]));
+    if (!url) return null;
+
+    let embeddedKeys = "";
+    if (url.indexOf("|") !== -1) {
+      const parts = url.split("|");
+      url = clean(parts[0]);
+      embeddedKeys = parts.slice(1).join("|");
+    }
+    if (!url) return null;
+
+    const type = clean(raw.type).toLowerCase();
+    const isDash = type === "7" || type === "mpd" || type === "dash" || /\.mpd/i.test(url);
+
+    const api = clean(raw.api) || clean(raw.keys) || (embeddedKeys.indexOf(":") !== -1 ? embeddedKeys : "");
+    let kid = "";
+    let key = "";
+    if (api.indexOf(":") !== -1) {
+      const parts = api.split(":");
+      kid = normalizeKeyId(parts[0]);
+      key = normalizeKeyId(parts[1]);
+    }
+    if (!kid || !key) {
+      kid = normalizeKeyId(firstDefined(raw, ["kid", "keyId"]));
+      key = normalizeKeyId(firstDefined(raw, ["key", "clearKey"]));
+    }
+    if (!kid || !key) { kid = ""; key = ""; }
+
+    const headers = {};
+    if (raw.headers && typeof raw.headers === "object") {
+      for (const name of Object.keys(raw.headers)) headers[name] = clean(raw.headers[name]);
+    }
+    const referer = clean(firstDefined(raw, ["referer", "referrer"]));
+    if (referer) headers.Referer = referer;
+
+    return {
+      id: clean(raw.id) || String(index + 1),
+      title: clean(firstDefined(raw, ["title", "name"])) || "Channel " + (index + 1),
+      kind: isDash ? "DASH" : "HLS",
+      url: url,
+      kid: kid,
+      key: key,
+      headers: Object.keys(headers).length ? headers : null
+    };
+  }
+
+  function normalizeMatch(input) {
+    if (!input || typeof input !== "object") return null;
+    const raw = input;
+
+    const id = clean(firstDefined(raw, ["id", "matchId", "slug"]));
+    if (!id) return null;
+
+    const event = raw.event && typeof raw.event === "object" ? raw.event : {};
+
+    const streams = [];
+    for (const source of [raw.streams, raw.dashStreams, raw.sources, event.streams]) {
+      if (!Array.isArray(source)) continue;
+      for (const entry of source) {
+        const stream = normalizeStream(entry, streams.length);
+        if (stream) streams.push(stream);
+      }
+    }
+
+    return {
+      id: id,
+      title: clean(raw.title),
+      league: clean(event.name) || clean(event.type) || clean(event.league) ||
+              clean(raw.league) || clean(raw.title) || clean(event.category),
+      leagueLogo: safeUrl(defined(firstDefined(event, ["logo"]), firstDefined(raw, ["logo"]))),
+      category: clean(defined(event.category, raw.cat)) || "Cricket",
+      teamA: clean(event.teamA),
+      teamB: clean(event.teamB),
+      logoA: safeUrl(defined(event.teamAFlag, event.teamALogo)),
+      logoB: safeUrl(defined(event.teamBFlag, event.teamBLogo)),
+      start: defined(parseScheduleTime(event.startTimeIST, "+05:30"), parseScheduleTime(event.startTimeUTC, "Z")),
+      end: defined(parseScheduleTime(event.endTimeIST, "+05:30"), parseScheduleTime(event.endTimeUTC, "Z")),
+      feedStatus: clean(defined(raw.status, event.status)).toLowerCase(),
+      streams: streams
+    };
+  }
+
+  function parseSchedule(payload) {
+    if (!payload || typeof payload !== "object") return [];
+    const list = Array.isArray(payload) ? payload : (payload.events || payload.matches);
+    if (!Array.isArray(list)) return [];
+    const matches = [];
+    for (const raw of list) {
+      const match = normalizeMatch(raw);
+      if (match) matches.push(match);
+    }
+    return matches;
+  }
+
+  function matchStatus(match, now) {
+    if (/end|finish|complete/.test(match.feedStatus)) return "ended";
+    if (match.end && now >= match.end) return "ended";
+    if (match.start && now >= match.start) {
+      return !match.end && now - match.start > MAX_LIVE_MS ? "ended" : "live";
+    }
+    return /live|progress/.test(match.feedStatus) ? "live" : "upcoming";
+  }
+
+  function groupMatches(matches, now) {
+    const groups = { live: [], upcoming: [], ended: [] };
+    for (const match of matches) groups[matchStatus(match, now)].push(match);
+    const byStart = (a, b) => defined(a.start, Infinity) - defined(b.start, Infinity);
+    groups.live.sort(byStart);
+    groups.upcoming.sort(byStart);
+    return groups;
+  }
+
+  const TEAM_PLACEHOLDER = /^team [ab]$/i;
+
+  function teamInfo(match) {
+    const nameA = clean(match.teamA);
+    const nameB = clean(match.teamB);
+    const validA = !TEAM_PLACEHOLDER.test(nameA) || !!match.logoA;
+    const validB = !TEAM_PLACEHOLDER.test(nameB) || !!match.logoB;
+    const sameName = !TEAM_PLACEHOLDER.test(nameA) && !TEAM_PLACEHOLDER.test(nameB) &&
+      nameA.toLowerCase() === nameB.toLowerCase();
+    const sameLogo = !!match.logoA && match.logoA === match.logoB &&
+      (TEAM_PLACEHOLDER.test(nameA) || TEAM_PLACEHOLDER.test(nameB));
+
+    const single = !validA || !validB || sameName || sameLogo;
+    const a = validA
+      ? { name: nameA || "Team", logo: match.logoA || (sameName ? match.logoB : "") }
+      : { name: nameB || "Team", logo: match.logoB };
+
+    return {
+      single: single,
+      a: a,
+      b: single ? null : { name: nameB || "Team", logo: match.logoB }
+    };
+  }
+
+  function toneFor(id) {
+    let hash = 0;
+    for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+    return hash % 2 === 0 ? "orange" : "blue";
+  }
+
+  function streamKey(stream) {
+    return stream ? [stream.url, stream.kind, stream.kid, stream.key].join("|") : "";
+  }
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const key of Object.keys(attrs)) {
+        const value = attrs[key];
+        if (value == null || value === false) continue;
+        node.setAttribute(key, value === true ? "" : String(value));
+      }
+    }
+    return node;
+  }
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const key of Object.keys(attrs)) {
+        const value = attrs[key];
+        if (value == null || value === false) continue;
+        if (key === "text") node.textContent = value;
+        else if (key === "class") node.className = value;
+        else if (key.length > 2 && key.slice(0, 2) === "on" && typeof value === "function") {
+          node.addEventListener(key.slice(2).toLowerCase(), value);
+        } else {
+          node.setAttribute(key, value === true ? "" : String(value));
+        }
+      }
+    }
+    if (children) {
+      for (const child of children) {
+        if (child != null) node.append(child);
+      }
+    }
+    return node;
+  }
+
+  const ICONS = {
+    back: { paths: ["m12 19-7-7 7-7", "M19 12H5"] },
+    out: { paths: ["M7 7h10v10", "M7 17 17 7"] },
+    sun: {
+      shapes: [{ tag: "circle", attrs: { cx: "12", cy: "12", r: "4" } }],
+      paths: ["M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"]
+    },
+    moon: { paths: ["M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"] },
+    info: {
+      shapes: [{ tag: "circle", attrs: { cx: "12", cy: "12", r: "9.2" } }],
+      paths: ["M12 16.5v-4.2", "M12 8.3h.01"]
+    },
+    close: { paths: ["M18 6 6 18", "m6 6 12 12"] },
+    share: { paths: ["M12 16V4", "m8 8 4-4 4 4", "M5 15v3.4A1.6 1.6 0 0 0 6.6 20h10.8a1.6 1.6 0 0 0 1.6-1.6V15"] },
+    bars: { paths: ["M4 19V11", "M9 19V7", "M14 19v-5", "M19 19V4"] },
+    clock: {
+      shapes: [{ tag: "circle", attrs: { cx: "12", cy: "12", r: "9" } }],
+      paths: ["M12 7.5V12l3 1.8"]
+    },
+    layers: { paths: ["m12 3 8.5 4.4L12 11.8 3.5 7.4 12 3Z", "m3.5 12 8.5 4.4 8.5-4.4", "m3.5 16.6 8.5 4.4 8.5-4.4"] },
+    trophy: {
+      stroke: 2,
+      paths: ["M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978",
+        "M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978",
+        "M18 9h1.5a1 1 0 0 0 0-5H18",
+        "M4 22h16",
+        "M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z",
+        "M6 9H4.5a1 1 0 0 1 0-5H6"]
+    },
+    whatsapp: {
+      fill: true,
+      paths: ["M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"]
+    }
+  };
+
+  function icon(name) {
+    const def = ICONS[name];
+    const svg = svgEl("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
+    if (def.fill) {
+      svg.setAttribute("fill", "currentColor");
+    } else {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", String(def.stroke || 1.9));
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+    }
+    for (const shape of def.shapes || []) svg.append(svgEl(shape.tag, shape.attrs));
+    for (const d of def.paths || []) svg.append(svgEl("path", { d: d }));
+    return svg;
+  }
+
+  function withLabel(svg, label) {
+    svg.removeAttribute("aria-hidden");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", label);
+    return svg;
+  }
+
+  let themeDark = true;
+
+  function readTheme() {
+    try {
+      themeDark = localStorage.getItem("cnptv-theme") !== "light";
+    } catch (error) {
+      themeDark = true;
+    }
+    document.documentElement.classList.toggle("dark", themeDark);
+  }
+
+  function themeLabel() {
+    return themeDark
+      ? "Dark theme is on. Switch to light theme."
+      : "Light theme is on. Switch to dark theme.";
+  }
+
+  function buildThemeSwitch() {
+    const label = el("span", { class: "ts-label", "aria-hidden": "true", text: themeDark ? "Dark" : "Light" });
+    const knob = el("span", { class: "ts-knob", "aria-hidden": "true" }, [icon(themeDark ? "moon" : "sun")]);
+    const btn = el("button", {
+      type: "button",
+      class: "theme-switch",
+      "data-on": String(themeDark),
+      role: "switch",
+      "aria-checked": String(themeDark),
+      "aria-label": themeLabel(),
+      title: themeLabel()
+    }, [label, knob]);
+
+    btn.addEventListener("click", () => {
+      themeDark = !themeDark;
+      document.documentElement.classList.toggle("dark", themeDark);
+      try {
+        localStorage.setItem("cnptv-theme", themeDark ? "dark" : "light");
+      } catch (error) {   }
+      btn.dataset.on = String(themeDark);
+      btn.setAttribute("aria-checked", String(themeDark));
+      btn.setAttribute("aria-label", themeLabel());
+      btn.title = themeLabel();
+      label.textContent = themeDark ? "Dark" : "Light";
+      knob.replaceChildren(icon(themeDark ? "moon" : "sun"));
+      document.dispatchEvent(new CustomEvent("cnptv:theme"));
+    });
+
+    return btn;
+  }
+
+  function buildHeader(variant) {
+    const inner = el("div", { class: "head-inner" });
+    if (variant === "home") {
+      const brand = el("button", { type: "button", class: "brand", "aria-label": "CnpTV Live home" }, ["CnpTV ", el("span", { text: "Live" })]);
+      brand.addEventListener("click", () => { location.href = homeHref(); });
+      inner.append(el("div", { class: "head-left" }, [brand]));
+    } else {
+      const back = el("button", { type: "button", class: "back-btn" }, [icon("back"), "All matches"]);
+      back.addEventListener("click", () => { location.href = homeHref(); });
+      inner.append(back);
+    }
+    inner.append(buildThemeSwitch());
+    return el("header", { class: "site-head" }, [inner]);
+  }
+
+  function chipEl(status, art) {
+    const tone = status === "live" ? "live" : status === "upcoming" ? "up" : "end";
+    const chip = el("span", { class: "chip chip-" + tone + (art ? " chip-art poster-chip" : "") });
+    if (status === "live") chip.append(el("i", { class: "dot" }));
+    chip.append(status === "live" ? "Live" : status === "upcoming" ? "Upcoming" : "Finished");
+    return chip;
+  }
+
+  function logo(src, name, className, priority, decorative) {
+    const wrap = el("span", { class: className });
+    if (src) {
+      const img = el("img", {
+        src: src,
+        alt: decorative ? "" : name,
+        width: 340,
+        height: 340,
+        loading: priority ? "eager" : "lazy",
+        fetchpriority: priority ? "high" : "auto",
+        decoding: "async",
+        referrerpolicy: "no-referrer"
+      });
+      img.addEventListener("error", () => {
+        img.remove();
+        wrap.append(el("b", { "aria-hidden": "true", text: initials(name) }));
+      });
+      wrap.append(img);
+    } else {
+      wrap.append(el("b", { "aria-hidden": "true", text: initials(name) }));
+    }
+    return wrap;
+  }
+
+  let gradientCounter = 0;
+  const RIBBON_PATH = "M 80 752 H 510 Q 553 752 570 702 L 787 68 Q 805 14 855 14 H 1306";
+
+  function linearGradient(id, stops) {
+    const gradient = svgEl("linearGradient", {
+      id: id, x1: "80", y1: "752", x2: "1306", y2: "14", gradientUnits: "userSpaceOnUse"
+    });
+    for (const stop of stops) {
+      const attrs = { "stop-color": stop[1], "stop-opacity": stop[2] };
+      if (stop[0] != null) attrs.offset = stop[0];
+      gradient.append(svgEl("stop", attrs));
+    }
+    return gradient;
+  }
+
+  function buildPoster(match, status, priority) {
+    const teams = teamInfo(match);
+    const poster = el("span", {
+      class: "poster " + (teams.single ? "single" : "duel") + " tone-" + toneFor(match.id),
+      "data-testid": "match-poster",
+      "data-single": String(teams.single)
+    });
+
+    if (!teams.single) {
+      const uid = "cnptv-g" + (++gradientCounter);
+      const svg = svgEl("svg", {
+        class: "poster-ribbon", viewBox: "0 0 1366 768", fill: "none",
+        "aria-hidden": "true", "data-testid": "poster-ribbon"
+      });
+      const defs = svgEl("defs");
+      defs.append(
+        linearGradient(uid + "-edge", [
+          [null, "var(--poster-light)", "0"],
+          [".3", "var(--poster-energy)", ".66"],
+          [".55", "var(--poster-energy)", "1"],
+          [".8", "var(--poster-energy)", ".8"],
+          ["1", "var(--poster-energy)", "0"]
+        ]),
+        linearGradient(uid + "-shadow", [
+          [null, "var(--poster-energy)", "0"],
+          [".5", "var(--poster-energy)", ".26"],
+          ["1", "var(--poster-energy)", "0"]
+        ])
+      );
+      svg.append(
+        defs,
+        svgEl("path", { d: RIBBON_PATH, stroke: "url(#" + uid + "-shadow)", "stroke-width": "78", class: "ribbon-shadow" }),
+        svgEl("path", { d: RIBBON_PATH, stroke: "url(#" + uid + "-edge)", "stroke-width": "29" }),
+        svgEl("path", { d: RIBBON_PATH, stroke: "var(--poster-light)", "stroke-width": "3", pathLength: "100", class: "ribbon-light" })
+      );
+      poster.append(svg);
+    }
+
+    poster.append(logo(teams.a.logo, teams.a.name, "poster-logo a", priority));
+    if (teams.b) poster.append(logo(teams.b.logo, teams.b.name, "poster-logo b"));
+
+    const tournament = el("span", { class: "poster-tournament", title: match.league || null });
+    tournament.append(
+      match.leagueLogo
+        ? logo(match.leagueLogo, match.league || "Tournament", "tournament-crest")
+        : withLabel(icon("trophy"), "Tournament")
+    );
+    poster.append(tournament);
+
+    poster.append(chipEl(status, true));
+    return poster;
+  }
+
+  function buildCard(match, status, now, priority) {
+    const teams = teamInfo(match);
+    const single = teams.single;
+    const nameA = titleCase(teams.a.name);
+    const nameB = titleCase(teams.b ? teams.b.name : "");
+    const league = titleCase(match.league || match.category || "Cricket");
+
+    let timeEl;
+    if (status === "live") {
+      const elapsed = el("span", {
+        "data-live-elapsed": "1",
+        "data-start": match.start ? String(match.start) : null,
+        text: match.start ? durationLabel(now - match.start) : ""
+      });
+      timeEl = el("span", { class: "card-time live" }, [el("i", { class: "dot", "aria-hidden": "true" }), elapsed]);
+    } else {
+      timeEl = el("span", { class: "card-time", text: dateLabel(match.start, now) + " · " + clockLabel(match.start) });
+    }
+
+    const leagueImg = match.leagueLogo
+      ? el("img", { src: match.leagueLogo, alt: "", loading: "lazy", referrerpolicy: "no-referrer" })
+      : null;
+
+    const cta = status === "upcoming"
+      ? el("span", { class: "card-cta soon" }, [icon("clock"), "Coming Soon"])
+      : el("span", { class: "card-cta" }, ["Watch Now", icon("out")]);
+
+    const card = el("button", {
+      type: "button",
+      class: "match-card",
+      "aria-label": (single ? nameA : nameA + " versus " + nameB) + " — " + status
+    }, [
+      buildPoster(match, status, priority),
+      el("span", { class: "card-info" }, [
+        el("span", { class: "card-top" }, [
+          el("span", { class: "card-league" }, [leagueImg, el("span", { text: league })]),
+          timeEl
+        ]),
+        el("span", { class: "card-bottom" }, [
+          el("span", { class: "card-names" + (single ? " one" : "") }, [
+            el("b", { text: nameA }),
+            single ? null : el("i", { text: "vs" }),
+            single ? null : el("b", { text: nameB })
+          ]),
+          cta
+        ])
+      ])
+    ]);
+
+    card.addEventListener("click", () => { location.href = watchHref(match.id, 0); });
+    return card;
+  }
+
+  const root = document.getElementById("root");
+  normalizeLegacyHash();
+  const state = {
+    matches: null,
+    route: readRoute(),
+    filter: "all",
+    now: Date.now(),
+    watchMatch: null
+  };
+  let view = { type: "boot" };
+  let lastHomeSignature = "";
+  let watchRefs = null;
+  let homeRefs = null;
+  let activeIndex = 0;
+  let failedChannels = new Set();
+  let playerState = "loading";
+  let disclaimerOpen = false;
+  let lastWatchStatus = null;
+  let lastStreamKey = "";
+  let playerCtrl = null;
+
+  function readRoute() {
+    const query = new URLSearchParams(location.search);
+    return { id: clean(query.get("id")), src: Math.max(0, Number(query.get("src")) || 0) };
+  }
+
+  function watchHref(id, src) {
+    return location.pathname + "?id=" + encodeURIComponent(id) + "&src=" + (Number(src) || 0);
+  }
+
+  function homeHref() {
+    return location.pathname;
+  }
+
+  function normalizeLegacyHash() {
+    if (!location.hash || location.hash === "#") return;
+    const parts = location.hash.slice(1).split("&");
+    const id = clean(decodeURIComponent(parts[0] || ""));
+    const query = new URLSearchParams(parts[1] || "");
+    const src = Math.max(0, Number(query.get("src")) || 0);
+    history.replaceState(null, "", id ? watchHref(id, src) : homeHref());
+  }
+
+  function findMatch(id) {
+    return (state.matches || []).find((match) => match.id === id) || null;
+  }
+
+  function visibleMatches(groups) {
+    const out = [];
+    if (state.filter !== "upcoming") {
+      for (const match of groups.live) out.push({ match: match, status: "live" });
+    }
+    if (state.filter !== "live") {
+      for (const match of groups.upcoming) out.push({ match: match, status: "upcoming" });
+    }
+    return out;
+  }
+
+  function homeSignature(groups) {
+    let signature = dayKey(state.now) + "|" + state.filter;
+    for (const entry of visibleMatches(groups)) {
+      signature += "|" + entry.match.id + ":" + entry.status + ":" + entry.match.streams.length;
+    }
+    return signature;
+  }
+
+  const REDUCED_MOTION = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function smoothMin(a, b, k) {
+    const h = clamp(0.5 + 0.5 * (b - a) / k, 0, 1);
+    return b + (a - b) * h - k * h * (1 - h);
+  }
+
+  function segmentDistance(x, y, ax, ay, bx, by) {
+    const abx = ax - bx, aby = ay - by;
+    const length2 = abx * abx + aby * aby || 1;
+    let t = ((x - bx) * abx + (y - ay) * aby) / length2;
+    t = clamp(t, 0, 1);
+    const dx = x - (bx + abx * t), dy = y - (ay + aby * t);
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function parseColor(value, fallback) {
+    const raw = clean(value).toLowerCase();
+    let match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/.exec(raw);
+    if (match) return { r: parseInt(match[1], 16), g: parseInt(match[2], 16), b: parseInt(match[3], 16) };
+    match = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(raw);
+    if (match) return {
+      r: parseInt(match[1] + match[1], 16),
+      g: parseInt(match[2] + match[2], 16),
+      b: parseInt(match[3] + match[3], 16)
+    };
+    match = /^rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(raw);
+    if (match) return { r: Number(match[1]), g: Number(match[2]), b: Number(match[3]) };
+    return fallback;
+  }
+
+  class MercuryIndicator {
+    constructor(nav) {
+      this.loop = (now) => {
+        this.raf = 0;
+        if (!this.canvas.isConnected) return;
+        const step = clamp((now - this.lastTime) / 1000, 0.001, 0.032);
+        this.lastTime = now;
+        const stiffness = 170;
+        const damping = 23;
+        const accel = -stiffness * (this.pos - this.target) - damping * this.vel;
+        this.vel += accel * step;
+        this.pos += this.vel * step;
+        this.draw();
+        const settled = Math.abs(this.pos - this.target) < 0.35 && Math.abs(this.vel) < 9;
+        if (settled) {
+          if (++this.calm > 5) {
+            this.pos = this.target;
+            this.vel = 0;
+            this.draw();
+            return;
+          }
+        } else {
+          this.calm = 0;
+        }
+        this.raf = requestAnimationFrame(this.loop);
+      };
+      this.nav = nav;
+      this.canvas = document.createElement("canvas");
+      this.canvas.className = "filters-liquid";
+      this.canvas.setAttribute("aria-hidden", "true");
+      this.ctx = this.canvas.getContext("2d");
+      this.pos = 0;
+      this.vel = 0;
+      this.target = 0;
+      this.track = null;
+      this.raf = 0;
+      this.lastTime = 0;
+      this.calm = 0;
+      this.width = 1;
+      this.height = 1;
+      this.dpr = 1;
+      this.rgb = { r: 13, g: 22, b: 38 };
+      nav.classList.add("liquid");
+      nav.insertBefore(this.canvas, nav.firstChild);
+      this.measure();
+      this.snapTo(this.activeButton());
+      this.onResize = () => this.refresh();
+      this.onTheme = () => this.refresh();
+      window.addEventListener("resize", this.onResize);
+      document.addEventListener("cnptv:theme", this.onTheme);
+      if (typeof ResizeObserver === "function") {
+        this.observer = new ResizeObserver(() => this.refresh());
+        this.observer.observe(nav);
+      }
+    }
+
+    activeButton() {
+      return this.nav.querySelector('.filter[aria-pressed="true"]');
+    }
+
+    measure() {
+      const nav = this.nav;
+      this.dpr = clamp(window.devicePixelRatio || 1, 1, 2);
+      this.width = Math.max(nav.scrollWidth, nav.clientWidth, 1);
+      this.height = Math.max(nav.clientHeight, 1);
+      this.canvas.width = Math.round(this.width * this.dpr);
+      this.canvas.height = Math.round(this.height * this.dpr);
+      this.canvas.style.width = this.width + "px";
+      this.canvas.style.height = this.height + "px";
+      this.rgb = parseColor(getComputedStyle(nav).getPropertyValue("--text"), this.rgb);
+    }
+
+    boundsOf(button) {
+      return {
+        cx: button.offsetLeft + button.offsetWidth / 2,
+        cy: button.offsetTop + button.offsetHeight / 2,
+        halfW: button.offsetWidth / 2,
+        r: button.offsetHeight / 2
+      };
+    }
+
+    snapTo(button) {
+      if (!button) return;
+      const bounds = this.boundsOf(button);
+      this.track = bounds;
+      this.pos = bounds.cx;
+      this.target = bounds.cx;
+      this.vel = 0;
+      this.draw();
+    }
+
+    glideTo(button) {
+      if (!button) return;
+      this.measure();
+      this.track = this.boundsOf(button);
+      this.target = this.track.cx;
+      if (REDUCED_MOTION) {
+        this.snapTo(button);
+        return;
+      }
+      if (!this.raf) {
+        this.lastTime = performance.now();
+        this.calm = 0;
+        this.raf = requestAnimationFrame(this.loop);
+      }
+    }
+
+    refresh() {
+      if (!this.canvas.isConnected) return;
+      this.measure();
+      this.snapTo(this.activeButton());
+    }
+
+    destroy() {
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      window.removeEventListener("resize", this.onResize);
+      document.removeEventListener("cnptv:theme", this.onTheme);
+      if (this.observer) this.observer.disconnect();
+      this.observer = null;
+    }
+
+    draw() {
+      const track = this.track;
+      const ctx = this.ctx;
+      if (!track || !ctx) return;
+      const dpr = this.dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, this.width, this.height);
+
+      const speed = Math.abs(this.vel);
+      const stretch = clamp(speed * 0.045, 0, 26);
+      const bulge = 2.6 + clamp(speed * 0.011, 0, 6.2);
+      const dropR = track.r + bulge;
+
+      const left = Math.max(0, Math.min(track.cx - track.halfW, this.pos - stretch - dropR) - 3);
+      const right = Math.min(this.width, Math.max(track.cx + track.halfW, this.pos + stretch + dropR) + 3);
+      const top = Math.max(0, Math.min(track.cy - track.r, track.cy - dropR) - 3);
+      const bottom = Math.min(this.height, Math.max(track.cy + track.r, track.cy + dropR) + 3);
+      if (right <= left || bottom <= top) return;
+
+      const pixelsW = Math.max(1, Math.round((right - left) * dpr));
+      const pixelsH = Math.max(1, Math.round((bottom - top) * dpr));
+      const mask = document.createElement("canvas");
+      mask.width = pixelsW;
+      mask.height = pixelsH;
+      const maskCtx = mask.getContext("2d");
+      if (!maskCtx) return;
+
+      const image = maskCtx.createImageData(pixelsW, pixelsH);
+      const data = image.data;
+      const merge = Math.max(14, track.r * 1.05);
+      const inset = Math.max(0, track.halfW - track.r);
+      const color = this.rgb;
+      let cursor = 0;
+      for (let py = 0; py < pixelsH; py++) {
+        const y = top + (py + 0.5) / dpr;
+        for (let px = 0; px < pixelsW; px++) {
+          const x = left + (px + 0.5) / dpr;
+          const pill = segmentDistance(x, y, track.cx - inset, track.cy, track.cx + inset, track.cy) - track.r;
+          const drop = segmentDistance(x, y, this.pos - stretch, track.cy, this.pos + stretch, track.cy) - dropR;
+          const alpha = clamp(0.5 - smoothMin(pill, drop, merge), 0, 1);
+          data[cursor] = color.r;
+          data[cursor + 1] = color.g;
+          data[cursor + 2] = color.b;
+          data[cursor + 3] = Math.round(alpha * 255);
+          cursor += 4;
+        }
+      }
+      maskCtx.putImageData(image, 0, 0);
+
+      maskCtx.globalCompositeOperation = "source-atop";
+      const sheen = maskCtx.createLinearGradient(0, 0, 0, pixelsH);
+      sheen.addColorStop(0, "rgba(255,255,255,0.20)");
+      sheen.addColorStop(0.45, "rgba(255,255,255,0.05)");
+      sheen.addColorStop(0.78, "rgba(255,255,255,0)");
+      sheen.addColorStop(1, "rgba(0,0,0,0.12)");
+      maskCtx.fillStyle = sheen;
+      maskCtx.fillRect(0, 0, pixelsW, pixelsH);
+      maskCtx.globalCompositeOperation = "source-over";
+
+      ctx.drawImage(mask, left, top, right - left, bottom - top);
+    }
+  }
+
+  function buildLoading() {
+    const page = el("div", { class: "page" }, [
+      buildHeader("home"),
+      el("main", { class: "wrap" }, [
+        el("section", { class: "page-head" }, [
+          el("h1", { text: "Loading Matches…" }),
+          el("p", { text: "This Takes A Moment." })
+        ]),
+        el("div", { class: "skeleton-grid", "aria-hidden": "true" }, [
+          el("div", { class: "skeleton" }),
+          el("div", { class: "skeleton" }),
+          el("div", { class: "skeleton" })
+        ])
+      ])
+    ]);
+    root.replaceChildren(page);
+  }
+
+  function buildFilters(groups) {
+    const counts = {
+      live: groups.live.length,
+      upcoming: groups.upcoming.length,
+      all: groups.live.length + groups.upcoming.length
+    };
+    const nav = el("nav", { class: "filters", "aria-label": "Filter matches" });
+    for (const filter of FILTERS) {
+      const btn = el("button", {
+        type: "button",
+        class: "filter",
+        "data-filter": filter.id,
+        "aria-pressed": String(state.filter === filter.id)
+      });
+      if (filter.id === "live") btn.append(el("i", { class: "filter-dot", "aria-hidden": "true" }));
+      btn.append(filter.label, el("small", { text: String(counts[filter.id]) }));
+      btn.addEventListener("click", () => applyFilter(filter.id));
+      nav.append(btn);
+    }
+    return nav;
+  }
+
+  function buildGrid(groups) {
+    const entries = visibleMatches(groups);
+    if (!entries.length) {
+      return el("div", { class: "empty" }, [
+        el("h2", { text: state.filter === "live" ? "Nothing Live Right Now" : "No Matches Scheduled" }),
+        el("p", {
+          text: state.filter === "live" && groups.upcoming.length
+            ? "The Next Match Is On The Upcoming Tab. This Page Refreshes By Itself."
+            : "Fixtures Show Up Here As Soon As They Are Announced. This Page Refreshes By Itself."
+        })
+      ]);
+    }
+    const grid = el("section", { class: "match-grid", "aria-label": "Matches" });
+    entries.forEach((entry, index) => {
+      grid.append(buildCard(entry.match, entry.status, state.now, index === 0));
+    });
+    return grid;
+  }
+
+  function buildHome() {
+    dropHomeRefs();
+    const groups = groupMatches(state.matches || [], state.now);
+    lastHomeSignature = homeSignature(groups);
+    const nav = buildFilters(groups);
+    const grid = buildGrid(groups);
+
+    const page = el("div", { class: "page page-home" }, [
+      buildHeader("home"),
+      (() => {
+        const main = el("main", { class: "wrap" });
+        main.style.flex = "1";
+        main.append(
+          el("h1", { class: "sr-only", text: "CnpTV Live — live cricket streams" }),
+          el("section", { class: "page-head" }, [
+            el("h1", { text: "Live Cricket" }),
+            el("p", { text: "Every Match In One Place. Pick A Match, Then Pick The Channel That Works Best For You." })
+          ]),
+          nav,
+          grid
+        );
+        return main;
+      })()
+    ]);
+    root.replaceChildren(page);
+
+    homeRefs = { nav: nav, grid: grid, indicator: null };
+    try {
+      homeRefs.indicator = new MercuryIndicator(nav);
+    } catch (error) {
+
+      nav.classList.remove("liquid");
+      const broken = nav.querySelector(".filters-liquid");
+      if (broken) broken.remove();
+      homeRefs.indicator = null;
+    }
+  }
+
+  function dropHomeRefs() {
+    if (!homeRefs) return;
+    if (homeRefs.indicator) homeRefs.indicator.destroy();
+    homeRefs = null;
+  }
+
+  function applyFilter(id) {
+    if (!homeRefs || state.filter === id) return;
+    state.filter = id;
+    for (const button of homeRefs.nav.querySelectorAll(".filter")) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === id));
+    }
+    const target = homeRefs.nav.querySelector('.filter[data-filter="' + id + '"]');
+    if (homeRefs.indicator && target) homeRefs.indicator.glideTo(target);
+    rebuildGrid();
+  }
+
+  function updateFilterCounts(groups) {
+    if (!homeRefs) return;
+    const counts = {
+      live: groups.live.length,
+      upcoming: groups.upcoming.length,
+      all: groups.live.length + groups.upcoming.length
+    };
+    for (const button of homeRefs.nav.querySelectorAll(".filter")) {
+      const badge = button.querySelector("small");
+      const value = counts[button.dataset.filter];
+      if (badge && value != null) badge.textContent = String(value);
+    }
+  }
+
+  function rebuildGrid() {
+    if (!homeRefs) return;
+    const groups = groupMatches(state.matches || [], state.now);
+    lastHomeSignature = homeSignature(groups);
+    const next = buildGrid(groups);
+    homeRefs.grid.replaceWith(next);
+    homeRefs.grid = next;
+    updateFilterCounts(groups);
+  }
+
+  function tickHome() {
+    const groups = groupMatches(state.matches || [], state.now);
+    if (homeSignature(groups) !== lastHomeSignature) {
+      rebuildGrid();
+      return;
+    }
+    for (const node of root.querySelectorAll("[data-live-elapsed]")) {
+      const start = Number(node.dataset.start);
+      if (start) node.textContent = durationLabel(state.now - start);
+    }
+  }
+
+  function buildMissing() {
+    const button = el("button", { type: "button", class: "btn", text: "See Today's Matches" });
+    button.addEventListener("click", () => { location.href = homeHref(); });
+    const page = el("div", { class: "page" }, [
+      buildHeader("home"),
+      el("main", { class: "wrap missing" }, [
+        el("div", {}, [
+          el("h1", { text: "Match Not Found" }),
+          el("p", { text: "It May Have Finished And Dropped Off The Schedule." }),
+          button
+        ])
+      ])
+    ]);
+    root.replaceChildren(page);
+  }
+
+  function watchTimeText(match, status) {
+    let text = dateLabel(match.start, state.now) + " · " + clockLabel(match.start) + " IST";
+    if (match.start && status === "live") {
+      text = "Live for " + durationLabel(state.now - match.start);
+    }
+    if (match.start && status === "upcoming" && match.start > state.now) {
+      text = "Starts in " + durationLabel(match.start - state.now) + " · " + clockLabel(match.start) + " IST";
+    }
+    return text;
+  }
+
+  function buildShareButton(title) {
+    let timer = null;
+    const label = el("span", { text: "Share" });
+    const btn = el("button", { type: "button", class: "info-btn share-btn", "aria-live": "polite" }, [
+      el("span", { class: "share-mark", "aria-hidden": "true" }, [icon("share")]),
+      label
+    ]);
+    btn.addEventListener("click", async () => {
+      const url = location.href;
+      if (await copyText(url)) {
+        btn.classList.add("copied");
+        label.textContent = "Link Copied";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.classList.remove("copied");
+          label.textContent = "Share";
+        }, 2200);
+      }
+      if (navigator.share) {
+        try { await navigator.share({ title: title, text: title, url: url }); } catch (error) {   }
+        return;
+      }
+      window.open("https://wa.me/?text=" + encodeURIComponent(title + " " + url), "_blank", "noopener,noreferrer,width=640,height=720");
+    });
+    return btn;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true, () => copyFallback(text));
+    }
+    return Promise.resolve(copyFallback(text));
+  }
+
+  function copyFallback(text) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(area);
+      return copied;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function buildDisclaimerPanel(onClose) {
+    const head = el("div", { class: "panel-head" }, [
+      el("h2", {}, [icon("info"), " Disclaimer"])
+    ]);
+    const close = el("button", { type: "button", class: "panel-close", "aria-label": "Close disclaimer" }, [icon("close")]);
+    close.addEventListener("click", onClose);
+    head.append(close);
+
+    const list = el("ul");
+    for (const line of DISCLAIMER_LINES) list.append(el("li", { text: line }));
+
+    const foot = el("div", { class: "panel-foot" }, [
+      el("a", { class: "wa-link", href: WHATSAPP_CHANNEL, target: "_blank", rel: "noopener noreferrer" },
+        [icon("whatsapp"), "WhatsApp channel"]),
+      el("small", { text: "Removal Requests And Questions Go To The Same Channel." })
+    ]);
+
+    return el("section", { class: "panel", id: "disclaimer-panel", "aria-label": "Disclaimer" }, [head, list, foot]);
+  }
+
+  function buildEmptyFrame(match) {
+    const status = matchStatus(match, state.now);
+    const text = el("p", {
+      text: status === "upcoming"
+        ? "No Channel Yet. Streams Usually Go Up A Few Minutes Before The Start."
+        : "No Streams Are Listed For This Match Yet."
+    });
+    const frame = el("div", { class: "player-frame empty" }, [
+      el("div", { class: "player-message", role: "status" }, [
+        el("div", { class: "pm-inner" }, [el("span", { class: "pm-mark" }, [icon("bars")]), text])
+      ])
+    ]);
+    return { frame: frame, text: text };
+  }
+
+  function buildWatch(match) {
+    state.watchMatch = match;
+    failedChannels = new Set();
+    playerState = "loading";
+    disclaimerOpen = false;
+    lastWatchStatus = null;
+    activeIndex = Math.min(Math.max(state.route.src, 0), Math.max(0, match.streams.length - 1));
+
+    const teams = teamInfo(match);
+    const nameA = titleCase(teams.a.name);
+    const nameB = titleCase(teams.b ? teams.b.name : "");
+    const showLogos = !teams.single && nameA.length + nameB.length <= 26;
+
+    const page = el("div", { class: "page page-watch" });
+    page.append(buildHeader("watch"));
+
+    const main = el("main", { class: "wrap" });
+    main.style.flex = "1";
+
+    main.append(el("h1", {
+      class: "sr-only",
+      text: teams.single ? titleCase(match.teamA) : titleCase(match.teamA) + " versus " + titleCase(match.teamB)
+    }));
+
+    const title = el("p", { class: "watch-title" });
+    if (showLogos) title.append(logo(match.logoA, match.teamA, "wt-logo", false, true));
+    title.append(el("b", { text: nameA }));
+    if (!teams.single) title.append(el("i", { text: "vs" }), el("b", { text: nameB }));
+    if (showLogos) title.append(logo(match.logoB, match.teamB, "wt-logo", false, true));
+    main.append(title);
+
+    const shell = el("div", { class: "player-shell" });
+    main.append(shell);
+
+    const meta = el("div", { class: "watch-meta" });
+    const statusChip = chipEl(matchStatus(match, state.now));
+    meta.append(statusChip);
+    const leagueEl = el("span", { class: "watch-league" });
+    if (match.leagueLogo) leagueEl.append(el("img", { src: match.leagueLogo, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }));
+    leagueEl.append(el("span", { text: titleCase(match.league || match.category) }));
+    meta.append(leagueEl, el("i", { class: "sep", "aria-hidden": "true" }));
+    const metaTime = el("strong");
+    meta.append(metaTime);
+    main.append(meta);
+
+    const channels = el("section", { class: "channels", "aria-label": "Stream channels" });
+    const channelsHead = el("div", { class: "channels-head" }, [
+      el("h2", {}, [icon("layers"), " Stream Channels"]),
+      el("p")
+    ]);
+    const channelsBody = el("div");
+    channels.append(channelsHead, channelsBody);
+    main.append(channels);
+
+    const actions = el("div", { class: "watch-actions" });
+    const disclaimerBtn = el("button", {
+      type: "button", class: "info-btn",
+      "aria-expanded": "false", "aria-controls": "disclaimer-panel"
+    }, [el("span", { class: "info-mark", "aria-hidden": "true", text: "i" }), "Disclaimer"]);
+    const shareBtn = buildShareButton(teams.single ? nameA : nameA + " vs " + nameB);
+    actions.append(disclaimerBtn, shareBtn);
+    main.append(actions);
+
+    const panel = buildDisclaimerPanel(() => setDisclaimer(false));
+    panel.hidden = true;
+    main.append(panel);
+
+    page.append(main);
+    root.replaceChildren(page);
+
+    watchRefs = {
+      shell: shell,
+      statusChip: statusChip,
+      metaTime: metaTime,
+      channelsCount: channelsHead.querySelector("p"),
+      channelsBody: channelsBody,
+      disclaimerBtn: disclaimerBtn,
+      panel: panel,
+      emptyText: null
+    };
+
+    disclaimerBtn.addEventListener("click", () => setDisclaimer(!disclaimerOpen));
+
+    mountPlayerOrEmpty();
+    renderChannelsContent();
+    updateWatchMeta(true);
+    mountWatchPopup();
+  }
+
+  function setDisclaimer(open) {
+    disclaimerOpen = open;
+    if (!watchRefs) return;
+    watchRefs.disclaimerBtn.setAttribute("aria-expanded", String(open));
+    watchRefs.panel.hidden = !open;
+  }
+
+  function renderChannelsContent() {
+    const match = state.watchMatch;
+    if (!match || !watchRefs) return;
+    const streams = match.streams;
+
+    watchRefs.channelsCount.textContent = streams.length
+      ? streams.length + " " + (streams.length === 1 ? "Channel" : "Channels")
+      : "Channels Appear Here When They Are Available";
+
+    if (!streams.length) {
+      const status = matchStatus(match, state.now);
+      watchRefs.channelsBody.replaceChildren(el("div", { class: "no-streams" }, [
+        el("b", { text: "Nothing To Play Yet." }),
+        status === "upcoming"
+          ? "This Match Has Not Started. Reload Closer To The Start Time."
+          : "No Channel Is Available For This Match Right Now."
+      ]));
+      return;
+    }
+
+    const grid = el("div", { class: "channel-grid" });
+    streams.forEach((stream, index) => {
+      const selected = index === activeIndex;
+      const down = failedChannels.has(index) && !selected;
+      const btn = el("button", {
+        type: "button",
+        class: "ch",
+        "aria-pressed": String(selected),
+        "data-down": down ? "true" : "false",
+        "aria-label": titleCase(stream.title) + " — " + (down ? "did not play" : stream.kind)
+      }, [
+        el("span", { class: "ch-name", text: titleCase(stream.title) }),
+        el("span", { class: "ch-foot" }, [
+          el("span", { class: "ch-no", text: String(index + 1).padStart(2, "0") }),
+          el("span", { class: "ch-kind", text: down ? "Down" : stream.kind }),
+          selected && playerState === "playing" ? el("i", { class: "ch-live", "aria-hidden": "true" }) : null
+        ])
+      ]);
+      btn.addEventListener("click", () => chooseChannel(index));
+      grid.append(btn);
+    });
+    watchRefs.channelsBody.replaceChildren(grid);
+  }
+
+  function chooseChannel(index) {
+    const match = state.watchMatch;
+    activeIndex = index;
+    failedChannels.delete(index);
+    playerState = "loading";
+    history.replaceState(null, "", watchHref(match.id, index));
+    renderChannelsContent();
+    const stream = match.streams[index];
+    if (stream && playerCtrl) {
+      lastStreamKey = streamKey(stream);
+      playStream(playerCtrl, stream);
+    }
+  }
+
+  function onPlayerState(next) {
+    playerState = next;
+    if (next === "failed") failedChannels.add(activeIndex);
+    renderChannelsContent();
+  }
+
+  function updateWatchMeta(force) {
+    const match = state.watchMatch;
+    if (!match || !watchRefs) return;
+    const status = matchStatus(match, state.now);
+    if (force || status !== lastWatchStatus) {
+      lastWatchStatus = status;
+      const chip = chipEl(status);
+      watchRefs.statusChip.replaceWith(chip);
+      watchRefs.statusChip = chip;
+      if (!match.streams.length && watchRefs.emptyText) {
+        watchRefs.emptyText.textContent = status === "upcoming"
+          ? "No Channel Yet. Streams Usually Go Up A Few Minutes Before The Start."
+          : "No Streams Are Listed For This Match Yet.";
+      }
+    }
+    watchRefs.metaTime.textContent = watchTimeText(match, status);
+  }
+
+  const loadedScripts = new Map();
+  let shakaPromise = null;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = false;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Failed to load " + src));
+      document.head.appendChild(script);
+    });
+  }
+
+  function registerFitControl(shaka) {
+    const modes = [
+      { id: "fit", label: "Fit" },
+      { id: "fill", label: "Fill" },
+      { id: "zoom", label: "Zoom" }
+    ];
+
+    class FitControl extends shaka.ui.Element {
+      constructor(parent, controls) {
+        super(parent, controls);
+        let index = 0;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fit-button shaka-tooltip";
+        const label = document.createElement("span");
+        label.className = "fit-label";
+        button.appendChild(label);
+
+        const apply = () => {
+          const mode = modes[index] || modes[0];
+          const frame = this.video && this.video.closest(".player-frame");
+          if (frame) frame.setAttribute("data-fit", mode.id);
+          button.dataset.mode = mode.id;
+          label.textContent = mode.label;
+          const hint = "Picture: " + mode.label + " (tap to change)";
+          button.setAttribute("aria-label", hint);
+          button.title = hint;
+        };
+
+        this.eventManager.listen(button, "click", () => {
+          index = (index + 1) % modes.length;
+          apply();
+        });
+
+        parent.appendChild(button);
+        apply();
+      }
+    }
+
+    shaka.ui.Controls.registerElement("fit", {
+      create: (parent, controls) => new FitControl(parent, controls)
+    });
+  }
+
+  function ensureShaka() {
+    if (shakaPromise) return shakaPromise;
+    shakaPromise = (async () => {
+      if (!document.querySelector('link[href^="' + SHAKA_DIST + '/controls.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = SHAKA_DIST + "/controls.css";
+        document.head.appendChild(link);
+      }
+      await loadScript(MUX_JS).catch(() => {   });
+      await loadScript(SHAKA_DIST + "/shaka-player.ui.js");
+      const shaka = window.shaka;
+      if (!shaka) throw new Error("Shaka failed to initialise");
+      shaka.polyfill.installAll();
+      registerFitControl(shaka);
+      return shaka;
+    })();
+    shakaPromise.catch(() => { shakaPromise = null; });
+    return shakaPromise;
+  }
+
+  function setMessage(ctrl, text) {
+    ctrl.textEl.textContent = text;
+    ctrl.messageEl.style.display = text ? "" : "none";
+  }
+
+  function playbackRoutes(stream) {
+    const routes = [{ proxy: false, swapKeys: false }];
+    if (stream.kid) routes.push({ proxy: false, swapKeys: true });
+    routes.push({ proxy: true, swapKeys: false });
+    if (stream.kid) routes.push({ proxy: true, swapKeys: true });
+    return routes;
+  }
+
+  function teardownPlayer() {
+    if (!playerCtrl) return;
+    playerCtrl.destroyed = true;
+    try { if (playerCtrl.overlay) playerCtrl.overlay.destroy(); } catch (error) {   }
+    try { if (playerCtrl.player) playerCtrl.player.destroy(); } catch (error) {   }
+    playerCtrl = null;
+  }
+
+  function createPlayer() {
+    const frame = el("div", {
+      class: "player-frame", "data-fit": "fit", "data-load": "idle",
+      "data-playing": "false", "data-shaka-player-container": ""
+    });
+    const video = el("video", { playsinline: true, autoplay: true, "data-shaka-player": "" });
+    const textEl = el("p", { text: "Connecting…" });
+    const messageEl = el("div", { class: "player-message", role: "status" }, [
+      el("div", { class: "pm-inner" }, [el("span", { class: "pm-mark" }, [icon("bars")]), textEl])
+    ]);
+    frame.append(video, messageEl);
+
+    video.addEventListener("playing", () => frame.setAttribute("data-playing", "true"));
+    video.addEventListener("pause", () => frame.setAttribute("data-playing", "false"));
+    video.addEventListener("ended", () => frame.setAttribute("data-playing", "false"));
+
+    const ctrl = {
+      frame: frame, video: video, textEl: textEl, messageEl: messageEl,
+      player: null, overlay: null, scope: null, token: 0, destroyed: false, ready: null
+    };
+
+    ctrl.ready = ensureShaka().then((shaka) => {
+      if (ctrl.destroyed) return null;
+      if (!shaka.Player.isBrowserSupported()) throw new Error("This browser cannot run Shaka Player");
+      const player = new shaka.Player();
+      return player.attach(video).then(() => {
+        if (ctrl.destroyed) { player.destroy(); return null; }
+        player.getNetworkingEngine().registerRequestFilter((type, request) => {
+          const scope = ctrl.scope;
+          if (scope && request.headers &&
+              String((request.uris && request.uris[0]) || "").indexOf(scope.origin) === 0) {
+            Object.assign(request.headers, scope.headers);
+          }
+        });
+        const overlay = new shaka.ui.Overlay(player, frame, video);
+        overlay.configure({
+          controlPanelElements: ["play_pause", "mute", "volume", "time_and_duration", "spacer", "fit", "overflow_menu", "fullscreen"],
+          overflowMenuButtons: ["captions", "language", "quality", "playback_rate", "picture_in_picture", "statistics"],
+          addBigPlayButton: true,
+          enableTooltips: true,
+          seekBarColors: { base: "rgba(7,11,19,0.72)", buffered: "rgba(140,170,255,0.62)", played: "#2ee6d0" },
+          volumeBarColors: { base: "rgba(7,11,19,0.72)", level: "#2ee6d0" }
+        });
+        ctrl.player = player;
+        ctrl.overlay = overlay;
+        return player;
+      });
+    });
+
+    ctrl.ready.catch(() => {
+      if (!ctrl.destroyed) {
+        ctrl.frame.setAttribute("data-load", "failed");
+        setMessage(ctrl, "Your Browser Can't Run The Video Player. Try Chrome, Edge Or Safari.");
+        onPlayerState("failed");
+      }
+    });
+
+    return ctrl;
+  }
+
+  function playStream(ctrl, stream) {
+    const token = ++ctrl.token;
+    const routes = playbackRoutes(stream);
+
+    const attempt = async (index) => {
+      if (ctrl.destroyed || token !== ctrl.token) return;
+      const route = routes[index];
+      if (!route) {
+        setMessage(ctrl, "This Channel Did Not Respond. Try Another Channel Below.");
+        ctrl.frame.setAttribute("data-load", "failed");
+        onPlayerState("failed");
+        return;
+      }
+
+      setMessage(ctrl, index === 0 ? "Connecting…" : route.proxy ? "Trying A Backup Route…" : "Reconnecting…");
+      ctrl.frame.setAttribute("data-load", "loading");
+      ctrl.frame.setAttribute("data-playing", "false");
+      onPlayerState("loading");
+
+      const url = route.proxy ? STREAM_PROXY + encodeURIComponent(stream.url) : stream.url;
+      try {
+        ctrl.scope = stream.headers ? { origin: new URL(url).origin, headers: stream.headers } : null;
+      } catch (error) {
+        ctrl.scope = null;
+      }
+
+      try {
+        const player = await ctrl.ready;
+        if (ctrl.destroyed || token !== ctrl.token || !player) return;
+        await player.unload();
+
+        const kid = route.swapKeys ? stream.key : stream.kid;
+        const key = route.swapKeys ? stream.kid : stream.key;
+        const retry = { maxAttempts: 2, baseDelay: 500, backoffFactor: 2, fuzzFactor: 0.5, timeout: 20000 };
+        player.resetConfiguration();
+        player.configure({
+          drm: kid && key ? { clearKeys: { [kid]: key } } : {},
+          manifest: { defaultPresentationDelay: 4, dash: { ignoreMinBufferTime: true }, retryParameters: retry },
+          streaming: {
+            bufferingGoal: 12, rebufferingGoal: 2, bufferBehind: 20,
+            ignoreTextStreamFailures: true, retryParameters: retry
+          },
+          abr: { enabled: true }
+        });
+
+        const mimeType = stream.kind === "DASH" ? "application/dash+xml" : "application/x-mpegurl";
+        await player.load(url, null, mimeType);
+        if (ctrl.destroyed || token !== ctrl.token) return;
+
+        ctrl.frame.setAttribute("data-load", "ok");
+        setMessage(ctrl, "");
+        onPlayerState("playing");
+        ctrl.video.play().catch(() => { });
+      } catch (error) {
+        if (ctrl.destroyed || token !== ctrl.token) return;
+        if (error && error.code === 7000) return;
+        attempt(index + 1);
+      }
+    };
+
+    attempt(0);
+  }
+
+  function mountPlayerOrEmpty() {
+    const match = state.watchMatch;
+    const streams = match.streams;
+
+    if (streams.length) {
+      const stream = streams[activeIndex] || null;
+      const key = streamKey(stream);
+      if (!playerCtrl) {
+        playerCtrl = createPlayer();
+        watchRefs.shell.replaceChildren(playerCtrl.frame);
+        lastStreamKey = key;
+        if (stream) playStream(playerCtrl, stream);
+        return;
+      }
+      if (stream && key !== lastStreamKey) {
+        lastStreamKey = key;
+        playStream(playerCtrl, stream);
+      }
+      return;
+    }
+
+    teardownPlayer();
+    lastStreamKey = "";
+    const empty = buildEmptyFrame(match);
+    watchRefs.emptyText = empty.text;
+    watchRefs.shell.replaceChildren(empty.frame);
+  }
+
+  function refreshWatch(match) {
+    state.watchMatch = match;
+    const maxIndex = Math.max(0, match.streams.length - 1);
+    if (activeIndex > maxIndex) activeIndex = maxIndex;
+    mountPlayerOrEmpty();
+    renderChannelsContent();
+    updateWatchMeta(true);
+  }
+
+  const POPUNDER_AD_URL = "https://capitalhospitals.org/1/2a1aa6764f2ac5eca6a9750b10d1d164";
+  const POPUNDER_RETRY_DELAYS = [500, 1500];
+
+  const POPUP_JOIN_SCHEMES = [
+    { bg: "linear-gradient(135deg,#43a047,#2e7d32)", color: "#fff",    shadow: "rgba(67,160,71,.40)" },
+    { bg: "linear-gradient(90deg,#1bcc26,#17b823)",  color: "#fff",    shadow: "rgba(27,204,38,.38)" },
+    { bg: "linear-gradient(90deg,#11f7e0,#0dcaba)",  color: "#003d36", shadow: "rgba(17,247,224,.38)" },
+    { bg: "linear-gradient(90deg,#ffd60a,#ffb703)",  color: "#3d2b00", shadow: "rgba(255,190,10,.42)" },
+    { bg: "linear-gradient(90deg,#ff5fa2,#ff2d78)",  color: "#fff",    shadow: "rgba(255,93,162,.38)" },
+    { bg: "linear-gradient(90deg,#8e5bff,#6a35ff)",  color: "#fff",    shadow: "rgba(142,91,255,.38)" }
+  ];
+
+  const popupAd = {
+    state: "idle",
+    retries: 0,
+    timer: null,
+    popupClosed: false,
+    closing: false,
+    shown: false
+  };
+
+  window.__cnptvPopupAd = popupAd;
+
+  function isMobileDevice() {
+    const ua = navigator.userAgent || navigator.vendor || "";
+    if (/android|iphone|ipad|ipod|iemobile|blackberry|opera mini|mobile/i.test(ua)) return true;
+    if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+    return false;
+  }
+
+  function adOpenTab(url) {
+    if (!url) return;
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 150);
+  }
+
+  function startPopunder() {
+    if (!POPUNDER_AD_URL) return;
+    if (!popupAd.popupClosed) return;
+    if (popupAd.state === "loading" || popupAd.state === "ready") return;
+    if (navigator.onLine === false) return;
+
+    clearTimeout(popupAd.timer);
+    popupAd.timer = null;
+    popupAd.state = "loading";
+
+    const adScript = document.createElement("script");
+    adScript.setAttribute("data-cfasync", "false");
+    adScript.setAttribute("fetchpriority", "high");
+    adScript.async = true;
+
+    adScript.onload = () => {
+      popupAd.state = "ready";
+      adScript.onload = adScript.onerror = null;
+    };
+
+    adScript.onerror = () => {
+      adScript.onload = adScript.onerror = null;
+      if (adScript.parentNode) adScript.parentNode.removeChild(adScript);
+      popupAd.state = "failed";
+      if (popupAd.retries < POPUNDER_RETRY_DELAYS.length) {
+        popupAd.timer = setTimeout(startPopunder, POPUNDER_RETRY_DELAYS[popupAd.retries++]);
+      }
+    };
+
+    adScript.src = POPUNDER_AD_URL;
+    document.body.appendChild(adScript);
+  }
+
+  function primeAdNetwork() {
+    if (document.querySelector("link[data-cnptv-ad-hint]")) return;
+    const preconnect = document.createElement("link");
+    preconnect.rel = "preconnect";
+    preconnect.href = "https://capitalhospitals.org/";
+    preconnect.setAttribute("data-cnptv-ad-hint", "");
+    document.head.appendChild(preconnect);
+
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "script";
+    preload.href = POPUNDER_AD_URL;
+    preload.setAttribute("fetchpriority", "high");
+    preload.setAttribute("data-cnptv-ad-hint", "");
+    document.head.appendChild(preload);
+  }
+
+  function dismissPopup(overlay, cleanup) {
+    if (!overlay || popupAd.closing || overlay.style.display === "none") return;
+    popupAd.closing = true;
+    overlay.style.transition = "opacity .2s";
+    overlay.style.opacity = "0";
+    overlay.style.pointerEvents = "none";
+    overlay.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      if (cleanup) cleanup();
+      popupAd.closing = false;
+      popupAd.popupClosed = true;
+      startPopunder();
+    }, 220);
+  }
+
+  function mountWatchPopup() {
+    if (popupAd.shown) return;
+    popupAd.shown = true;
+    primeAdNetwork();
+
+    const joinScheme = POPUP_JOIN_SCHEMES[Math.floor(Math.random() * POPUP_JOIN_SCHEMES.length)];
+
+    const closeMark = svgEl("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true" });
+    closeMark.append(
+      svgEl("line", { x1: "2.5", y1: "2.5", x2: "9.5", y2: "9.5", stroke: "#FFCC00", "stroke-width": "2", "stroke-linecap": "round" }),
+      svgEl("line", { x1: "9.5", y1: "2.5", x2: "2.5", y2: "9.5", stroke: "#FFCC00", "stroke-width": "2", "stroke-linecap": "round" })
+    );
+
+    const overlay = el("div", {
+      class: "popup-overlay",
+      id: "popup",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-labelledby": "popupTitle"
+    });
+    const btnClose = el("button", { class: "popup-close", id: "popupClose", type: "button", "aria-label": "Close Popup" }, [closeMark]);
+    const btnJoin = el("button", { class: "btn-popup btn-join-main", id: "btnJoinNow", type: "button" }, [el("span", { text: "JOIN NOW" })]);
+    const btnJoined = el("button", { class: "btn-popup btn-joined-main", id: "btnAlreadyJoined", type: "button", text: "Continue Watching" });
+
+    overlay.append(el("div", { class: "popup-box" }, [
+      btnClose,
+      el("div", { class: "popup-title", id: "popupTitle", text: "Follow Us" }),
+      el("div", { class: "popup-text" }, [el("b", { text: "CRICKET NEWS POINT" })]),
+      btnJoin,
+      btnJoined
+    ]));
+
+    btnJoin.style.background = joinScheme.bg;
+    btnJoin.style.color = joinScheme.color;
+    btnJoin.style.boxShadow = "0 5px 18px " + joinScheme.shadow;
+
+    const onKey = (event) => {
+      if (event.key === "Escape" || event.key === "Esc") dismissPopup(overlay, () => document.removeEventListener("keydown", onKey));
+    };
+    document.addEventListener("keydown", onKey);
+
+    btnJoin.addEventListener("click", () => {
+      if (isMobileDevice()) window.location.href = WHATSAPP_CHANNEL;
+      else adOpenTab(WHATSAPP_CHANNEL);
+      dismissPopup(overlay, () => document.removeEventListener("keydown", onKey));
+    });
+    btnJoined.addEventListener("click", () => dismissPopup(overlay, () => document.removeEventListener("keydown", onKey)));
+    btnClose.addEventListener("click", () => dismissPopup(overlay, () => document.removeEventListener("keydown", onKey)));
+
+    setTimeout(() => {
+      if (!popupAd.closing && popupAd.shown && !popupAd.popupClosed) document.body.appendChild(overlay);
+    }, 400);
+  }
+
+  function render() {
+    if (state.matches === null) {
+      if (view.type !== "loading") {
+        teardownPlayer();
+        dropHomeRefs();
+        buildLoading();
+        view = { type: "loading" };
+      }
+      return;
+    }
+
+    if (!state.route.id) {
+      if (view.type !== "home") {
+        teardownPlayer();
+        buildHome();
+      }
+      view = { type: "home" };
+      return;
+    }
+
+    const match = findMatch(state.route.id);
+    if (!match) {
+      teardownPlayer();
+      dropHomeRefs();
+      buildMissing();
+      view = { type: "missing" };
+      return;
+    }
+
+    if (view.type === "watch" && view.matchId === match.id) {
+      refreshWatch(match);
+      return;
+    }
+    teardownPlayer();
+    dropHomeRefs();
+    buildWatch(match);
+    view = { type: "watch", matchId: match.id };
+  }
+
+  async function loadSchedule() {
+    let list = null;
+    try {
+      const response = await fetch(SCHEDULE_URL, { cache: "no-store" });
+      if (response.ok) list = parseSchedule(await response.json());
+    } catch (error) {
+      list = null;
+    }
+    if (list && list.length) state.matches = list;
+    else if (!state.matches) state.matches = [];
+    render();
+    setTimeout(loadSchedule, REFRESH_MS);
+  }
+
+  function tick() {
+    state.now = Date.now();
+    if (view.type === "home") tickHome();
+    else if (view.type === "watch") updateWatchMeta(false);
+  }
+
+  readTheme();
+  render();
+  loadSchedule();
+  setInterval(tick, 1000);
+
+  window.addEventListener("popstate", () => {
+    state.route = readRoute();
+    window.scrollTo(0, 0);
+    render();
+  });
+
+  window.addEventListener("hashchange", () => {
+    normalizeLegacyHash();
+    state.route = readRoute();
+    window.scrollTo(0, 0);
+    render();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (popupAd.state !== "failed") return;
+    popupAd.retries = 0;
+    startPopunder();
+  });
+
+  window.addEventListener("online", () => {
+    if (popupAd.state === "loading" || popupAd.state === "ready") return;
+    popupAd.retries = 0;
+    startPopunder();
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && readRoute().id) window.location.reload();
+  });
 })();
+
 </script>
-</body>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4978c3a6902e4de7afad1e47ce5e4e5a"}'></script><!-- Cloudflare Pages Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d01fc9499084d3bbe7be040331e4e31","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bc4c03fbede193',t:'MTc5NzU3NzI5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bc4c03fbede193',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
