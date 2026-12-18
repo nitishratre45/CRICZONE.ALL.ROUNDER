@@ -712,174 +712,15 @@ img, svg, video { display: block; max-width: 100%; }
 .poster-logo b { display: grid; place-items: center; width: 100%; height: 100%; }
 
 
-.popup-overlay {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      background: rgba(0, 0, 0, .92);
-      display: flex;
-      padding: 12px;
-      z-index: 99999;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
 
-    .popup-box {
-      width: 100%;
-      max-width: 340px;
-      margin: auto;
-      background: #1C1D22;
-      border: 2px solid #00BFFF;
-      border-radius: 24px;
-      padding: 29px 20px 20px;
-      text-align: center;
-      position: relative;
-      box-shadow:
-        0 0 14px rgba(0, 191, 255, .30),
-        0 18px 40px rgba(0, 0, 0, .55);
-      animation: popIn .5s cubic-bezier(.175, .885, .32, 1.275) both;
-    }
 
-    @keyframes popIn {
-      0%   { opacity: 0; transform: scale(.8) translateY(30px) }
-      60%  { opacity: 1; transform: scale(1.03) translateY(-4px) }
-      100% { opacity: 1; transform: scale(1) translateY(0) }
-    }
+    
 
-    .popup-close {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 30px;
-      height: 30px;
-      padding: 0;
-      border: 1.5px solid rgba(255, 204, 0, .5);
-      border-radius: 50%;
-      background: rgba(255, 204, 0, .12);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-appearance: none;
-      appearance: none;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      transition: background .18s, border-color .18s, transform .18s;
-    }
+    
 
-    .popup-close::after {
-      content: '';
-      position: absolute;
-      top: -7px;
-      right: -7px;
-      bottom: -7px;
-      left: -7px;
-    }
+    
 
-    .popup-close:hover {
-      background: rgba(255, 204, 0, .22);
-      border-color: rgba(255, 204, 0, .8);
-    }
-
-    .popup-close:active { transform: scale(.9) }
-
-    .popup-close:focus-visible {
-      outline: 2px solid #ffcc00;
-      outline-offset: 2px;
-    }
-
-    .popup-close svg {
-      display: block;
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-      pointer-events: none;
-    }
-
-    .popup-title {
-      color: #ffcc00;
-      font-family: 'Acme', sans-serif;
-      font-size: clamp(21px, 6.4vw, 27px);
-      margin-bottom: 9px;
-    }
-
-    .popup-text {
-      margin-bottom: 22px;
-    }
-
-    .popup-text b {
-      color: #fff;
-      font-family: 'Amaranth', sans-serif;
-      font-size: clamp(16px, 4.8vw, 18px);
-      letter-spacing: .4px;
-      display: block;
-    }
-
-    .btn-popup {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      font-family: 'Amaranth', sans-serif;
-      cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-      touch-action: manipulation;
-      transition: transform .18s;
-    }
-
-    .btn-popup:active { transform: scale(.95) }
-
-    .btn-join-main {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      height: 50px;
-      padding: 0 18px;
-      margin-bottom: 10px;
-      border-radius: 9px;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: .8px;
-      color: #fff;
-      background: linear-gradient(180deg, #1ba7ff, #0a7fd8);
-      box-shadow: 0 5px 18px rgba(0, 150, 255, .30);
-      transition: transform .18s, filter .18s;
-    }
-
-    .btn-join-main:hover { filter: brightness(1.07) }
-
-    .btn-join-main svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .btn-joined-main {
-      display: block;
-      width: 90%;
-      height: 42px;
-      padding: 0 14px;
-      margin: 0 auto;
-      background: transparent;
-      color: #aab0bd;
-      font-size: 13px;
-      border: 1px solid rgba(255, 255, 255, .14);
-      border-radius: 9px;
-      transition: color .18s, border-color .18s, transform .18s;
-    }
-
-    .btn-joined-main:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, .32);
-    }
+    
 
     @media (max-width: 360px) {
       .popup-box { padding: 24px 16px 16px }
@@ -3167,7 +3008,6 @@ header .logo-img{display:none}
     mountPlayerOrEmpty();
     renderChannelsContent();
     updateWatchMeta(true);
-    mountWatchPopup();
   }
 
   function setDisclaimer(open) {
@@ -3596,19 +3436,6 @@ header .logo-img{display:none}
     state.route = readRoute();
     window.scrollTo(0, 0);
     render();
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible") return;
-    if (popupAd.state !== "failed") return;
-    popupAd.retries = 0;
-    startPopunder();
-  });
-
-  window.addEventListener("online", () => {
-    if (popupAd.state === "loading" || popupAd.state === "ready") return;
-    popupAd.retries = 0;
-    startPopunder();
   });
 
   window.addEventListener("pageshow", (event) => {
