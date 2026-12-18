@@ -35,7 +35,7 @@ var CRICZONE_CONF = {
     cricket:     { link: "/cricxzone/watch/cricket/",    idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/cricket/"   },
     willow:      { link: "/cricxzone/watch/willow/",     idMode: "param", idKey: "", viewAllLink: "/cricxzone/watch/willow/"    },
     fancode:     { link: "/cricxzone/watch/fancode/", playerLink: "/cricxzone/watch/fancode/player/", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/fancode/" },
-    worldSports: { link: "/cricxzone/#worldSportsSection", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/#worldSportsSection" },
+    worldSports: { link: "/cricxzone/#worldSportsSection", playerLink: "/cricxzone/watch/wwsports/", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/#worldSportsSection" },
     sonyLiv:     { link: "/cricxzone/watch/sliv/",       idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/sliv/"      }
   },
 
