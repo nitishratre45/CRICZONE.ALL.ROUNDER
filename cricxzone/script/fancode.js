@@ -278,7 +278,7 @@
             var lang = langs[j];
             var href = escapeHtml(buildPlayerUrl(id, lang.code));
             var lbl  = escapeHtml(lang.label);
-            buttons += '<a class="md-watch-btn" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + lbl + ' (opens in new tab)">' +
+            buttons += '<a class="md-watch-btn" href="' + href + '" aria-label="Watch ' + lbl + '">' +
               '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span><span>' + escapeHtml(watchLabel) + '</span><span class="md-watch-language">' + lbl + '</span></a>';
           }
           if (buttons) watchHtml = '<div class="md-actions">' + buttons + '</div>';
