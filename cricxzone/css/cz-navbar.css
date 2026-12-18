@@ -149,3 +149,80 @@ body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
   #app-header .cz-logo-img{width:clamp(104px,31vw,116px)!important}
   #app-header #viewerBadge.cz-counter-inline{transform:scale(.60)!important;max-width:94px!important}
 }
+
+/* Prevent the live counter from overlapping the Home control on narrow phones.
+   Use real compact dimensions rather than transform scaling (which keeps the old layout width). */
+@media(max-width:760px){
+  #app-header{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow:visible!important;
+    gap:7px!important;
+    padding-left:9px!important;
+    padding-right:9px!important;
+  }
+  #app-header .hamburger{
+    flex:0 0 30px!important;
+    width:30px!important;
+    min-width:30px!important;
+  }
+  #app-header .logo{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:34vw!important;
+  }
+  #app-header .cz-logo-img{
+    width:100%!important;
+    max-width:132px!important;
+    min-width:0!important;
+    height:auto!important;
+  }
+  #app-header #viewerBadge.cz-counter-inline{
+    box-sizing:border-box!important;
+    flex:0 1 104px!important;
+    width:104px!important;
+    min-width:0!important;
+    max-width:104px!important;
+    margin-left:auto!important;
+    padding:2px 3px!important;
+    gap:0!important;
+    transform:none!important;
+    overflow:hidden!important;
+  }
+  #app-header #viewerBadge.cz-counter-inline .cz-global-total,
+  #app-header #viewerBadge.cz-counter-inline .cz-global-live{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    gap:2px!important;
+    padding:1px 2px!important;
+    font-size:6px!important;
+    letter-spacing:0!important;
+  }
+  #app-header #viewerBadge.cz-counter-inline #totalVisits,
+  #app-header #viewerBadge.cz-counter-inline #liveWatching{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    padding:1px 3px!important;
+    font-size:7px!important;
+  }
+  #app-header #viewerBadge.cz-counter-inline #counterServer{
+    display:none!important;
+  }
+  #app-header .profile-btn{
+    box-sizing:border-box!important;
+    flex:0 0 29px!important;
+    width:29px!important;
+    min-width:29px!important;
+    height:29px!important;
+    margin:0!important;
+  }
+}
+@media(max-width:370px){
+  #app-header{gap:5px!important;padding-left:7px!important;padding-right:7px!important}
+  #app-header .logo{max-width:30vw!important}
+  #app-header #viewerBadge.cz-counter-inline{
+    flex-basis:88px!important;width:88px!important;max-width:88px!important
+  }
+  #app-header #viewerBadge.cz-counter-inline .cz-global-total,
+  #app-header #viewerBadge.cz-counter-inline .cz-global-live{font-size:5.5px!important}
+}
