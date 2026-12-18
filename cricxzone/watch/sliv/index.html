@@ -206,10 +206,10 @@
         @keyframes fadeIn { to { opacity: 1; } }
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
         @keyframes spin { 100% { transform: rotate(360deg); } }
-        /* In-page Sony LIV playbox; stream URL stays out of the address bar. */
-        .cz-playbox{position:fixed;inset:60px 0 0;z-index:25;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.9);backdrop-filter:blur(10px)}
-        .cz-playbox.open{display:flex}
-        .cz-playbox-panel{position:relative;width:min(100%,960px);background:#080d14;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.65)}
+        /* Inline Sony LIV player: stays in normal page flow, never covers the event list. */
+        .cz-playbox{position:relative;display:none;width:min(100%,1000px);margin:18px auto 24px;padding:0;background:transparent;scroll-margin-top:82px}
+        .cz-playbox.open{display:block}
+        .cz-playbox-panel{position:relative;width:100%;background:#080d14;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.38)}
         .cz-playbox-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#101722}
         .cz-playbox-title{min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .cz-playbox-close{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#202a38;color:#fff;font-size:22px;cursor:pointer}
@@ -219,7 +219,7 @@
         .watch-main-btn{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:10px;background:linear-gradient(110deg,#ff8a00,#ff5b00);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 7px 20px rgba(249,115,22,.2);transition:transform .2s,filter .2s}
         .watch-main-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
         .watch-main-btn:active{transform:scale(.98)}
-        @media(max-width:600px){.cz-playbox{padding:10px}.cz-playbox-panel{border-radius:13px}.cz-playbox-head{padding:10px 12px}}
+        @media(max-width:600px){.cz-playbox{width:100%;margin:12px auto 18px;padding:0}.cz-playbox-panel{border-radius:13px}.cz-playbox-head{padding:10px 12px}}
 
         @media (max-width: 600px) {
             .logo-area h1 { font-size: 1.8rem; }
@@ -919,13 +919,17 @@
         let czHlsInstance = null;
         const czPlaybox = document.getElementById('czPlaybox');
         const czPlayVideo = document.getElementById('czPlayboxVideo');
+        const czMatchesGrid = document.getElementById('matches-grid');
+        if(czPlaybox && czMatchesGrid && czMatchesGrid.parentNode){
+            czMatchesGrid.parentNode.insertBefore(czPlaybox, czMatchesGrid.parentNode.firstChild);
+        }
         const czPlayTitle = document.getElementById('czPlayboxTitle');
         const czPlayNote = document.getElementById('czPlayboxNote');
         function closePlaybox(){
             if(!czPlaybox||!czPlayVideo)return;
             czPlayVideo.pause();czPlayVideo.removeAttribute('src');czPlayVideo.load();
             if(czHlsInstance){czHlsInstance.destroy();czHlsInstance=null;}
-            czPlaybox.classList.remove('open');document.body.classList.remove('locked');
+            czPlaybox.classList.remove('open');
             if(czPlayNote) czPlayNote.textContent='Stream closed.';
             const cleanUrl=new URL(window.location.href);
             cleanUrl.searchParams.delete('event');
@@ -950,7 +954,8 @@
                 return;
             }
             czPlayTitle.textContent=title||'Sony LIV Live';czPlayNote.textContent='Connecting to stream…';
-            czPlaybox.classList.add('open');document.body.classList.add('locked');
+            czPlaybox.classList.add('open');
+            if(restoreOnly){requestAnimationFrame(function(){czPlaybox.scrollIntoView({behavior:'smooth',block:'start'});});}
             if(eventId && !restoreOnly){
                 const playerUrl=new URL(window.location.href);
                 playerUrl.searchParams.set('event',eventId);
@@ -978,8 +983,8 @@
         };
         const czPlayboxClose = document.getElementById('czPlayboxClose');
         if (czPlayboxClose) czPlayboxClose.addEventListener('click', closePlaybox);
-        if (czPlaybox) czPlaybox.addEventListener('click', function(e){ if(e.target===czPlaybox) closePlaybox(); });
-        document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlaybox();});
+        // Inline player has no backdrop; Escape still stops playback when it is open.
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&czPlaybox&&czPlaybox.classList.contains('open'))closePlaybox();});
         async function fetchMatches() {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 10000);
