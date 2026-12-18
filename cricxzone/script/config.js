@@ -35,7 +35,7 @@ var CRICZONE_CONF = {
     cricket:     { link: "/cricxzone/watch/cricket/",    idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/cricket/"   },
     willow:      { link: "/cricxzone/watch/willow/",     idMode: "param", idKey: "", viewAllLink: "/cricxzone/watch/willow/"    },
     fancode:     { link: "/cricxzone/watch/fancode/", playerLink: "/cricxzone/watch/fancode/player/", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/fancode/" },
-    worldSports: { link: "/cricxzone/watch/wwsports/",   idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/wwsports/"  },
+    worldSports: { link: "/cricxzone/#worldSportsSection", idMode: "param", idKey: "id", viewAllLink: "/cricxzone/#worldSportsSection" },
     sonyLiv:     { link: "/cricxzone/watch/sliv/",       idMode: "param", idKey: "id", viewAllLink: "/cricxzone/watch/sliv/"      }
   },
 
@@ -64,12 +64,11 @@ var CRICZONE_CONF = {
   heroMatches: []
 };
 
-window.CRICZONE_CONFIG      = CRICZONE_CONF;
 window.CRICZONE_CONFIG = CRICZONE_CONF;
 
 window.CRICZONEHelper = (function () {
   function buildUrl(sectionCfg, eventId) {
-    var cfg = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG || {};
+    var cfg = window.CRICZONE_CONFIG || {};
     var siteBase = String(cfg.siteBase || "").replace(/\/+$/, "");
     var base = String(sectionCfg && sectionCfg.link || "");
     if (!base) return "";
