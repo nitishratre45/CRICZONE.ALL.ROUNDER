@@ -1921,6 +1921,32 @@ header .logo-img{display:none}
  if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();drawer.querySelectorAll('.dr-item,.dr-sub-item').forEach(x=>x.style.display=(!q||x.textContent.toLowerCase().includes(q))?'':'none');const sub=document.getElementById('drSub'),sep=drawer.querySelector('.dr-sep');if(sub)sub.style.display=q?'none':'';if(sep)sep.style.display=q?'none':'';});
 })();
 </script>
+<style>
+/* Highlight the current World Sports destination in the shared orange CRICZONE theme */
+#drawer .dr-sub-item[href*="#worldSportsSection"]{color:#b4b8c5!important}
+#drawer .dr-sub-item[aria-current="page"]{color:#fff!important;background:linear-gradient(90deg,rgba(245,85,5,.20),rgba(245,85,5,.04))!important;font-weight:800!important}
+#drawer .dr-sub-item[aria-current="page"]::before{background:#f55505!important;opacity:1!important;box-shadow:0 0 8px rgba(245,85,5,.65)}
+#drawer .dr-sub-item[aria-current="page"]{border-left:2px solid #f55505!important}
+</style>
+<script>
+(function(){
+ function markCurrentWorldSports(){
+  var drawer=document.getElementById('drawer');
+  if(!drawer)return;
+  var path=location.pathname.replace(/\\/+$/,'/');
+  if(!path.includes('/watch/wwsports/'))return;
+  var link=drawer.querySelector('.dr-sub-item[href*="#worldSportsSection"]');
+  if(link){
+   link.setAttribute('aria-current','page');
+   var acc=drawer.querySelector('.dr-acc');
+   var sub=document.getElementById('drSub');
+   if(acc){acc.setAttribute('aria-expanded','true');}
+   if(sub)sub.classList.add('open');
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',markCurrentWorldSports,{once:true});else markCurrentWorldSports();
+})();
+</script>
 <div id="root"></div>
 <script>
 (() => {
