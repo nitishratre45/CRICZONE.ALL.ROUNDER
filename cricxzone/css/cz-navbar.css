@@ -1,0 +1,60 @@
+/* CRICZONE shared navigation system — all watch pages */
+body{padding-top:0!important}
+#app-header{
+  position:sticky!important;top:0!important;z-index:1000!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:64px!important;min-height:64px!important;max-height:64px!important;
+  margin:0!important;padding:0 clamp(18px,4vw,50px)!important;
+  gap:clamp(18px,2vw,28px)!important;overflow:visible!important;
+  background:rgba(5,8,13,.96)!important;border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important
+}
+#app-header .hamburger{
+  display:flex!important;position:relative!important;order:0!important;flex:0 0 36px!important;
+  align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;
+  margin:0!important;padding:0!important
+}
+#app-header .logo{
+  display:inline-flex!important;position:relative!important;order:1!important;flex:0 0 auto!important;
+  align-items:center!important;min-width:0!important;margin:0!important;padding:0!important;
+  color:#f4f7ff!important;text-decoration:none!important
+}
+#app-header .cz-wordmark{
+  display:inline-flex!important;align-items:center!important;
+  font-family:Inter,Arial,sans-serif!important;font-size:clamp(27px,2vw,32px)!important;
+  font-weight:900!important;letter-spacing:-1.35px!important;line-height:1!important;
+  color:#f4f7ff!important;white-space:nowrap!important
+}
+#app-header .cz-wordmark>span{color:#9be15d!important}
+#app-header #viewerBadge.cz-counter-inline{
+  display:inline-flex!important;position:static!important;inset:auto!important;order:2!important;
+  flex:0 0 auto!important;margin:0 0 0 auto!important;transform:none!important
+}
+#app-header .profile-btn{
+  display:inline-flex!important;position:relative!important;order:3!important;flex:0 0 36px!important;
+  align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;margin:0!important
+}
+/* Keep the slide-out menu aligned identically on every watch route. */
+.drawer{
+  position:fixed!important;top:0!important;left:0!important;
+  width:min(354px,88vw)!important;max-width:354px!important;height:100vh!important;height:100dvh!important;
+  z-index:1200!important
+}
+.scrim{position:fixed!important;inset:0!important;z-index:1190!important}
+@media(max-width:760px){
+  #app-header{
+    height:58px!important;min-height:58px!important;max-height:58px!important;
+    padding:0 18px!important;gap:16px!important
+  }
+  #app-header .cz-wordmark{font-size:24px!important;letter-spacing:-1px!important}
+  #app-header #viewerBadge.cz-counter-inline{transform:scale(.88)!important;transform-origin:right center!important}
+  #app-header .profile-btn{width:34px!important;height:34px!important;min-width:34px!important}
+  .drawer{width:min(354px,88vw)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #app-header *,.drawer,.scrim{transition:none!important;animation:none!important}
+}
