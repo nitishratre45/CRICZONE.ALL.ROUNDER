@@ -927,6 +927,9 @@
             if(czHlsInstance){czHlsInstance.destroy();czHlsInstance=null;}
             czPlaybox.classList.remove('open');document.body.classList.remove('locked');
             if(czPlayNote) czPlayNote.textContent='Stream closed.';
+            const cleanUrl=new URL(window.location.href);
+            cleanUrl.searchParams.delete('event');
+            history.replaceState({},'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
         }
         let czHlsLoadPromise = null;
         function loadHlsLibrary(){
@@ -940,7 +943,7 @@
             });
             return czHlsLoadPromise;
         }
-        window.openPlaybox=async function(title,videoUrl){
+        window.openPlaybox=async function(title,videoUrl,eventId,restoreOnly){
             if(!videoUrl){showToast('Stream URL is not available.');return;}
             if (!czPlaybox || !czPlayVideo || !czPlayTitle || !czPlayNote) {
                 showToast('Player is unavailable. Please refresh the page.');
@@ -948,6 +951,11 @@
             }
             czPlayTitle.textContent=title||'Sony LIV Live';czPlayNote.textContent='Connecting to stream…';
             czPlaybox.classList.add('open');document.body.classList.add('locked');
+            if(eventId && !restoreOnly){
+                const playerUrl=new URL(window.location.href);
+                playerUrl.searchParams.set('event',eventId);
+                history.pushState({czPlayer:true},'',playerUrl.pathname+playerUrl.search+playerUrl.hash);
+            }
             if(czHlsInstance){czHlsInstance.destroy();czHlsInstance=null;}
             czPlayVideo.pause();czPlayVideo.removeAttribute('src');czPlayVideo.load();
             const isHls=/\.m3u8(?:$|[?#])/i.test(videoUrl);
@@ -982,6 +990,7 @@
                 if (data.matches && Array.isArray(data.matches)) {
                     allMatches = data.matches;
                     renderMatches(allMatches);
+                    restorePlayboxFromUrl();
                 } else throw new Error("Invalid events feed");
             } catch (error) {
                 const message = error.name === 'AbortError'
@@ -995,6 +1004,32 @@
             } finally { clearTimeout(timeoutId); }
         }
         window.fetchMatches = fetchMatches;
+
+        // Stable event key stored in the URL so the selected player survives refresh/share.
+        function getSonyEventId(match) {
+            const directId = match.id || match.event_id || match.match_id || match.content_id || match.asset_id;
+            if (directId !== undefined && directId !== null && String(directId).trim()) return String(directId).trim();
+            const title = match.match_name || match.event_name || 'sony-live-event';
+            const date = match.start_time || match.startTime || match.date || match.start_date || '';
+            return (String(title) + '-' + String(date)).toLowerCase()
+                .normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'')
+                .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,110) || 'sony-live-event';
+        }
+
+        function restorePlayboxFromUrl() {
+            const wantedId = new URLSearchParams(window.location.search).get('event');
+            if (!wantedId) return;
+            const match = allMatches.find(item => getSonyEventId(item) === wantedId);
+            if (!match) return;
+            const title = match.match_name && match.match_name.trim() !== '' ? match.match_name : match.event_name;
+            const streamUrl = match.pub_url || match.video_url || match.dai_url || '';
+            if (streamUrl) window.openPlaybox(title, streamUrl, wantedId, true);
+        }
+
+        window.addEventListener('popstate', function(){
+            if (!new URLSearchParams(window.location.search).has('event')) closePlaybox();
+            else restorePlayboxFromUrl();
+        });
 
         function renderMatches(data) {
             grid.innerHTML = '';
@@ -1057,7 +1092,7 @@
 
                 grid.appendChild(card);
                 const watchButton = card.querySelector('.watch-main-btn');
-                if (watchButton) watchButton.addEventListener('click', function(){ openPlaybox(title, streamUrl); });
+                if (watchButton) watchButton.addEventListener('click', function(){ openPlaybox(title, streamUrl, getSonyEventId(match), false); });
             });
         }
 
