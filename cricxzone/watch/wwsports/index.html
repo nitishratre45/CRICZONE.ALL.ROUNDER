@@ -1774,18 +1774,25 @@ header .logo-img{display:none}
  function markCurrentWorldSports(){
   var drawer=document.getElementById('drawer');
   if(!drawer)return;
-  var path=location.pathname.replace(/\\/+$/,'/');
-  if(!path.includes('/watch/wwsports/'))return;
-  var link=drawer.querySelector('.dr-sub-item[href*="#worldSportsSection"]');
+  if(location.pathname.indexOf('/watch/wwsports')===-1)return;
+  drawer.querySelectorAll('[aria-current="page"]').forEach(function(item){
+   item.removeAttribute('aria-current');
+  });
+  var link=drawer.querySelector('.dr-sub-item[href*="/watch/wwsports/"]');
   if(link){
    link.setAttribute('aria-current','page');
    var acc=drawer.querySelector('.dr-acc');
    var sub=document.getElementById('drSub');
-   if(acc){acc.setAttribute('aria-expanded','true');}
+   if(acc)acc.setAttribute('aria-expanded','true');
    if(sub)sub.classList.add('open');
   }
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',markCurrentWorldSports,{once:true});else markCurrentWorldSports();
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',markCurrentWorldSports,{once:true});
+ }else{
+  markCurrentWorldSports();
+ }
+
 })();
 </script>
 <div id="root"></div>
