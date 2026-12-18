@@ -76,3 +76,15 @@
     gap: 0.65rem;
   }
 }
+
+/* FanCode event artwork: preserve the complete poster so player faces are not cropped. */
+#fancodeTrack .md-thumb {
+  background: #080e14;
+}
+#fancodeTrack .md-thumb img {
+  object-fit: contain;
+  object-position: center center;
+}
+#fancodeTrack .md-card:hover .md-thumb img {
+  transform: none;
+}
