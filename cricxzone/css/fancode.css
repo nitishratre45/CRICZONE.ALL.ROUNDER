@@ -95,10 +95,9 @@
 /* FanCode carousel: keep complete cards inside the row while retaining horizontal swipe */
 .fancode-carousel-wrapper{width:100%;min-width:0;overflow:hidden}
 .fancode-track{width:100%;min-width:0;box-sizing:border-box;padding:6px 0 14px;gap:clamp(12px,1.2vw,20px);overscroll-behavior-x:contain;scroll-snap-type:x proximity}
-#fancodeTrack .md-card{flex:0 0 clamp(270px,29vw,374px);width:clamp(270px,29vw,374px);max-width:calc(100vw - 40px);scroll-snap-align:start}
+#fancodeTrack .md-card{flex:0 0 var(--home-card-width);width:var(--home-card-width);max-width:calc(100vw - 40px);scroll-snap-align:start}
 #fancodeTrack .md-card:last-child{margin-right:2px}
-@media(max-width:760px){.fancode-track{padding:6px 2px 14px;gap:12px}#fancodeTrack .md-card{flex-basis:min(88vw,374px);width:min(88vw,374px)}}
-@media(max-width:380px){#fancodeTrack .md-card{flex-basis:90vw;width:90vw}}
+@media(max-width:760px){.fancode-track{padding:6px 2px 14px;gap:12px}#fancodeTrack .md-card{flex-basis:var(--home-card-width);width:var(--home-card-width)}}
 
 /* Ensure FanCode artwork fills every card edge-to-edge */
 #fancodeTrack .md-thumb{width:100%;aspect-ratio:16/9;overflow:hidden;background:#080e14}
