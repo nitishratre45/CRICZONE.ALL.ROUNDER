@@ -1954,6 +1954,31 @@
  #app-header #viewerBadge.cz-counter-inline{gap:0!important;transform:scale(.92);transform-origin:right center}
 }
 </style>
+<style id="cz-fancode-shared-navbar-fix">
+/* FanCode listing: use the compact shared CRICZONE navigation, not page-specific defaults. */
+body{padding-top:0!important}
+body>header#app-header,#app-header{
+ position:sticky!important;top:0!important;z-index:1000!important;
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;gap:clamp(10px,2vw,20px)!important;
+ width:100%!important;max-width:none!important;min-height:60px!important;height:60px!important;
+ margin:0!important;padding:0 clamp(14px,3vw,28px)!important;
+ background:rgba(5,8,13,.94)!important;border:0!important;
+ border-bottom:1px solid rgba(255,255,255,.07)!important;
+ box-shadow:none!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important
+}
+#app-header .hamburger{display:flex!important;position:relative!important;order:0!important;flex:0 0 36px!important;width:36px!important;height:36px!important;margin:0!important}
+#app-header .logo{display:inline-flex!important;order:1!important;align-items:center!important;flex:0 0 auto!important;min-width:0!important;margin:0!important;padding:0!important;color:#f4f7ff!important;text-decoration:none!important;font-family:Inter,Arial,sans-serif!important}
+#app-header .cz-wordmark{display:inline-flex!important;align-items:center!important;font-family:Inter,Arial,sans-serif!important;font-size:clamp(22px,2vw,29px)!important;font-weight:900!important;letter-spacing:-1.25px!important;line-height:1!important;color:#f4f7ff!important;white-space:nowrap!important}
+#app-header .cz-wordmark>span{color:#9be15d!important}
+#app-header #viewerBadge.cz-counter-inline{display:inline-flex!important;order:2!important;position:static!important;inset:auto!important;flex:0 0 auto!important;margin:0 0 0 auto!important;transform:none!important}
+#app-header .profile-btn{display:inline-flex!important;order:3!important;position:static!important;flex:0 0 36px!important;width:36px!important;height:36px!important;margin:0!important}
+@media(max-width:760px){
+ body>header#app-header,#app-header{height:54px!important;min-height:54px!important;padding:0 12px!important;gap:12px!important}
+ #app-header .cz-wordmark{font-size:22px!important}
+ #app-header #viewerBadge.cz-counter-inline{transform:scale(.9)!important;transform-origin:right center!important}
+}
+</style>
 </head>
     <body data-counter-mount="app-header">
         <header id="app-header">
