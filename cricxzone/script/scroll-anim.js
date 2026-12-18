@@ -44,7 +44,7 @@
   var alreadyPlayed = false;
   try { alreadyPlayed = window.sessionStorage.getItem(SEEN_KEY) === "1"; } catch (e) { alreadyPlayed = false; }
 
-  var animating = canObserve && FORCE && !reducedMotion() && !alreadyPlayed;
+  var animating = canObserve && (FORCE || !reducedMotion()) && !alreadyPlayed;
 
   if (!animating) {
     /* Safety net: if the page was restored from the back/forward cache
@@ -60,6 +60,7 @@
   try { window.sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
 
   root.classList.add("md-anim");
+  if (FORCE && reducedMotion()) root.classList.add("md-anim-forced");
   var TARGETS = [
     ".poster-wrapper",
     ".section-hd",
