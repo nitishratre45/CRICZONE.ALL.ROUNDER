@@ -275,15 +275,10 @@
           watchHtml = '<div class="md-actions"><span class="md-watch-btn md-coming-soon">' + escapeHtml(comingSoonLabel) + '</span></div>';
         } else {
           var langs = getLanguages(m);
-          var buttons = '';
-          for (var j = 0; j < langs.length; j++) {
-            var lang = langs[j];
-            var href = escapeHtml(buildPlayerUrl(id, lang.key || lang.code));
-            var lbl  = escapeHtml(lang.label);
-            buttons += '<a class="md-watch-btn" href="' + href + '" aria-label="Watch ' + lbl + '">' +
-              '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span><span>' + escapeHtml(watchLabel) + '</span><span class="md-watch-language">' + lbl + '</span></a>';
-          }
-          if (buttons) watchHtml = '<div class="md-actions">' + buttons + '</div>';
+          var lang = langs[0] || { key: 'en', code: 'en' };
+          var href = escapeHtml(buildPlayerUrl(id, lang.key || lang.code));
+          watchHtml = '<div class="md-actions"><a class="md-watch-btn" href="' + href + '" aria-label="Watch ' + imgAlt + '">' +
+            '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span><span>' + escapeHtml(watchLabel) + '</span></a></div>';
         }
       }
       if (!watchHtml && !isUpcoming) watchHtml = '<div class="md-actions"><span class="md-soon">Event details soon</span></div>';
@@ -299,7 +294,9 @@
         matchupHtml = '<div class="md-event-title">' + escapeHtml(rawTitle) + '</div>';
       }
 
-      html += '<article class="md-card md-' + status.className + '" data-match-id="' + escapeHtml(id) + '">' +
+      var cardLangs = getLanguages(m);
+      var cardWatchHref = id && !isUpcoming ? buildPlayerUrl(id, (cardLangs[0] || {}).key || (cardLangs[0] || {}).code || 'en') : '';
+      html += '<article class="md-card md-' + status.className + '" data-match-id="' + escapeHtml(id) + '" data-watch-href="' + escapeHtml(cardWatchHref) + '">' +
         '<div class="md-thumb">' +
           '<img src="' + imgSrc + '" alt="' + imgAlt + '" ' +
                (i < EAGER_CARDS ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async" ' +
@@ -320,6 +317,13 @@
     html += mdViewAllCard(viewAllLink, viewAllLabel);
     track.innerHTML = html;
   }
+
+  track.addEventListener('click', function (e) {
+    var card = e.target.closest('.md-card[data-watch-href]');
+    if (!card || e.target.closest('a, button')) return;
+    var href = card.getAttribute('data-watch-href');
+    if (href) window.location.assign(href);
+  });
 
   var STAMP = String(Date.now());
   var SNAPSHOT_URL = apis.fanCodeSnapshot || apis.fancodeSnapshot || '';
