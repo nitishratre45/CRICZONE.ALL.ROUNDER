@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="72" viewBox="0 0 360 72" role="img" aria-labelledby="title">
+<title id="title">CRICZONE</title>
+<defs>
+  <linearGradient id="cric" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#c5ff62"/><stop offset=".48" stop-color="#8fe832"/><stop offset="1" stop-color="#45c91d"/></linearGradient>
+  <linearGradient id="zone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dce4eb"/></linearGradient>
+  <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g font-family="Arial Black,Arial,Helvetica,sans-serif" font-size="59" font-weight="900" font-style="italic" letter-spacing="-3.2">
+  <text x="4" y="57" fill="url(#cric)" filter="url(#glow)">CRIC</text>
+  <text x="145" y="57" fill="url(#zone)">ZONE</text>
+</g>
+</svg>
