@@ -322,7 +322,7 @@ grid.addEventListener('click',function(e){var b=e.target.closest('[data-play-ind
 channelSelect.addEventListener('change',function(){playStream(Number(channelSelect.value)||0);});
 document.getElementById('playerClose').addEventListener('click',closePlayer);
 modal.addEventListener('click',function(e){if(e.target===modal)closePlayer();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();if(modal.classList.contains('open'))closePlayer();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closePlayer();});
 var params=new URLSearchParams(location.search),wanted=params.get('id'),wantedSrc=Math.max(0,Number(params.get('src'))||0);
 load();
 var initialTimer=setInterval(function(){if(all.length&&wanted){clearInterval(initialTimer);var m=all.find(function(x){return String(x.id)===wanted;});if(m){openPlayer(m,wantedSrc);wanted='';}}},250);
