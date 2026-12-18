@@ -270,6 +270,23 @@ body.player-active #tgBadge{display:none!important}
 .cz-match-panel h1{font-size:18px}.cz-match-actions{align-self:flex-start}.cz-stream-panel{padding:15px}.cz-stream-features{grid-template-columns:1fr;gap:8px}
 .cz-feature{padding:11px}.cz-watch-bottom{font-size:9px}}
 </style>
+
+<style id="cz-standard-header-style">
+#app-header.cz-standard-header{position:sticky;top:0;z-index:1000;width:100%;height:72px;padding:0 4%;background:rgba(5,8,13,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.cz-header-inner{position:relative;width:100%;max-width:1500px;height:100%;margin:0 auto;display:flex;align-items:center;gap:25px}
+.cz-menu-btn{width:38px;height:38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:4px;border:0;background:transparent;cursor:pointer}
+.cz-menu-btn i{display:block;width:27px;height:3px;border-radius:4px;background:#f5f8fa;transition:width .2s}
+.cz-menu-btn i:nth-child(2){width:18px}.cz-menu-btn:hover i:nth-child(2){width:27px}
+.cz-header-logo{font-family:Inter,Arial,sans-serif;font-size:clamp(22px,2vw,29px);font-weight:900;letter-spacing:-1.25px;line-height:1;color:#f4f7ff;text-decoration:none;white-space:nowrap}
+.cz-header-logo span{color:#9be15d}
+.cz-home-btn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(212,175,55,.58);background:linear-gradient(145deg,rgba(212,175,55,.15),rgba(212,175,55,.05));color:#f4ce57;text-decoration:none;transition:.2s}
+.cz-home-btn:hover{background:rgba(212,175,55,.2);box-shadow:0 7px 20px rgba(212,175,55,.16)}
+.cz-header-menu{position:absolute;top:calc(100% - 3px);left:0;z-index:1001;min-width:210px;padding:9px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:#0d151d;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.cz-header-menu[hidden]{display:none}
+.cz-header-menu a{display:block;padding:11px 13px;border-radius:8px;color:#dce7ed;text-decoration:none;font-size:13px;font-weight:700}
+.cz-header-menu a:hover{background:rgba(184,255,53,.1);color:#caff55}
+@media(max-width:700px){#app-header.cz-standard-header{height:64px;padding:0 15px}.cz-header-inner{gap:17px}.cz-menu-btn{width:34px}.cz-header-logo{font-size:22px}.cz-home-btn{width:36px;height:36px}}
+</style>
 </head>
 <body>
 
@@ -286,19 +303,21 @@ body.player-active #tgBadge{display:none!important}
 <div id="status"></div>
 <div id="czTelegramPopup" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Join CRICZONE Telegram"><div class="cz-pop-card"><button class="cz-pop-close" id="czPopClose" type="button" aria-label="Close">×</button><div class="cz-pop-icon">✈</div><h3>JOIN CRICZONE</h3><p>Get live match updates, stream news and the latest cricket coverage.</p><a class="cz-pop-join" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM ↗</a></div></div>
 
-<header id="app-header">
-  <div id="header-inner">
-    <div class="logo-wrap">
-      <div class="logo-icon" aria-label="CRICZONE player spotlight"><img id="cz-navbar-player" src="https://www.bcci.tv/_next/image?q=75&url=%2Fapi%2Fteam-assets%3Fpathname%3Dsquad%252F11326.png%26brand%3Dbcci%26fallback%3Dfallback-player-men&w=3840" alt="Rohit Sharma"></div>
-      <div>
-        <div class="logo-text">CRICZONE</div>
-        <div class="logo-sub">FanCode Live Network</div>
-      </div>
-    </div>
-    <button id="theme-toggle">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      Light Mode
+<header id="app-header" class="cz-standard-header">
+  <div class="cz-header-inner">
+    <button class="cz-menu-btn" id="cz-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">
+      <i></i><i></i><i></i>
     </button>
+    <a href="/cricxzone/" class="cz-header-logo" aria-label="CRICZONE home"><span>CRIC</span>ZONE</a>
+    <div class="cz-header-menu" id="cz-header-menu" hidden>
+      <a href="/cricxzone/">Home</a>
+      <a href="/cricxzone/watch/cricket/">Cricket 24×7</a>
+      <a href="/cricxzone/watch/football/">Football 24×7</a>
+      <a href="/cricxzone/watch/fancode/">FanCode</a>
+    </div>
+    <a class="cz-home-btn" href="/cricxzone/" aria-label="Home" title="Home">
+      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg>
+    </a>
   </div>
 </header>
 <main id="cz-player-page">
@@ -425,11 +444,7 @@ function toEngineProxy(u,idx){
 
 /* ─── THEME ─── */
 var isLight=false;
-$themeBtn.addEventListener('click',function(){
-  isLight=!isLight;
-  if(isLight){document.documentElement.style.setProperty('--paper','#ede5cf');document.documentElement.style.setProperty('--paper2','#fdf8e8');$themeBtn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark Mode';}
-  else{document.documentElement.style.setProperty('--paper','#f6f0df');document.documentElement.style.setProperty('--paper2','#ffffff');$themeBtn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Light Mode';}
-});
+if($themeBtn){$themeBtn.addEventListener('click',function(){isLight=!isLight;document.documentElement.style.setProperty('--paper',isLight?'#ede5cf':'#070b10');document.documentElement.style.setProperty('--paper2',isLight?'#fdf8e8':'#101820');});}
 
 /* ─── TOAST ─── */
 function toast(msg,type,dur){$status.textContent=msg;$status.className="show "+(type||"ok");if(_stTmr)clearTimeout(_stTmr);if(dur!==0)_stTmr=setTimeout(function(){$status.className="";_stTmr=null;},dur||4000);}
@@ -1003,5 +1018,17 @@ document.addEventListener('DOMContentLoaded',main);
 })();
 </script>
 <script id="cz-telegram-popup-script">(function(){var timer=null,shown=false,popup=document.getElementById('czTelegramPopup'),close=document.getElementById('czPopClose');window.clearTelegramPopupTimer=function(){if(timer){clearTimeout(timer);timer=null;}};window.closeTelegramPopup=function(){if(popup){popup.classList.remove('show');popup.setAttribute('aria-hidden','true');}};window.scheduleTelegramPopupAfterPlayback=function(){if(shown||timer||!popup)return;var video=document.getElementById('player');if(!video)return;var onPlaying=function(){video.removeEventListener('playing',onPlaying);timer=setTimeout(function(){timer=null;if(!document.body.classList.contains('player-active')||shown)return;shown=true;popup.classList.add('show');popup.setAttribute('aria-hidden','false');},60000);};video.addEventListener('playing',onPlaying,{once:true});};if(close)close.addEventListener('click',window.closeTelegramPopup);if(popup)popup.addEventListener('click',function(e){if(e.target===popup)window.closeTelegramPopup();});document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeTelegramPopup();});})();</script>
+<script>
+(function(){
+ var b=document.getElementById('cz-menu-btn'),m=document.getElementById('cz-header-menu');
+ if(!b||!m)return;
+ b.addEventListener('click',function(){
+  var open=m.hidden;
+  m.hidden=!open;
+  b.setAttribute('aria-expanded',String(open));
+ });
+ document.addEventListener('click',function(e){if(!e.target.closest('.cz-standard-header')){m.hidden=true;b.setAttribute('aria-expanded','false');}});
+})();
+</script>
 </body>
 </html>
