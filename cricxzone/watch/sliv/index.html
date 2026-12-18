@@ -827,6 +827,20 @@
     </aside>
 
 
+
+    <div class="cz-playbox" id="czPlaybox" role="dialog" aria-modal="true" aria-label="Sony LIV video player">
+        <div class="cz-playbox-panel">
+            <div class="cz-playbox-head">
+                <div class="cz-playbox-title" id="czPlayboxTitle">Sony LIV Live</div>
+                <button class="cz-playbox-close" id="czPlayboxClose" type="button" aria-label="Close player">&times;</button>
+            </div>
+            <div class="cz-playbox-video-wrap">
+                <video class="cz-playbox-video" id="czPlayboxVideo" controls playsinline preload="none"></video>
+            </div>
+            <div class="cz-playbox-note" id="czPlayboxNote">Select a live event to start.</div>
+        </div>
+    </div>
+
     <div id="toast">
         <i class="fa-solid fa-circle-check"></i> <span>Link Copied Successfully!</span>
     </div>
@@ -912,7 +926,7 @@
             czPlayVideo.pause();czPlayVideo.removeAttribute('src');czPlayVideo.load();
             if(czHlsInstance){czHlsInstance.destroy();czHlsInstance=null;}
             czPlaybox.classList.remove('open');document.body.classList.remove('locked');
-            czPlayNote.textContent='Stream closed.';
+            if(czPlayNote) czPlayNote.textContent='Stream closed.';
         }
         let czHlsLoadPromise = null;
         function loadHlsLibrary(){
@@ -928,6 +942,10 @@
         }
         window.openPlaybox=async function(title,videoUrl){
             if(!videoUrl){showToast('Stream URL is not available.');return;}
+            if (!czPlaybox || !czPlayVideo || !czPlayTitle || !czPlayNote) {
+                showToast('Player is unavailable. Please refresh the page.');
+                return;
+            }
             czPlayTitle.textContent=title||'Sony LIV Live';czPlayNote.textContent='Connecting to stream…';
             czPlaybox.classList.add('open');document.body.classList.add('locked');
             if(czHlsInstance){czHlsInstance.destroy();czHlsInstance=null;}
@@ -950,8 +968,9 @@
                 czPlayVideo.addEventListener('error',function(){czPlayNote.textContent='This stream format is not supported by the browser.';},{once:true});
             }
         };
-        document.getElementById('czPlayboxClose').addEventListener('click',closePlaybox);
-        czPlaybox.addEventListener('click',function(e){if(e.target===czPlaybox)closePlaybox();});
+        const czPlayboxClose = document.getElementById('czPlayboxClose');
+        if (czPlayboxClose) czPlayboxClose.addEventListener('click', closePlaybox);
+        if (czPlaybox) czPlaybox.addEventListener('click', function(e){ if(e.target===czPlaybox) closePlaybox(); });
         document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlaybox();});
         async function fetchMatches() {
             const controller = new AbortController();
