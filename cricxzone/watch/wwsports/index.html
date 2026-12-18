@@ -804,7 +804,7 @@ function openPlayer(m,index){
  modal.hidden=false;modal.classList.add('open');modal.setAttribute('aria-hidden','false');grid.hidden=true;document.querySelector('.toolbar').hidden=true;document.querySelector('.page-head').hidden=true;
  document.getElementById('playerTitle').textContent=m.title;document.getElementById('playerMeta').textContent=m.streams.length+' channels · '+(m.league||'World Sports');
  channelBar.hidden=!m.streams.length;document.getElementById('channelCount').textContent=m.streams.length+' channels';
- channelCards.innerHTML=m.streams.map(function(s,i){var code=s.title.split(/\\s+/).map(function(x){return x[0];}).join('').slice(0,3).toUpperCase();return '<button type="button" class="channel-card'+(i===activeIndex?' active':'')+'" data-channel-index="'+i+'"><span class="channel-code">'+esc(code)+'</span><span>'+esc(s.title)+'</span><small>'+s.kind+(s.kid?' · DRM':'')+'</small></button>';}).join('');
+ channelCards.innerHTML=m.streams.map(function(s,i){var code=s.title.split(/\s+/).map(function(x){return x[0];}).join('').slice(0,3).toUpperCase();return '<button type="button" class="channel-card'+(i===activeIndex?' active':'')+'" data-channel-index="'+i+'"><span class="channel-code">'+esc(code)+'</span><span>'+esc(s.title)+'</span><small>'+s.kind+(s.kid?' · DRM':'')+'</small></button>';}).join('');
  modal.scrollIntoView({behavior:'smooth',block:'start'});
  if(!m.streams.length){note.textContent='No direct stream is available in this event feed.';return;}
  var u=new URL(location.href);u.searchParams.set('id',m.id);u.searchParams.set('src',String(activeIndex));history.replaceState(null,'',u.pathname+u.search);
