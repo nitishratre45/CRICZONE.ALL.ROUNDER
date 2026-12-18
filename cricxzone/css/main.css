@@ -2306,3 +2306,16 @@ section[id] {
     font-size: clamp(9px, 2.4vw, 12px);
   }
 }
+
+
+/* CRICZONE global scrollbar — dark graphite track + neon green thumb */
+:root{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
+html{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
+body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:linear-gradient(180deg,#070b10 0%,#101820 50%,#070b10 100%);border-left:1px solid rgba(145,255,89,.12)}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#b8ff69 0%,#69e83d 42%,#25a92d 100%);border:2px solid #080d12;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 8px rgba(91,235,57,.24);min-height:42px}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#d0ff8b 0%,#83f45a 45%,#39c63b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 12px rgba(91,235,57,.42)}
+*::-webkit-scrollbar-corner{background:#080d12}
+@media(max-width:760px){*::-webkit-scrollbar{width:6px;height:6px}*::-webkit-scrollbar-thumb{border-width:1px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
