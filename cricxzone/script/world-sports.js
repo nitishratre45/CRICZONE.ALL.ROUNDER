@@ -233,7 +233,7 @@
           var title = item.title || item.match_name || item.name || (teamA && teamB ? teamA + ' vs ' + teamB : '');
           var start = item.date || item.time || item.startTimeIST || event.startTimeIST || item.startTimeUTC || event.startTimeUTC || '';
           return Object.assign({}, item, {
-            id: item.id || item.matchId || item.match_id || item.slug || item.stream_id || '',
+            id: item.id || item.matchId || item.match_id || item.slug || item.stream_id || item.eventId || item.event_id || event.id || event.matchId || event.match_id || event.eventId || event.event_id || '',
             title: title || 'World Sports Event',
             league: item.league || item.sport || event.name || event.type || event.category || 'World Sports',
             thumbnail: item.thumbnail || item.poster || item.image || item.banner || event.thumbnail || event.logo || '',
