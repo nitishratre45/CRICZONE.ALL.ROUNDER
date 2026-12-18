@@ -84,7 +84,7 @@
   }
 
   function renderMatches(matches) {
-    var cfgObj = window.CRICZONE_CONFIG || window.CRICZONE_CONFIG || {};
+    var cfgObj = window.CRICZONE_CONFIG || {};
     var cardLimit = Number(cfgObj.cardLimit) || 10;
     var labels = cfgObj.labels || {};
     var watchLabel = labels.watchNow || 'Watch Now';
@@ -120,7 +120,7 @@
       var isLive   = status.className === 'live';
       var rawId    = String(match.id || match.matchId || match.match_id || match.stream_id || '').trim();
       var safeMatchId = rawId ? encodeURIComponent(rawId) : '';
-      var pageUrl  = (isLive && safeMatchId) ? basePath + '?id=' + safeMatchId : basePath;
+      var pageUrl  = (isLive && safeMatchId && basePath.indexOf('#') === -1) ? basePath + '?id=' + safeMatchId : basePath;
       var safeUrl  = escapeHtml(pageUrl);
       var rawTitle = match.title || match.teams || 'Event';
       var matchup  = parseMatchup(rawTitle);
