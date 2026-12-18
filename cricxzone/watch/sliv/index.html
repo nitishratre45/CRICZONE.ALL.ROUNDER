@@ -955,7 +955,7 @@
             }
             czPlayTitle.textContent=title||'Sony LIV Live';czPlayNote.textContent='Connecting to stream…';
             czPlaybox.classList.add('open');
-            if(restoreOnly){requestAnimationFrame(function(){czPlaybox.scrollIntoView({behavior:'smooth',block:'start'});});}
+            requestAnimationFrame(function(){czPlaybox.scrollIntoView({behavior:'smooth',block:'start'});});
             if(eventId && !restoreOnly){
                 const playerUrl=new URL(window.location.href);
                 playerUrl.searchParams.set('event',eventId);
