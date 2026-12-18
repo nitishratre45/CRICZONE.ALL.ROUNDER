@@ -1940,7 +1940,18 @@
             }
 
 
-            /* Responsive match grid: 3 columns on phones, 5 on desktop */
+            
+/* Uniform match cards: equal row heights and aligned action buttons on every screen. */
+.wgrid{grid-auto-rows:1fr!important;align-items:stretch!important}
+.wgrid>.card{display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important}
+.wgrid>.card>.poster{flex:0 0 auto!important}
+.wgrid>.card>.winfo{display:flex!important;flex:1 1 auto!important;min-height:0!important}
+.wgrid>.card .wtitle{min-height:2.44em!important}
+.wgrid>.card .wleague{min-height:1.45em!important}
+.wgrid>.card .wmeta{min-height:1.2em!important}
+.wgrid>.card .watch-action{margin-top:auto!important}
+
+/* Responsive match grid: 3 columns on phones, 5 on desktop */
             .wgrid {
                 display: grid !important;
                 grid-template-columns: repeat(5, minmax(0, 1fr));
