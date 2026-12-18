@@ -145,7 +145,7 @@
     var base = String(secCfg.playerLink || cfgObj.routes && cfgObj.routes.fancodePlayer || '/fanios/');
     var bid = baseId(matchId);
     if (!bid) return String(secCfg.viewAllLink || '/cricxzone/watch/fancode/');
-    base = base.replace(/\\/+$/, '') + '/';
+    base = base.replace(/\/+$/, '') + '/';
     return base + '?id=' + encodeURIComponent(bid);
   }
 
