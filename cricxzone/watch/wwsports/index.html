@@ -499,6 +499,28 @@ main{width:min(1500px,100%);margin:auto;padding:42px clamp(16px,4vw,48px) 70px}.
 .dr-item>span{flex:1;min-width:0;white-space:nowrap}
 .dr-item .chev{width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;flex:0 0 18px!important;display:block!important}
 
+
+/* Match the proven Cricket/Willow player layout and Shaka controls. */
+.player-stage.shell{position:relative;aspect-ratio:16/9;width:100%;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 68px rgba(0,0,0,.6);touch-action:manipulation}
+.player-stage.shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.player-stage .ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:18px;background:#0a0a0a;pointer-events:none}
+.player-stage .ov[hidden]{display:none!important}
+.player-stage .ov .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(10,173,43,.22);border-top-color:#0AAD2B;animation:playerSpin .8s linear infinite}
+.player-stage .ov p{margin:0;color:#9babb8;font-size:.75rem;font-weight:600;letter-spacing:.02em}
+.player-stage .ov.error .spin{display:none}.player-stage .ov.error p{color:#ff9aaa;max-width:420px;line-height:1.6}
+@keyframes playerSpin{to{transform:rotate(360deg)}}
+.player-match-info{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:linear-gradient(155deg,rgba(14,24,34,.98),#0a1118)}
+.player-match-info strong{font-size:clamp(.9rem,2.4vw,1.1rem);font-weight:700}.player-match-info span{margin-left:auto;font-size:.68rem;color:#9babb8}
+.channel-section{margin-top:20px}.channel-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.channel-heading h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.025em}.channel-heading span{font-size:.7rem;color:#9babb8}
+.channel-cards{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.channel-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:92px;padding:10px 8px;border:1px solid #232936;border-radius:12px;background:linear-gradient(160deg,#111621,#0f141c);cursor:pointer;color:#fff;font-weight:600;font-size:.7rem;text-align:center;transition:all .2s}
+.channel-card .channel-code{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:650;color:#fff;background:#1e222f;border:1.5px solid #374151}
+.channel-card small{display:block;margin-top:3px;color:#91a4b5;font-size:.53rem;letter-spacing:.025em;font-weight:500}
+.channel-card.active{border-color:#0AAD2B;box-shadow:inset 0 0 0 1px #0AAD2B,0 0 18px rgba(10,173,43,.14)}.channel-card.active .channel-code{border-color:#0AAD2B;color:#0AAD2B}
+.channel-card:hover{border-color:rgba(10,173,43,.48)}
+@media(min-width:500px){.channel-cards{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
+@media(max-width:620px){.player-stage.shell{aspect-ratio:16/9}.player-match-info{align-items:flex-start;flex-wrap:wrap}.player-match-info span{margin-left:0;width:100%}}
+
 </style>
 </head>
 <body>
@@ -631,10 +653,10 @@ main{width:min(1500px,100%);margin:auto;padding:42px clamp(16px,4vw,48px) 70px}.
   <button id="playerClose" type="button" aria-label="Back to all matches">← All matches</button>
   <span class="player-live-tag">● LIVE PLAYER</span>
  </div>
- <div class="player-stage" id="playerStage" data-shaka-player-container>
-  <video id="eventVideo" controls playsinline autoplay></video>
+ <div class="shell player-stage" id="playerStage" data-shaka-player-container>
+  <video id="eventVideo" playsinline webkit-playsinline preload="none" autoplay muted x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
   <iframe id="eventFrame" title="World Sports stream" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
-  <div class="player-note" id="playerNote" role="status" aria-live="polite">Connecting to stream…</div>
+  <div class="ov" id="playerOverlay"><span class="spin" aria-hidden="true"></span><p id="playerNote" role="status" aria-live="polite">Loading Stream…</p></div>
  </div>
  <div class="player-match-info"><strong id="playerTitle">World Sports</strong><span id="playerMeta">Live event</span></div>
  <div class="channel-section" id="channelBar">
@@ -652,12 +674,12 @@ main{width:min(1500px,100%);margin:auto;padding:42px clamp(16px,4vw,48px) 70px}.
 'use strict';
 var API='https://sonujson-v6.pages.dev/Data/events/allinone.json';
 var STREAM_PROXY='https://stream-sprout-proxy.lovable.app/api/proxy?u=';
-var SHAKA_VERSION='4.16.57';
+var SHAKA_VERSION='5.3.5';
 var SHAKA_DIST='https://cdn.jsdelivr.net/npm/shaka-player@'+SHAKA_VERSION+'/dist';
 var MAX_LIVE_MS=43200000;
 var grid=document.getElementById('eventGrid'),statusEl=document.getElementById('feedStatus'),search=document.getElementById('searchInput');
 var all=[],filter='all',activeMatch=null,activeIndex=0,player=null,overlay=null,shakaReady=null,playToken=0,refreshTimer=null;
-var modal=document.getElementById('playerModal'),video=document.getElementById('eventVideo'),frame=document.getElementById('eventFrame'),stage=document.getElementById('playerStage'),note=document.getElementById('playerNote'),channelBar=document.getElementById('channelBar'),channelCards=document.getElementById('channelCards');
+var modal=document.getElementById('playerModal'),video=document.getElementById('eventVideo'),frame=document.getElementById('eventFrame'),stage=document.getElementById('playerStage'),overlayMessage=document.getElementById('playerOverlay'),note=document.getElementById('playerNote'),channelBar=document.getElementById('channelBar'),channelCards=document.getElementById('channelCards');
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function clean(v){return v==null?'':String(v).trim();}
 function first(obj,keys){for(var i=0;i<keys.length;i++){var v=obj&&obj[keys[i]];if(v!==undefined&&v!==null&&clean(v)!=='')return v;}return '';}
@@ -724,18 +746,20 @@ function ensureShaka(){
  shakaReady=(async function(){
   var css=SHAKA_DIST+'/controls.css';if(!document.querySelector('link[href="'+css+'"]')){var l=document.createElement('link');l.rel='stylesheet';l.href=css;document.head.appendChild(l);}
   await loadScript('https://cdn.jsdelivr.net/npm/mux.js@7.1.0/dist/mux.min.js');
-  await loadScript(SHAKA_DIST+'/shaka-player.ui.js');
+  await loadScript(SHAKA_DIST+'/shaka-player.ui.min.js');
   if(!window.shaka)throw Error('Shaka Player failed to load');
   shaka.polyfill.installAll();
   if(!shaka.Player.isBrowserSupported())throw Error('This browser does not support Shaka Player');
+  await new Promise(function(resolve){var tries=0;(function waitForStage(){if(stage.clientWidth>0||tries++>40)return resolve();requestAnimationFrame(waitForStage);})();});
   player=new shaka.Player();
   await player.attach(video);
+  player.addEventListener('error',function(e){var d=e.detail||{};if(d.severity===2)console.warn('[World Sports Shaka]',d);});
   player.getNetworkingEngine().registerRequestFilter(function(type,request){
    var scope=window.__czHeaderScope;
    if(scope&&request.uris&&request.uris[0]&&request.uris[0].indexOf(scope.origin)===0)Object.assign(request.headers,scope.headers);
   });
   overlay=new shaka.ui.Overlay(player,stage,video);
-  overlay.configure({controlPanelElements:['play_pause','mute','volume','time_and_duration','spacer','quality','fullscreen'],overflowMenuButtons:['captions','language','quality','playback_rate','picture_in_picture','statistics'],addBigPlayButton:true,enableTooltips:true});
+  overlay.configure({controlPanelElements:['play_pause','mute','volume','time_and_duration','spacer','quality','picture_in_picture','fullscreen'],seekBarColors:{base:'#000000',buffered:'#F52545',played:'#0AAD2B'},volumeBarColors:{base:'#000000',level:'#0AAD2B'},playbackRateBarColors:{base:'#000000',level:'#0AAD2B'}});
   return player;
  })();
  shakaReady.catch(function(){shakaReady=null;});return shakaReady;
@@ -744,7 +768,7 @@ function routes(s){var a=[{proxy:false,swap:false}];if(s.kid)a.push({proxy:false
 async function playStream(index){
  if(!activeMatch||!activeMatch.streams[index])return;
  activeIndex=index;var s=activeMatch.streams[index],token=++playToken;
- note.textContent='Connecting to '+s.title+'…';video.hidden=false;frame.hidden=true;frame.src='about:blank';
+ note.textContent='Loading Stream…';overlayMessage.hidden=false;overlayMessage.classList.remove('error');video.hidden=false;video.muted=true;frame.hidden=true;frame.src='about:blank';
  try{
   var p=await ensureShaka();if(token!==playToken)return;
   channelBar.hidden=activeMatch.streams.length<2;
@@ -752,7 +776,7 @@ async function playStream(index){
   var attempts=routes(s);
   for(var n=0;n<attempts.length;n++){
    if(token!==playToken)return;
-   var route=attempts[n],url=route.proxy?STREAM_PROXY+encodeURIComponent(s.url):s.url;
+   var route=attempts[n],url=route.proxy?STREAM_PROXY+((/[&#]/.test(s.url))?encodeURIComponent(s.url):s.url):s.url;
    try{
     var origin='';try{origin=new URL(url).origin;}catch(e){}
     window.__czHeaderScope=s.headers&&origin?{origin:origin,headers:s.headers}:null;
@@ -760,9 +784,9 @@ async function playStream(index){
     var kid=route.swap?s.key:s.kid,key=route.swap?s.kid:s.key;
     var retry={maxAttempts:2,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:20000};
     p.configure({drm:kid&&key?{clearKeys:{[kid]:key}}:{},manifest:{defaultPresentationDelay:4,dash:{ignoreMinBufferTime:true},retryParameters:retry},streaming:{bufferingGoal:12,rebufferingGoal:2,bufferBehind:20,ignoreTextStreamFailures:true,retryParameters:retry},abr:{enabled:true}});
-    var mime=s.kind==='DASH'?'application/dash+xml':'application/x-mpegurl';
+    var mime=/\.mpd(?:[?#]|$)/i.test(s.url)?'application/dash+xml':/\.m3u8(?:[?#]|$)/i.test(s.url)?'application/x-mpegURL':null;
     await p.load(url,null,mime);if(token!==playToken)return;
-    note.textContent='Playing · '+s.title;video.play().catch(function(){note.textContent='Press play to start · '+s.title;});return;
+    overlayMessage.hidden=true;video.play().catch(function(){overlayMessage.hidden=true;});return;
    }catch(err){if(token!==playToken)return;console.warn('[World Sports playback]',err);}
   }
   if(token===playToken){
@@ -771,9 +795,9 @@ async function playStream(index){
     video.src=nativeUrl;video.load();
     try{await video.play();note.textContent='Playing · '+s.title;return;}catch(nativeErr){console.warn('[World Sports native HLS]',nativeErr);}
    }
-   note.textContent='This channel could not be played. Please try another channel.';
+   note.textContent='This channel could not be played. Please try another channel.';overlayMessage.hidden=false;overlayMessage.classList.add('error');
   }
- }catch(err){if(token===playToken)note.textContent='Player could not start: '+(err&&err.message?err.message:'unknown error');}
+ }catch(err){if(token===playToken){note.textContent='Player could not start: '+(err&&err.message?err.message:'unknown error');overlayMessage.hidden=false;overlayMessage.classList.add('error');}}
 }
 function openPlayer(m,index){
  activeMatch=m;activeIndex=Math.max(0,Math.min(index||0,m.streams.length-1));
@@ -790,7 +814,7 @@ async function closePlayer(){
  ++playToken;try{if(player)await player.unload();}catch(e){}
  try{if(overlay)await overlay.destroy();}catch(e){}overlay=null;
  try{if(player)await player.destroy();}catch(e){}player=null;shakaReady=null;window.__czHeaderScope=null;
- video.removeAttribute('src');frame.src='about:blank';
+ video.pause();video.removeAttribute('src');video.load();frame.src='about:blank';overlayMessage.hidden=false;overlayMessage.classList.remove('error');
  modal.classList.remove('open');modal.hidden=true;modal.setAttribute('aria-hidden','true');grid.hidden=false;document.querySelector('.toolbar').hidden=false;document.querySelector('.page-head').hidden=false;
  var u=new URL(location.href);u.searchParams.delete('id');u.searchParams.delete('src');history.replaceState(null,'',u.pathname+u.search);activeMatch=null;
 }
