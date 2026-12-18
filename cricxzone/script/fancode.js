@@ -51,7 +51,9 @@
   }
 
   function baseId(val) {
-    return String(val || '').replace(/_[a-z]{2,12}$/i, '');
+    var raw = String(val || '').replace(/_[a-z]{2,12}$/i, '');
+    var cleaned = raw.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+    return cleaned ? 'fc_' + cleaned : '';
   }
 
   var LANG_MAP = {
