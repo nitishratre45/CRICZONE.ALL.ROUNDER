@@ -108,7 +108,7 @@
       var code = urlLangCode(value);
       if (!code || seen[code]) return;
       seen[code] = true;
-      out.push({ code: code, label: langLabel(value) });
+      out.push({ code: code, key: langCode(value), label: langLabel(value) });
     }
     var auto = pick(m, ['auto_streams', 'autoStreams']);
     if (auto && typeof auto === 'object' && !Array.isArray(auto)) {
@@ -144,7 +144,9 @@
     var bid = baseId(matchId);
     if (!bid) return String(secCfg.viewAllLink || '/cricxzone/watch/fancode/');
     base = base.replace(/\/+$/, '') + '/';
-    return base + '?id=' + encodeURIComponent(bid);
+    var url = base + '?id=' + encodeURIComponent(bid);
+    if (languageCode) url += '&lang=' + encodeURIComponent(languageCode);
+    return url;
   }
 
   function buildTitle(m) {
@@ -276,7 +278,7 @@
           var buttons = '';
           for (var j = 0; j < langs.length; j++) {
             var lang = langs[j];
-            var href = escapeHtml(buildPlayerUrl(id, lang.code));
+            var href = escapeHtml(buildPlayerUrl(id, lang.key || lang.code));
             var lbl  = escapeHtml(lang.label);
             buttons += '<a class="md-watch-btn" href="' + href + '" aria-label="Watch ' + lbl + '">' +
               '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span><span>' + escapeHtml(watchLabel) + '</span><span class="md-watch-language">' + lbl + '</span></a>';
