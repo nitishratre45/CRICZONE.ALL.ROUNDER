@@ -80,3 +80,24 @@ body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
 *::-webkit-scrollbar-corner{background:#080d12}
 @media(max-width:760px){*::-webkit-scrollbar{width:6px;height:6px}*::-webkit-scrollbar-thumb{border-width:1px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* Keep the menu control visible and stable while counters/scripts initialize. */
+#app-header > #hamburger{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:0 0 36px!important;
+  width:36px!important;
+  min-width:36px!important;
+  height:36px!important;
+  position:relative!important;
+  z-index:1002!important;
+  pointer-events:auto!important;
+}
+#app-header > #hamburger > i{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  background:#fff!important;
+}
