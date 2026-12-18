@@ -1628,6 +1628,16 @@ header .logo-img{display:none}
 
 </style>
 <link rel="stylesheet" href="/cricxzone/css/cz-navbar.css?v=1.8">
+<style id="cz-related-matches-style">
+.related-matches{margin:28px 0 36px;padding-top:22px;border-top:1px solid var(--line)}
+.related-matches-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.related-matches-head h2{font-size:1.05rem;font-weight:850;letter-spacing:-.02em}
+.related-matches-count{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.related-matches .match-grid{margin-top:0}
+.related-matches .match-card{cursor:pointer;text-align:left}
+.related-matches-empty{padding:18px;border:1px solid var(--line);border-radius:14px;color:var(--muted);background:var(--surface)}
+@media(max-width:559px){.related-matches{margin-top:22px;padding-top:18px}.related-matches-head h2{font-size:.98rem}}
+</style>
 </head>
 <body data-counter-mount="app-header">
 <header id="app-header">
@@ -2996,6 +3006,15 @@ header .logo-img{display:none}
     panel.hidden = true;
     main.append(panel);
 
+    const related = el("section", { class: "related-matches", "aria-label": "More World Sports matches" });
+    const relatedHead = el("div", { class: "related-matches-head" }, [
+      el("h2", { text: "More World Sports Matches" }),
+      el("span", { class: "related-matches-count", text: "Loading matches…" })
+    ]);
+    const relatedGrid = el("div", { class: "match-grid" });
+    related.append(relatedHead, relatedGrid);
+    main.append(related);
+
     page.append(main);
     root.replaceChildren(page);
 
@@ -3007,6 +3026,8 @@ header .logo-img{display:none}
       channelsBody: channelsBody,
       disclaimerBtn: disclaimerBtn,
       panel: panel,
+      relatedGrid: relatedGrid,
+      relatedCount: relatedHead.querySelector(".related-matches-count"),
       emptyText: null
     };
 
@@ -3014,7 +3035,27 @@ header .logo-img{display:none}
 
     mountPlayerOrEmpty();
     renderChannelsContent();
+    renderRelatedMatches();
     updateWatchMeta(true);
+  }
+
+  function renderRelatedMatches() {
+    if (!watchRefs || !watchRefs.relatedGrid) return;
+    const groups = groupMatches(state.matches || [], state.now);
+    const entries = groups.live.concat(groups.upcoming)
+      .filter((match) => match.id !== (state.watchMatch && state.watchMatch.id));
+    watchRefs.relatedCount.textContent = entries.length + (entries.length === 1 ? " match" : " matches");
+    if (!entries.length) {
+      watchRefs.relatedGrid.className = "related-matches-empty";
+      watchRefs.relatedGrid.textContent = "No other World Sports matches are available right now.";
+      return;
+    }
+    watchRefs.relatedGrid.className = "match-grid";
+    const cards = entries.map((match, index) => {
+      const status = matchStatus(match, state.now);
+      return buildCard(match, status, state.now, index === 0);
+    });
+    watchRefs.relatedGrid.replaceChildren(...cards);
   }
 
   function setDisclaimer(open) {
@@ -3363,6 +3404,7 @@ header .logo-img{display:none}
     if (activeIndex > maxIndex) activeIndex = maxIndex;
     mountPlayerOrEmpty();
     renderChannelsContent();
+    renderRelatedMatches();
     updateWatchMeta(true);
   }
 
