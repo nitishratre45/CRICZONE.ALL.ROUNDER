@@ -958,13 +958,25 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
   var view=document.getElementById("playerView");
   var actions=view&&view.querySelector(".cz-player-actions");
   var badge=document.getElementById("viewerBadge");
-  if(actions&&badge&&badge.parentElement!==actions) actions.appendChild(badge);
+  if(actions&&badge&&badge.parentNode!==actions) actions.appendChild(badge);
+  if(actions&&badge){
+   badge.style.setProperty("position","static","important");
+   badge.style.setProperty("inset","auto","important");
+   badge.style.setProperty("transform","none","important");
+   badge.style.setProperty("margin","0 0 0 auto","important");
+  }
  }
- mountCounter();
- if(typeof MutationObserver==="function"){
-  var observer=new MutationObserver(mountCounter);
-  observer.observe(document.documentElement,{childList:true,subtree:true});
+ function start(){
+  mountCounter();
+  var count=0;
+  var retry=setInterval(function(){mountCounter();if(++count>=30)clearInterval(retry)},250);
+  if(typeof MutationObserver==="function"){
+   var observer=new MutationObserver(mountCounter);
+   observer.observe(document.documentElement,{childList:true,subtree:true});
+  }
  }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
+ else start();
 })();
 </script>
 
