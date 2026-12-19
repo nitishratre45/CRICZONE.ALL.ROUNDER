@@ -102,7 +102,7 @@
     top.appendChild(cta);
     wrapper.appendChild(top);
     wrapper.appendChild(anchor);
-    var target = document.querySelector("#playerView .cz-live-channels-row") || document.querySelector("#watch .channel-grid, .channels, #p1 .lh, #p1 .chs, .fc-events, .cz-match-panel, #cz-player-details, .info-grid");
+    var target = document.querySelector("#playerView .cz-live-channels-row, #pc .cz5-now-playing") || document.querySelector("#watch .channel-grid, .channels, #p1 .lh, #p1 .chs, .fc-events, .cz-match-panel, #cz-player-details, .info-grid");
     if (target && target.parentNode) {
       target.parentNode.insertBefore(wrapper, target);
       return true;
