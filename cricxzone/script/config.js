@@ -113,7 +113,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
       "watchUrl": "/cricxzone/home/live/aus-vs-nz.html"
     },
     {
-      "tournament": "Sri Lanka Tour of India 2026 · 1st ODI",
+      "tournament": "Sri Lanka Tour of India 2026 · 3rd ODI",
       "homeTeam": {
         "name": "India",
         "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
@@ -123,7 +123,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
       },
       "poster": "https://imgh.in/host/t5kjkj",
-      "date": "13 December 2026 · 2:00 PM IST",
+      "date": "19 December 2026 · 2:00 PM IST · Narendra Modi Stadium, Ahmedabad",
       "colors": "orange",
       "watchUrl": "/cricxzone/home/live/ind-vs-sl.html"
     },{
