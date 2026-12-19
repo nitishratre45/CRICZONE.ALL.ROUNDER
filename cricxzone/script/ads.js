@@ -12,7 +12,7 @@
     style.id = STYLE_ID;
     style.textContent = `
       #${BANNER_ID} {
-        width:calc(100% - 24px);max-width:1000px;margin:18px auto 22px;
+        width:100%;max-width:none;margin:18px 0 22px;
         padding:clamp(14px,2.4vw,26px);box-sizing:border-box;position:relative;
         overflow:hidden;isolation:isolate;border:1px solid rgba(129,150,205,.34);
         border-radius:clamp(22px,4.8vw,46px);
@@ -47,9 +47,11 @@
       #${BANNER_ID} .cz-ad-image {display:block;width:100%;height:auto;max-width:100%;border:0;margin:0}
       @keyframes czAdEnter {from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
       @keyframes czAdSweep {0%,60%{left:-45%;opacity:0}72%{opacity:1}100%{left:130%;opacity:0}}
-      @keyframes czAdHeadingGlow {0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}\n      @keyframes czAdButtonShine {0%,68%{left:-35%;opacity:0}76%{opacity:.9}100%{left:135%;opacity:0}}\n      @keyframes czAdCtaGlow {0%,100%{box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16)}50%{box-shadow:0 0 0 9px rgba(158,226,43,.18),0 10px 28px rgba(142,220,35,.24)}}
+      @keyframes czAdHeadingGlow {0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+      @keyframes czAdButtonShine {0%,68%{left:-35%;opacity:0}76%{opacity:.9}100%{left:135%;opacity:0}}
+      @keyframes czAdCtaGlow {0%,100%{box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16)}50%{box-shadow:0 0 0 9px rgba(158,226,43,.18),0 10px 28px rgba(142,220,35,.24)}}
       @media(max-width:560px) {
-        #${BANNER_ID} {width:calc(100% - 28px);padding:10px;border-radius:18px;margin:9px auto 12px}
+        #${BANNER_ID} {width:100%;max-width:none;padding:10px;border-radius:18px;margin:9px 0 12px}
         #${BANNER_ID} .cz-ad-top {align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:10px}
         #${BANNER_ID} .cz-ad-heading {font-size:clamp(12px,3.55vw,16px);letter-spacing:-.4px;padding:8px 10px}
         #${BANNER_ID} .cz-ad-cta {min-height:39px;padding:0 18px;align-self:flex-start;border-radius:13px;font-size:14px;gap:8px}
