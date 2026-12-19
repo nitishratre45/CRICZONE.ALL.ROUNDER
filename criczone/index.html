@@ -450,7 +450,27 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 @media(max-width:600px){.shaka-overflow-menu,.shaka-settings-menu{width:min(196px,calc(100vw - 18px))!important;max-height:42vh!important}.shaka-overflow-menu button,.shaka-settings-menu button{min-height:30px!important;padding:6px 8px!important;font-size:10px!important}.shaka-overflow-menu button span,.shaka-settings-menu button span{font-size:10px!important}}
 </style>
 
-</head>
+<style id="criczone-player-refresh">
+#pc{position:fixed!important;inset:0!important;z-index:9990!important;display:none;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;background:radial-gradient(ellipse at 15% 0%,#172b3c 0,transparent 42%),#080d14!important}
+.cz5-player-nav{position:sticky;top:0;z-index:30;flex:0 0 62px;height:62px;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(8,15,24,.97);border-bottom:1px solid rgba(94,223,195,.18);box-shadow:0 7px 24px #0005;backdrop-filter:blur(16px)}
+#cz5-player-back{width:38px;height:38px;border:1px solid #ffffff22;border-radius:12px;background:#172637;color:#fff;font-size:22px;cursor:pointer}
+.cz5-player-brand{display:flex;flex-direction:column;gap:2px;color:#fff;text-decoration:none;font-size:19px;font-weight:1000;letter-spacing:-.6px;line-height:1}
+.cz5-player-brand span{color:#42e78c}.cz5-player-brand small{font-size:8px;letter-spacing:2px;color:#8da5b8}
+.cz5-nav-spacer{flex:1}.cz5-player-telegram{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#087fce;color:#fff;text-decoration:none;font-size:18px}
+.cz5-player-stage{position:relative;flex:0 0 auto;width:100%;height:min(58vh,620px);min-height:210px;background:#000;overflow:hidden}
+#pc video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#000}
+#stream-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;background:#000;display:none}
+.cz5-player-below{width:min(100%,920px);margin:0 auto;padding:10px 12px 24px;box-sizing:border-box}
+.cz5-player-tools{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;color:#56d7e6;font-size:10px;font-weight:900;letter-spacing:1px}
+#cz5-share-player{padding:8px 14px;border:1px solid #ffffff20;border-radius:20px;background:#142333;color:#e8f2fa;font-size:11px;font-weight:800}
+.cz5-ad-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;color:#f2f5f8;font-size:12px;font-weight:900}
+.cz5-ad-title span{color:#99a6b4;font-size:9px;font-weight:700}
+.cz5-ad-banner{display:block;width:100%;overflow:hidden;border:1px solid #ffffff20;border-radius:10px;background:#111}
+.cz5-ad-banner img{display:block;width:100%;height:auto;max-height:170px;object-fit:contain}
+#viewerBadge{top:74px!important;right:12px!important}
+@media(min-width:760px){.cz5-player-stage{height:min(62vh,720px)}.cz5-player-below{padding:16px 18px 30px}.cz5-ad-banner img{max-height:190px}}
+@media(max-width:520px){.cz5-player-stage{height:34vh;min-height:190px}.cz5-player-below{padding:9px 10px 20px}.cz5-ad-title{font-size:11px}}
+</style></head>
 <body>
 
 <div id="overlay">
@@ -493,16 +513,25 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 </div>
 
 <div id="pc">
-  <video id="v" playsinline webkit-playsinline
-    preload="none"
-    x5-video-player-type="h5"
-    x5-video-player-fullscreen="true">
-  </video>
-  <iframe id="stream-frame" title="Live stream" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-pointer-lock" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-
+  <div class="cz5-player-nav"><button type="button" id="cz5-player-back" aria-label="Back to channels">←</button><a href="./" class="cz5-player-brand">CRIC<span>ZONE</span><small>LIVE SPORTS</small></a><span class="cz5-nav-spacer"></span><a class="cz5-player-telegram" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram">➤</a></div>
+  <div class="cz5-player-stage">
+    <video id="v" playsinline webkit-playsinline preload="none" x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
+    <iframe id="stream-frame" title="Live stream" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-pointer-lock" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <div class="cz5-player-below">
+    <div class="cz5-player-tools"><span>● LIVE STREAM</span><button type="button" id="cz5-share-player">↗ SHARE</button></div>
+    <div class="cz5-ad-title"><strong>Get Your ID Now And Win</strong><span>PARTNER · 18+ ONLY</span></div>
+    <a class="cz5-ad-banner" href="https://cutt.ly/2yLdrDz8" target="_blank" rel="noopener noreferrer"><img src="https://i.imgur.com/rLEYEqA.jpeg" alt="Ace2King sponsored banner" loading="lazy" decoding="async"></a>
+  </div>
   <div id="viewerBadge" aria-live="polite"><span class="watching-total-label">TOTAL <strong id="totalVisits">0</strong></span><span class="watching-live-label">LIVE <strong id="liveWatching">0</strong></span></div>
 </div>
 
+<script id="criczone-player-actions">
+(function(){var back=document.getElementById("cz5-player-back"),share=document.getElementById("cz5-share-player");
+if(back)back.addEventListener("click",function(){var pc=document.getElementById("pc");if(pc)pc.style.display="none";var frame=document.getElementById("stream-frame");if(frame){frame.src="about:blank";frame.style.display="none";}var video=document.getElementById("v");if(video){try{video.pause();video.removeAttribute("src");video.load();}catch(e){}}var list=document.getElementById("channel-list");if(list)list.style.display="block";});
+if(share)share.addEventListener("click",async function(){try{if(navigator.share)await navigator.share({title:"CRICZONE LIVE",url:location.href});else{await navigator.clipboard.writeText(location.href);share.textContent="✓ COPIED";setTimeout(function(){share.textContent="↗ SHARE";},1800);}}catch(e){if(e.name!=="AbortError")share.textContent="SHARE FAILED";}});
+})();
+</script>
 <script src="/criczone/stream.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/5.2.0/shaka-player.ui.min.js"></script>
 <script>
