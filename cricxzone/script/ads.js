@@ -25,17 +25,17 @@
         background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);
         transform:rotate(22deg);animation:czAdSweep 7s ease-in-out infinite;pointer-events:none;
       }
-      #${BANNER_ID} .cz-ad-top {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(14px,2vw,22px)}
-      #${BANNER_ID} .cz-ad-heading {margin:0;color:#f3f6ff;font:800 clamp(17px,2.8vw,29px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.55px;text-align:left}
+      #${BANNER_ID} .cz-ad-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+      #${BANNER_ID} .cz-ad-heading {margin:0;color:#f3f6ff;font:750 clamp(17px,2.2vw,24px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;text-align:left}
       #${BANNER_ID} .cz-ad-cta {
-        min-height:54px;padding:0 clamp(18px,3vw,32px);display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;
-        border:1px solid rgba(219,255,139,.5);border-radius:22px;background:linear-gradient(135deg,#b5f33b,#91df25);
+        min-height:44px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
+        border:1px solid rgba(219,255,139,.5);border-radius:16px;background:linear-gradient(135deg,#b5f33b,#91df25);
         color:#14210a;box-shadow:0 0 0 7px rgba(158,226,43,.14),0 8px 24px rgba(142,220,35,.18);
-        font:850 clamp(15px,2.2vw,22px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;
+        font:800 clamp(14px,1.8vw,18px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;
         transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;animation:czAdCtaGlow 3s ease-in-out infinite;
       }
       #${BANNER_ID} .cz-ad-cta:hover {transform:translateY(-3px) scale(1.025);filter:brightness(1.06);box-shadow:0 0 0 8px rgba(158,226,43,.18),0 12px 30px rgba(142,220,35,.28)}
-      #${BANNER_ID} .cz-ad-cta svg {width:23px;height:23px;flex:0 0 auto}
+      #${BANNER_ID} .cz-ad-cta svg {width:20px;height:20px;flex:0 0 auto}
       #${BANNER_ID} .cz-ad-image-link {display:block;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:clamp(16px,3vw,28px);line-height:0;box-shadow:0 9px 28px rgba(0,0,0,.25);transition:transform .25s ease,box-shadow .25s ease}
       #${BANNER_ID} .cz-ad-image-link:hover {transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.34),0 0 22px rgba(76,139,255,.12)}
       #${BANNER_ID} .cz-ad-image {display:block;width:100%;height:auto;max-width:100%;border:0;margin:0}
@@ -43,11 +43,11 @@
       @keyframes czAdSweep {0%,60%{left:-45%;opacity:0}72%{opacity:1}100%{left:130%;opacity:0}}
       @keyframes czAdCtaGlow {0%,100%{box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16)}50%{box-shadow:0 0 0 9px rgba(158,226,43,.18),0 10px 28px rgba(142,220,35,.24)}}
       @media(max-width:560px) {
-        #${BANNER_ID} {width:calc(100% - 28px);padding:11px;border-radius:20px;margin:10px auto 14px}
-        #${BANNER_ID} .cz-ad-top {align-items:stretch;flex-direction:column;gap:9px;margin-bottom:11px}
-        #${BANNER_ID} .cz-ad-heading {font-size:clamp(16px,4.5vw,19px);letter-spacing:-.35px}
-        #${BANNER_ID} .cz-ad-cta {min-height:40px;padding:0 20px;align-self:flex-start;border-radius:14px;font-size:15px;gap:8px}
-        #${BANNER_ID} .cz-ad-cta svg {width:20px;height:20px}
+        #${BANNER_ID} {width:calc(100% - 28px);padding:10px;border-radius:18px;margin:9px auto 12px}
+        #${BANNER_ID} .cz-ad-top {align-items:stretch;flex-direction:column;gap:7px;margin-bottom:9px}
+        #${BANNER_ID} .cz-ad-heading {font-size:clamp(15px,4vw,17px);letter-spacing:-.3px}
+        #${BANNER_ID} .cz-ad-cta {min-height:36px;padding:0 16px;align-self:flex-start;border-radius:12px;font-size:14px;gap:7px}
+        #${BANNER_ID} .cz-ad-cta svg {width:18px;height:18px}
         #${BANNER_ID} .cz-ad-image-link {border-radius:12px}
       }
       @media(prefers-reduced-motion:reduce) {
