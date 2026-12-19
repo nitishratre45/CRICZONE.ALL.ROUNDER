@@ -113,23 +113,38 @@
     anchor.rel = "noopener noreferrer";
     var image = document.createElement("img");
     image.className = "cz-ad-image";
-    image.src = IMAGE_URL;
     image.alt = "Sponsored banner";
     image.loading = "lazy";
     image.decoding = "async";
 
-    /* If a randomly selected host image is unavailable, try every remaining image once. */
-    var imageAttempts = 1;
-    var imageStartIndex = IMAGE_POOL.indexOf(IMAGE_URL);
+    /* Start with a random image on each visit, then rotate to another image every minute. */
+    var currentImageIndex = IMAGE_POOL.indexOf(IMAGE_URL);
+    var imageAttempts = 0;
+    function showSponsorImage(index) {
+      currentImageIndex = index;
+      imageAttempts = 0;
+      anchor.style.display = "block";
+      image.src = IMAGE_POOL[currentImageIndex];
+    }
     image.addEventListener("error", function() {
-      if (imageAttempts >= IMAGE_POOL.length) {
+      if (imageAttempts >= IMAGE_POOL.length - 1) {
         anchor.style.display = "none";
         return;
       }
-      var nextIndex = (imageStartIndex + imageAttempts) % IMAGE_POOL.length;
       imageAttempts++;
-      image.src = IMAGE_POOL[nextIndex];
+      showSponsorImage((currentImageIndex + 1) % IMAGE_POOL.length);
     });
+    showSponsorImage(currentImageIndex);
+    window.setInterval(function() {
+      if (document.visibilityState === "hidden") return;
+      var nextIndex = currentImageIndex;
+      if (IMAGE_POOL.length > 1) {
+        while (nextIndex === currentImageIndex) {
+          nextIndex = Math.floor(Math.random() * IMAGE_POOL.length);
+        }
+      }
+      showSponsorImage(nextIndex);
+    }, 60000);
     anchor.appendChild(image);
     var actionRow = document.createElement("div");
     actionRow.className = "cz-ad-action-row";
