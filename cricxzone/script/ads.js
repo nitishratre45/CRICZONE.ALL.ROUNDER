@@ -29,7 +29,8 @@
       #${BANNER_ID} .cz-ad-copy {display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
       #${BANNER_ID} .cz-ad-kicker {display:inline-flex;align-items:center;gap:6px;color:#a8c4d2;font:800 9px/1 system-ui,sans-serif;letter-spacing:1.35px;text-transform:uppercase}
       #${BANNER_ID} .cz-ad-kicker:before {content:"";width:6px;height:6px;border-radius:50%;background:#a8f238;box-shadow:0 0 10px rgba(168,242,56,.8)}
-      #${BANNER_ID} .cz-ad-heading {margin:0;color:#b8f43b;background:linear-gradient(100deg,#f4ffbd 0%,#b8f43b 42%,#55e6bd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font:850 clamp(17px,2.2vw,24px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.55px;text-align:left;filter:drop-shadow(0 2px 10px rgba(158,226,43,.16))}
+      #${BANNER_ID} .cz-ad-heading {display:inline-block;max-width:100%;margin:0;padding:9px 13px;border:1px solid rgba(174,239,73,.28);border-radius:12px;background:linear-gradient(105deg,rgba(32,62,54,.96),rgba(22,46,62,.96) 55%,rgba(36,57,48,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.18),0 0 18px rgba(151,231,57,.08);color:#c5f45a;font:850 clamp(14px,2vw,22px)/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;text-align:left;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden}
+      #${BANNER_ID} .cz-ad-heading:after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(191,255,111,.12) 48%,transparent 70%);transform:translateX(-100%);animation:czAdHeadingGlow 5s ease-in-out infinite}
       #${BANNER_ID} .cz-ad-cta {
         min-height:44px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
         border:1px solid rgba(219,255,139,.5);border-radius:16px;background:linear-gradient(135deg,#b5f33b,#91df25);
@@ -46,17 +47,17 @@
       #${BANNER_ID} .cz-ad-image {display:block;width:100%;height:auto;max-width:100%;border:0;margin:0}
       @keyframes czAdEnter {from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
       @keyframes czAdSweep {0%,60%{left:-45%;opacity:0}72%{opacity:1}100%{left:130%;opacity:0}}
-      @keyframes czAdButtonShine {0%,68%{left:-35%;opacity:0}76%{opacity:.9}100%{left:135%;opacity:0}}\n      @keyframes czAdCtaGlow {0%,100%{box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16)}50%{box-shadow:0 0 0 9px rgba(158,226,43,.18),0 10px 28px rgba(142,220,35,.24)}}
+      @keyframes czAdHeadingGlow {0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}\n      @keyframes czAdButtonShine {0%,68%{left:-35%;opacity:0}76%{opacity:.9}100%{left:135%;opacity:0}}\n      @keyframes czAdCtaGlow {0%,100%{box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16)}50%{box-shadow:0 0 0 9px rgba(158,226,43,.18),0 10px 28px rgba(142,220,35,.24)}}
       @media(max-width:560px) {
         #${BANNER_ID} {width:calc(100% - 28px);padding:10px;border-radius:18px;margin:9px auto 12px}
         #${BANNER_ID} .cz-ad-top {align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:10px}
-        #${BANNER_ID} .cz-ad-heading {font-size:clamp(16px,4.2vw,18px);letter-spacing:-.35px}
+        #${BANNER_ID} .cz-ad-heading {font-size:clamp(12px,3.55vw,16px);letter-spacing:-.4px;padding:8px 10px}
         #${BANNER_ID} .cz-ad-cta {min-height:39px;padding:0 18px;align-self:flex-start;border-radius:13px;font-size:14px;gap:8px}
         #${BANNER_ID} .cz-ad-cta svg {width:18px;height:18px}
         #${BANNER_ID} .cz-ad-image-link {border-radius:12px}
       }
       @media(prefers-reduced-motion:reduce) {
-        #${BANNER_ID},#${BANNER_ID}::before,#${BANNER_ID} .cz-ad-cta,#${BANNER_ID} .cz-ad-cta:after {animation:none!important}
+        #${BANNER_ID},#${BANNER_ID}::before,#${BANNER_ID} .cz-ad-cta,#${BANNER_ID} .cz-ad-cta:after,#${BANNER_ID} .cz-ad-heading:after {animation:none!important}
         #${BANNER_ID} .cz-ad-cta,#${BANNER_ID} .cz-ad-image-link {transition:none!important}
       }`;
     document.head.appendChild(style);
