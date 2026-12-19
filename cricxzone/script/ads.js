@@ -25,7 +25,8 @@
         background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);
         transform:rotate(22deg);animation:czAdSweep 7s ease-in-out infinite;pointer-events:none;
       }
-      #${BANNER_ID} .cz-ad-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+      #${BANNER_ID} .cz-ad-top {display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:0 0 14px}
+      #${BANNER_ID} .cz-ad-action-row {display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
       #${BANNER_ID} .cz-ad-copy {display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
       #${BANNER_ID} .cz-ad-kicker {display:inline-flex;align-items:center;gap:6px;color:#a8c4d2;font:800 9px/1 system-ui,sans-serif;letter-spacing:1.35px;text-transform:uppercase}
       #${BANNER_ID} .cz-ad-kicker:before {content:"";width:6px;height:6px;border-radius:50%;background:#a8f238;box-shadow:0 0 10px rgba(168,242,56,.8)}
@@ -52,7 +53,8 @@
       @keyframes czAdCtaGlow {0%,100%{box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16)}50%{box-shadow:0 0 0 9px rgba(158,226,43,.18),0 10px 28px rgba(142,220,35,.24)}}
       @media(max-width:560px) {
         #${BANNER_ID} {width:100%;max-width:none;padding:10px;border-radius:18px;margin:9px 0 12px}
-        #${BANNER_ID} .cz-ad-top {align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:10px}
+        #${BANNER_ID} .cz-ad-top {gap:8px;margin-bottom:10px}
+        #${BANNER_ID} .cz-ad-action-row {gap:10px}
         #${BANNER_ID} .cz-ad-heading {font-size:clamp(12px,3.55vw,16px);letter-spacing:-.4px;padding:8px 10px}
         #${BANNER_ID} .cz-ad-cta {min-height:39px;padding:0 18px;align-self:flex-start;border-radius:13px;font-size:14px;gap:8px}
         #${BANNER_ID} .cz-ad-cta svg {width:18px;height:18px}
@@ -82,7 +84,6 @@
     heading.className = "cz-ad-heading";
     heading.textContent = "Play Now And Earn Real Cash";
     copy.appendChild(kicker);
-    copy.appendChild(heading);
     var cta = document.createElement("a");
     cta.className = "cz-ad-cta";
     cta.href = CLICK_URL;
@@ -101,8 +102,12 @@
     image.loading = "lazy";
     image.decoding = "async";
     anchor.appendChild(image);
+    var actionRow = document.createElement("div");
+    actionRow.className = "cz-ad-action-row";
+    actionRow.appendChild(cta);
+    actionRow.appendChild(heading);
     top.appendChild(copy);
-    top.appendChild(cta);
+    top.appendChild(actionRow);
     wrapper.appendChild(top);
     wrapper.appendChild(anchor);
     var target = document.querySelector("#playerView .cz-live-channels-row, #pc .cz5-now-playing") || document.querySelector("#watch .channel-grid, .channels, #p1 .lh, #p1 .chs, .fc-events, .cz-match-panel, #cz-player-details, .info-grid");
