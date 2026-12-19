@@ -90,9 +90,21 @@
     top.appendChild(cta);
     wrapper.appendChild(top);
     wrapper.appendChild(anchor);
-    var target = document.querySelector("#watch .channel-grid, .channels, #p1 .lh, #p1 .chs, .fc-events, .cz-match-panel, #cz-player-details");
-    if (target && target.parentNode) target.parentNode.insertBefore(wrapper, target);
+    var target = document.querySelector("#watch .channel-grid, .channels, #p1 .lh, #p1 .chs, .fc-events, .cz-match-panel, #cz-player-details, .info-grid");
+    if (target && target.parentNode) {
+      target.parentNode.insertBefore(wrapper, target);
+      return true;
+    }
+    return false;
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", createBanner, {once:true});
-  else createBanner();
+  function bootBanner() {
+    if (createBanner()) return;
+    if (!document.body || typeof MutationObserver === "undefined") return;
+    var observer = new MutationObserver(function () {
+      if (createBanner()) observer.disconnect();
+    });
+    observer.observe(document.body, {childList:true,subtree:true});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootBanner, {once:true});
+  else bootBanner();
 })();
