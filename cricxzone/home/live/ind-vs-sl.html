@@ -35,14 +35,6 @@ footer{border-top:1px solid var(--line);padding:23px 14px;text-align:center;colo
 @media(max-width:480px){header{height:58px}.nav{gap:10px}.nav a{font-size:.68rem}.teams{gap:8px}.team{flex-direction:column;gap:5px;text-align:center!important;font-size:1rem}.team:last-child{align-items:center}.fixture-grid{grid-template-columns:1fr 1fr}.fixture{padding:12px}.squad-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
-<!-- cricxzone-ace2king-ad -->
-<div id="cricxzone-ace2king-ad" style="width:100%;max-width:1280px;margin:12px auto;padding:0 10px;box-sizing:border-box;text-align:center;">
-  <a href="https://cutt.ly/2yLdrDz8" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0;">
-    <img src="https://i.imgur.com/rLEYEqA.jpeg" alt="Sponsored banner" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-width:100%;border:0;border-radius:8px;margin:0 auto;">
-  </a>
-</div>
-<!-- /cricxzone-ace2king-ad -->
-
 <header><a class="brand" href="/cricxzone/">CRIC<span>ZONE</span></a><nav class="nav"><a href="#watch">WATCH</a><a href="#schedule">SCHEDULE</a><a href="#squads">SQUADS</a><a href="/cricxzone/">HOME</a></nav></header>
 <main>
 <section class="hero">
@@ -84,4 +76,6 @@ window.addEventListener('popstate',function(){var id=new URLSearchParams(locatio
 var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
 document.querySelectorAll('.fixture').forEach(function(card){var dateText=(card.querySelector('strong')||{}).textContent||'',parts=dateText.trim().split(/\s+/);if(parts.length!==3)return;var months={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};var day=parseInt(parts[0],10),month=months[parts[1]],year=parseInt(parts[2],10);if(!Number.isFinite(day)||month===undefined||!Number.isFinite(year))return;var fixtureDate=new Date(year,month,day),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),badge=card.querySelector('.fixture-top em');if(!badge)return;badge.textContent=fixtureDate.getTime()===today.getTime()?'TODAY':fixtureDate<today?'PAST':'UPCOMING';});
 document.getElementById('year').textContent=new Date().getFullYear();})();
-</script></body></html>
+</script>
+<script src="/cricxzone/script/ads.js" defer></script>
+</body></html>
