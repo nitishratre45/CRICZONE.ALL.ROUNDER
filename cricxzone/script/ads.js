@@ -30,7 +30,7 @@
       #${BANNER_ID} .cz-ad-copy {display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
       #${BANNER_ID} .cz-ad-kicker {display:inline-flex;align-items:center;gap:6px;color:#a8c4d2;font:800 9px/1 system-ui,sans-serif;letter-spacing:1.35px;text-transform:uppercase}
       #${BANNER_ID} .cz-ad-kicker:before {content:"";width:6px;height:6px;border-radius:50%;background:#a8f238;box-shadow:0 0 10px rgba(168,242,56,.8)}
-      #${BANNER_ID} .cz-ad-heading {display:inline-block;max-width:100%;margin:0;padding:8px 11px;border:1px solid rgba(174,239,73,.24);border-radius:11px;background:linear-gradient(110deg,rgba(29,55,49,.96),rgba(23,39,55,.96) 58%,rgba(31,51,43,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 12px rgba(0,0,0,.16);color:#c8f66a;font:800 clamp(13px,1.65vw,17px)/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;text-align:left;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden}
+      #${BANNER_ID} .cz-ad-heading {display:inline-flex;align-items:center;justify-content:center;min-height:41px;box-sizing:border-box;max-width:100%;margin:0;padding:0 18px;border:1px solid rgba(219,255,139,.5);border-radius:14px;background:linear-gradient(135deg,#b5f33b,#91df25);box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16);color:#14210a;font:800 clamp(14px,1.8vw,18px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.25px;text-align:center;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden}
       #${BANNER_ID} .cz-ad-heading:after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(191,255,111,.12) 48%,transparent 70%);transform:translateX(-100%);animation:czAdHeadingGlow 5s ease-in-out infinite}
       #${BANNER_ID} .cz-ad-cta {
         min-height:41px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
@@ -55,7 +55,7 @@
         #${BANNER_ID} {width:100%;max-width:none;padding:10px;border-radius:18px;margin:9px 0 12px}
         #${BANNER_ID} .cz-ad-top {gap:8px;margin-bottom:10px}
         #${BANNER_ID} .cz-ad-action-row {gap:10px}
-        #${BANNER_ID} .cz-ad-heading {font-size:clamp(12px,3.35vw,15px);letter-spacing:-.35px;padding:7px 9px}
+        #${BANNER_ID} .cz-ad-heading {min-height:38px;font-size:14px;letter-spacing:-.25px;padding:0 16px;border-radius:13px}
         #${BANNER_ID} .cz-ad-cta {min-height:38px;padding:0 16px;align-self:flex-start;border-radius:13px;font-size:14px;gap:8px}
         #${BANNER_ID} .cz-ad-cta svg {width:18px;height:18px}
         #${BANNER_ID} .cz-ad-image-link {border-radius:12px}
