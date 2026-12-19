@@ -35,7 +35,7 @@
 
     anchor.appendChild(image);
     wrapper.appendChild(anchor);
-    var target = document.querySelector("#watch .channel-grid");
+    var target = document.querySelector("#watch .channel-grid, .channels");
     if (target && target.parentNode) target.parentNode.insertBefore(wrapper, target);
     else return;
   }
