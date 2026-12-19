@@ -26,14 +26,17 @@
         transform:rotate(22deg);animation:czAdSweep 7s ease-in-out infinite;pointer-events:none;
       }
       #${BANNER_ID} .cz-ad-top {display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:0 0 14px}
-      #${BANNER_ID} .cz-ad-action-row {display:flex;align-items:center;gap:9px;flex-wrap:wrap;width:100%}
+      #${BANNER_ID} .cz-ad-action-row {display:flex;align-items:center;gap:clamp(3px,1vw,8px);flex-wrap:nowrap;width:100%;min-width:0}
+      #${BANNER_ID} .cz-ad-action-row > a {flex:1 1 0;min-width:0;padding-left:clamp(3px,1vw,9px);padding-right:clamp(3px,1vw,9px);font-size:clamp(9px,1.55vw,16px);letter-spacing:-.55px}
+      #${BANNER_ID} .cz-ad-action-row > a:nth-child(2),#${BANNER_ID} .cz-ad-action-row > a:nth-child(2):after {animation-delay:1s}
+      #${BANNER_ID} .cz-ad-action-row > a:nth-child(3),#${BANNER_ID} .cz-ad-action-row > a:nth-child(3):after {animation-delay:2s}
       #${BANNER_ID} .cz-ad-copy {display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
       #${BANNER_ID} .cz-ad-kicker {display:inline-flex;align-items:center;gap:6px;color:#a8c4d2;font:800 9px/1 system-ui,sans-serif;letter-spacing:1.35px;text-transform:uppercase}
       #${BANNER_ID} .cz-ad-kicker:before {content:"";width:6px;height:6px;border-radius:50%;background:#a8f238;box-shadow:0 0 10px rgba(168,242,56,.8)}
       #${BANNER_ID} .cz-ad-heading {display:inline-flex;align-items:center;justify-content:center;min-height:41px;box-sizing:border-box;max-width:100%;margin:0;padding:0 18px;border:1px solid rgba(219,255,139,.5);border-radius:14px;background:linear-gradient(135deg,#b5f33b,#91df25);box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16);color:#14210a;font:800 clamp(14px,1.8vw,18px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.25px;text-align:center;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden;animation:czAdCtaGlow 3s ease-in-out infinite;transition:transform .22s ease,filter .22s ease;cursor:pointer}
       #${BANNER_ID} .cz-ad-heading:after {content:"";position:absolute;top:-60%;bottom:-60%;left:-35%;width:22%;background:rgba(255,255,255,.42);transform:rotate(25deg);animation:czAdButtonShine 4.5s ease-in-out infinite;pointer-events:none}
       #${BANNER_ID} .cz-ad-heading:hover {transform:translateY(-2px);filter:brightness(1.06)}
-      #${BANNER_ID} .cz-ad-heading:after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(191,255,111,.12) 48%,transparent 70%);transform:translateX(-100%);animation:czAdHeadingGlow 5s ease-in-out infinite}
+      #${BANNER_ID} .cz-ad-heading:after {content:"";position:absolute;top:-60%;bottom:-60%;left:-35%;width:22%;background:rgba(255,255,255,.42);transform:rotate(25deg);animation:czAdButtonShine 4.5s ease-in-out infinite;pointer-events:none}
       #${BANNER_ID} .cz-ad-cta {
         min-height:41px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
         border:1px solid rgba(219,255,139,.5);border-radius:14px;background:linear-gradient(135deg,#b5f33b,#91df25);
@@ -56,7 +59,9 @@
       @media(max-width:560px) {
         #${BANNER_ID} {width:100%;max-width:none;padding:10px;border-radius:18px;margin:9px 0 12px}
         #${BANNER_ID} .cz-ad-top {gap:8px;margin-bottom:10px}
-        #${BANNER_ID} .cz-ad-action-row {gap:10px}
+        #${BANNER_ID} .cz-ad-action-row {gap:3px;flex-wrap:nowrap}
+        #${BANNER_ID} .cz-ad-action-row > a {min-width:0;min-height:35px;padding-left:2px;padding-right:2px;font-size:clamp(8px,2.15vw,12px);letter-spacing:-.65px;border-radius:10px}
+        #${BANNER_ID} .cz-ad-action-row > a:first-child svg {width:14px;height:14px}
         #${BANNER_ID} .cz-ad-heading {min-height:38px;font-size:14px;letter-spacing:-.25px;padding:0 16px;border-radius:13px}
         #${BANNER_ID} .cz-ad-cta {min-height:38px;padding:0 16px;align-self:flex-start;border-radius:13px;font-size:14px;gap:8px}
         #${BANNER_ID} .cz-ad-cta svg {width:18px;height:18px}
@@ -94,6 +99,12 @@
     cta.target = "_blank";
     cta.rel = "noopener noreferrer";
     cta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M2.5 9h19M7 14h4"></path></svg><span>Get ID Now</span>';
+    var bestSite = document.createElement("a");
+    bestSite.className = "cz-ad-heading";
+    bestSite.href = CLICK_URL;
+    bestSite.target = "_blank";
+    bestSite.rel = "noopener noreferrer";
+    bestSite.textContent = "Best Site";
     var anchor = document.createElement("a");
     anchor.className = "cz-ad-image-link";
     anchor.href = CLICK_URL;
@@ -110,6 +121,7 @@
     actionRow.className = "cz-ad-action-row";
     actionRow.appendChild(cta);
     actionRow.appendChild(heading);
+    actionRow.appendChild(bestSite);
     top.appendChild(copy);
     top.appendChild(actionRow);
     wrapper.appendChild(top);
