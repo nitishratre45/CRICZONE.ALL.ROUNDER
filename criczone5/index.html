@@ -330,6 +330,49 @@ body{
 @media(max-width:520px){.cz-player-content{padding:8px 10px 22px}.cz-player-view .iframe-container{min-height:185px;border-radius:10px}.cz-ad-heading{font-size:11px}.cz-sponsor-banner img{max-height:none}}
 </style>
 
+<style id="cz5-sponsor-card-style">
+.cz5-sponsor-card{
+  width:100%;max-width:1000px;margin:12px auto 16px;padding:12px;box-sizing:border-box;
+  position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(129,150,205,.34);
+  border-radius:20px;background:radial-gradient(ellipse at 92% 8%,rgba(83,112,190,.16),transparent 38%),linear-gradient(145deg,#171f30 0%,#101725 58%,#151d2d 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06);
+  animation:cz5SponsorEnter .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.cz5-sponsor-card:before{
+  content:"";position:absolute;inset:-45% auto -45% -35%;width:35%;z-index:-1;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);
+  transform:rotate(22deg);animation:cz5SponsorSweep 7s ease-in-out infinite;pointer-events:none;
+}
+.cz5-sponsor-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.cz5-sponsor-top h3{margin:0;color:#f3f6ff;font:750 clamp(17px,2.2vw,24px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;text-align:left}
+.cz5-sponsor-cta{
+  min-height:44px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
+  border:1px solid rgba(219,255,139,.5);border-radius:16px;background:linear-gradient(135deg,#b5f33b,#91df25);
+  color:#14210a;box-shadow:0 0 0 6px rgba(158,226,43,.12),0 8px 22px rgba(142,220,35,.16);
+  font:800 clamp(14px,1.8vw,18px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;animation:cz5SponsorGlow 3s ease-in-out infinite;
+}
+.cz5-sponsor-cta:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.06)}
+.cz5-sponsor-cta svg{width:20px;height:20px;flex:0 0 auto}
+.cz5-sponsor-image-link{display:block;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:14px;line-height:0;box-shadow:0 8px 24px rgba(0,0,0,.24);transition:transform .25s ease,box-shadow .25s ease}
+.cz5-sponsor-image-link:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.32),0 0 18px rgba(76,139,255,.12)}
+.cz5-sponsor-image-link img{display:block;width:100%;height:auto;max-width:100%;border:0;margin:0}
+@keyframes cz5SponsorEnter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cz5SponsorSweep{0%,60%{left:-45%;opacity:0}72%{opacity:1}100%{left:130%;opacity:0}}
+@keyframes cz5SponsorGlow{0%,100%{box-shadow:0 0 0 6px rgba(158,226,43,.1),0 8px 22px rgba(142,220,35,.14)}50%{box-shadow:0 0 0 8px rgba(158,226,43,.16),0 10px 26px rgba(142,220,35,.22)}}
+@media(max-width:520px){
+  .cz5-sponsor-card{padding:10px;border-radius:18px;margin:9px auto 12px}
+  .cz5-sponsor-top{align-items:stretch;flex-direction:column;gap:7px;margin-bottom:9px}
+  .cz5-sponsor-top h3{font-size:clamp(15px,4vw,17px);letter-spacing:-.3px}
+  .cz5-sponsor-cta{min-height:36px;padding:0 16px;align-self:flex-start;border-radius:12px;font-size:14px;gap:7px}
+  .cz5-sponsor-cta svg{width:18px;height:18px}
+  .cz5-sponsor-image-link{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cz5-sponsor-card,.cz5-sponsor-card:before,.cz5-sponsor-cta{animation:none!important}
+  .cz5-sponsor-cta,.cz5-sponsor-image-link{transition:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -390,10 +433,18 @@ body{
       <button type="button" id="playerShareBtn">♧ <span>Share</span></button>
       <span class="cz-protection-note">● PLAYER READY</span>
     </div>
-    <div class="cz-ad-heading"><strong>Get Your ID Now And Win</strong><span>Partner · 18+ only</span></div>
-    <a class="cz-sponsor-banner" href="https://cutt.ly/2yLdrDz8" target="_blank" rel="noopener noreferrer">
-      <img src="https://i.imgur.com/rLEYEqA.jpeg" alt="Ace2King sponsored banner" loading="lazy" decoding="async">
-    </a>
+    <section class="cz5-sponsor-card" aria-label="Sponsored promotion">
+      <div class="cz5-sponsor-top">
+        <h3>Play Now And Earn Real Cash</h3>
+        <a class="cz5-sponsor-cta" href="https://cutt.ly/2yLdrDz8" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M2.5 9h19M7 14h4"></path></svg>
+          <span>Get ID Now</span>
+        </a>
+      </div>
+      <a class="cz5-sponsor-image-link" href="https://cutt.ly/2yLdrDz8" target="_blank" rel="noopener noreferrer">
+        <img src="https://i.imgur.com/rLEYEqA.jpeg" alt="Sponsored banner" loading="lazy" decoding="async">
+      </a>
+    </section>
     <div class="cz-live-channels-row"><span>● LIVE CHANNELS</span><button type="button" id="backChannelsBottom">ALL CHANNELS ↗</button></div>
     <div class="cz-playing-label" id="playingTitle">CRICZONE LIVE</div>
   </div>
