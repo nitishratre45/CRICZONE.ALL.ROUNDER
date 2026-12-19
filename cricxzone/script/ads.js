@@ -82,8 +82,11 @@
     var kicker = document.createElement("span");
     kicker.className = "cz-ad-kicker";
     kicker.textContent = "SPORTS • LIVE • ACTION";
-    var heading = document.createElement("h3");
+    var heading = document.createElement("a");
     heading.className = "cz-ad-heading";
+    heading.href = CLICK_URL;
+    heading.target = "_blank";
+    heading.rel = "noopener noreferrer";
     heading.textContent = "Play Now And Earn Real Cash";
     var cta = document.createElement("a");
     cta.className = "cz-ad-cta";
