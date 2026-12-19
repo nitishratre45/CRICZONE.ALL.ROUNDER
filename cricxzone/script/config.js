@@ -108,7 +108,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
       },
       "poster": "https://imgh.in/host/nfj8gf",
-      "date": "17 December 2026 · Day 1 · 5:30 AM IST · Adelaide Oval, Adelaide",
+      "date": "17 December 2026",
       "colors": "green",
       "watchUrl": "/cricxzone/home/live/aus-vs-nz.html"
     },
@@ -123,7 +123,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
       },
       "poster": "https://imgh.in/host/t5kjkj",
-      "date": "19 December 2026 · 2:00 PM IST · Narendra Modi Stadium, Ahmedabad",
+      "date": "19 December 2026",
       "colors": "orange",
       "watchUrl": "/cricxzone/home/live/ind-vs-sl.html"
     },{
@@ -137,7 +137,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
       },
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
-      "date": "13 December 2026 · 6:00 PM IST · SuperSport Park, Centurion",
+      "date": "13 December 2026",
       "colors": {
         "bg": "#38dcff",
         "text": "#04222b"
