@@ -15,7 +15,7 @@
     var wrapper = document.createElement("div");
     wrapper.id = BANNER_ID;
     wrapper.style.cssText =
-      "width:100%;max-width:1280px;margin:12px auto;padding:0 10px;" +
+      "width:100%;max-width:1280px;margin:12px auto 14px;padding:0;" +
       "box-sizing:border-box;text-align:center;";
 
     var anchor = document.createElement("a");
@@ -35,7 +35,9 @@
 
     anchor.appendChild(image);
     wrapper.appendChild(anchor);
-    document.body.insertBefore(wrapper, document.body.firstChild);
+    var target = document.querySelector("#watch .channel-grid");
+    if (target && target.parentNode) target.parentNode.insertBefore(wrapper, target);
+    else return;
   }
 
   if (document.readyState === "loading") {
