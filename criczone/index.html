@@ -1365,5 +1365,56 @@ document.addEventListener("DOMContentLoaded", main);
 <script src="/assets/js/cz-global-community.js" defer></script>
 
 <!-- Shared Global JS is the single source for navbar photos and community popup. -->
+
+<style id="criczone-navbar-premium-final">
+/* CRICZONE main folder — premium responsive navbar */
+#ch-header{
+ position:sticky!important;top:0!important;z-index:100!important;
+ width:100%!important;min-height:72px!important;
+ padding:10px clamp(16px,4vw,64px)!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+ border:0!important;border-bottom:1px solid rgba(114,224,170,.25)!important;border-radius:0!important;
+ background:linear-gradient(105deg,rgba(5,19,13,.98),rgba(13,39,25,.98) 52%,rgba(5,19,13,.98))!important;
+ box-shadow:0 9px 28px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.04)!important;
+ backdrop-filter:blur(18px) saturate(1.25)!important;-webkit-backdrop-filter:blur(18px) saturate(1.25)!important;
+}
+#ch-header:after{content:"";position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(114,224,170,.7),rgba(112,199,232,.4),transparent);pointer-events:none}
+#ch-header .cz-brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;text-decoration:none!important}
+#ch-header .cz-brand-mark{
+ width:46px!important;height:46px!important;flex:0 0 46px!important;display:grid!important;place-items:center!important;
+ border:1px solid rgba(151,255,194,.55)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#205d3d,#103322 72%)!important;color:#d7ffe7!important;
+ font-size:23px!important;box-shadow:0 0 0 4px rgba(114,224,170,.07),0 7px 20px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.13)!important;
+}
+#ch-header .cz-brand-copy{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0}
+#ch-header .cz-brand-copy strong{color:#f4fff7!important;font:800 19px/1 'Space Grotesk',Manrope,sans-serif!important;letter-spacing:1.15px!important;text-shadow:0 2px 14px rgba(104,232,157,.12)}
+#ch-header .cz-brand-copy small{color:#a8cbb5!important;font-size:8px!important;font-weight:800!important;letter-spacing:2px!important}
+#ch-header .cz-live-pill{
+ min-height:36px!important;padding:0 14px!important;display:inline-flex!important;align-items:center!important;gap:8px!important;
+ border:1px solid rgba(105,239,164,.45)!important;border-radius:999px!important;
+ background:linear-gradient(120deg,rgba(40,119,75,.28),rgba(16,54,35,.55))!important;
+ color:#adffd1!important;font-size:9px!important;font-weight:900!important;letter-spacing:1px!important;
+ box-shadow:0 5px 17px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07)!important;white-space:nowrap!important;
+}
+#ch-header .cz-live-pill i{width:7px!important;height:7px!important;background:#66f2a6!important;box-shadow:0 0 0 4px rgba(102,242,166,.11),0 0 13px rgba(102,242,166,.75)!important}
+@media(max-width:620px){
+ #ch-header{min-height:62px!important;padding:8px 12px!important;gap:8px!important}
+ #ch-header:after{left:12px;right:12px}
+ #ch-header .cz-brand{gap:9px!important}
+ #ch-header .cz-brand-mark{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:12px!important;font-size:20px!important}
+ #ch-header .cz-brand-copy{gap:4px!important}
+ #ch-header .cz-brand-copy strong{font-size:15px!important;letter-spacing:.7px!important}
+ #ch-header .cz-brand-copy small{font-size:7px!important;letter-spacing:1.3px!important}
+ #ch-header .cz-live-pill{min-height:32px!important;padding:0 9px!important;gap:6px!important;font-size:8px!important;letter-spacing:.6px!important}
+ #ch-header .cz-live-pill i{width:6px!important;height:6px!important}
+}
+@media(max-width:350px){
+ #ch-header{padding:7px 9px!important}
+ #ch-header .cz-brand-copy strong{font-size:13px!important}
+ #ch-header .cz-brand-copy small{font-size:6px!important;letter-spacing:1px!important}
+ #ch-header .cz-live-pill{padding:0 7px!important;font-size:7px!important}
+}
+</style>
+
 </body>
 </html>
