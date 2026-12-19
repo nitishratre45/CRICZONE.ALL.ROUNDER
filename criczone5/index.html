@@ -414,7 +414,7 @@ function safeHttpUrl(value){try{const u=new URL(value,location.href);return /^ht
 // SKY1, M2, and FOX require unsandboxed embeds; all other channels keep their sandbox.
 function applyChannelFramePolicy(frame,item){
  const channelId=String(item.id||"").trim().toLowerCase();
- if(channelId==="sky1"||channelId==="m2"||channelId==="fox"){
+ if(channelId==="sky1"||channelId==="m2"||channelId.indexOf("fox")===0){
   frame.removeAttribute("sandbox");
  }else{
   frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
