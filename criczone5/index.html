@@ -372,10 +372,17 @@ body{
 </main>
 <section class="cz-player-view" id="playerView" hidden>
   <div class="cz-player-top">
-    <button type="button" id="backChannels" class="cz-back" aria-label="Back to channels">←</button>
-    <strong class="cz-player-brand">CRIC<span>ZONE</span></strong>
-    <a href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" class="cz-player-tg" aria-label="Join Telegram">➤</a>
-    <button type="button" class="cz-theme-btn" id="playerThemeBtn" aria-label="Toggle theme">☾</button>
+    <button type="button" id="backChannels" class="cz-nav-back" aria-label="Back to channels" title="Back to channels">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 19 8.5 12l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <a class="cz-player-brand" href="./" aria-label="CRICZONE home"><span class="cz-brand-word">CRIC<span>ZONE</span></span><small>LIVE SPORTS</small></a>
+    <div class="cz-nav-spacer"></div>
+    <a href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" class="cz-player-tg" aria-label="Join Telegram" title="Join Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 4.35 18.4 20c-.25 1.1-.9 1.37-1.83.85l-5.06-3.73-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.14 9.36-8.45c.4-.36-.09-.56-.62-.2L5.58 13.45.58 11.9c-1.08-.34-1.1-1.08.23-1.6L20.35 2.7c.9-.33 1.68.22 1.35 1.65Z"/></svg>
+    </a>
+    <button type="button" class="cz-theme-btn" id="playerThemeBtn" aria-label="Toggle theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
   <div class="cz-player-content">
     <div class="iframe-container" id="container"><div class="error-msg">Select a channel to begin.</div></div>
@@ -841,5 +848,62 @@ body.cz-player-light .cz-playing-label{color:#4e6172}
 @media(min-width:760px){.cz-player-content{padding:18px 18px 34px}.cz-player-view .iframe-container{max-height:62vh}.cz-sponsor-banner img{max-height:180px;object-fit:contain}}
 @media(max-width:520px){.cz-player-content{padding:8px 10px 22px}.cz-player-view .iframe-container{min-height:185px;border-radius:10px}.cz-ad-heading{font-size:11px}.cz-sponsor-banner img{max-height:none}}
 </style>
-</body>
+<style id="cz5-player-navbar-polish">
+.cz-player-view .cz-player-top{
+ position:sticky!important;top:0!important;z-index:50!important;
+ width:100%!important;height:68px!important;min-height:68px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:13px!important;padding:0 clamp(14px,3.5vw,28px)!important;
+ background:linear-gradient(110deg,rgba(5,13,23,.98),rgba(10,22,34,.97) 58%,rgba(5,14,24,.98))!important;
+ border-bottom:1px solid rgba(94,223,195,.18)!important;
+ box-shadow:0 7px 24px rgba(0,0,0,.28)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.cz-nav-back{
+ flex:0 0 40px!important;width:40px!important;height:40px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:1px solid rgba(255,255,255,.15)!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#1a2b3c,#101b29)!important;color:#e8f5ff!important;
+ cursor:pointer!important;transition:transform .18s ease,border-color .18s ease,background .18s ease!important;
+}
+.cz-nav-back svg{width:21px;height:21px}
+.cz-nav-back:hover{transform:translateX(-2px);border-color:rgba(72,230,175,.6)!important}
+.cz-player-view .cz-player-brand{
+ min-width:0!important;flex:0 1 auto!important;display:flex!important;flex-direction:column!important;
+ justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;
+ color:#fff!important;text-decoration:none!important;line-height:1!important;
+}
+.cz-brand-word{font-size:19px;font-weight:1000;letter-spacing:-.65px;white-space:nowrap}
+.cz-brand-word span{color:#42e78c}
+.cz-player-brand small{font-size:8px;font-weight:800;letter-spacing:2px;color:#8da5b8}
+.cz-nav-spacer{flex:1 1 auto}
+.cz-player-view .cz-player-tg,.cz-player-view .cz-theme-btn{
+ flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border-radius:13px!important;cursor:pointer!important;
+}
+.cz-player-view .cz-player-tg{
+ border:1px solid rgba(65,174,255,.4)!important;
+ background:linear-gradient(145deg,#159ce7,#0874bd)!important;color:#fff!important;
+ box-shadow:0 5px 16px rgba(0,132,220,.22)!important;
+}
+.cz-player-view .cz-player-tg svg{width:19px;height:19px}
+.cz-player-view .cz-theme-btn{
+ border:1px solid rgba(255,255,255,.14)!important;
+ background:linear-gradient(145deg,#1a2938,#101a27)!important;color:#dceaf5!important;
+ font-size:0!important;
+}
+.cz-player-view .cz-theme-btn svg{width:19px;height:19px}
+.cz-player-view .cz-player-tg:hover,.cz-player-view .cz-theme-btn:hover{filter:brightness(1.14);transform:translateY(-1px)}
+body.cz-player-light .cz-player-top{background:rgba(239,246,250,.97)!important;border-bottom-color:#d6e1e8!important}
+body.cz-player-light .cz-nav-back,body.cz-player-light .cz-theme-btn{background:#fff!important;color:#23394a!important;border-color:#d4e0e8!important}
+body.cz-player-light .cz-player-brand{color:#152b3a!important}
+body.cz-player-light .cz-player-brand small{color:#62798b}
+@media(max-width:520px){
+ .cz-player-view .cz-player-top{height:62px!important;min-height:62px!important;gap:10px!important;padding:0 12px!important}
+ .cz-nav-back{flex-basis:38px!important;width:38px!important;height:38px!important;border-radius:12px!important}
+ .cz-brand-word{font-size:18px}
+ .cz-player-view .cz-player-tg,.cz-player-view .cz-theme-btn{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;border-radius:12px!important}
+}
+</style></body>
 </html>
