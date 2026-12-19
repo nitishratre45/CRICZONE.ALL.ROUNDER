@@ -43,11 +43,12 @@
       @keyframes czAdSweep {0%,60%{left:-45%;opacity:0}72%{opacity:1}100%{left:130%;opacity:0}}
       @keyframes czAdCtaGlow {0%,100%{box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16)}50%{box-shadow:0 0 0 9px rgba(158,226,43,.18),0 10px 28px rgba(142,220,35,.24)}}
       @media(max-width:560px) {
-        #${BANNER_ID} {width:calc(100% - 16px);padding:14px;border-radius:23px;margin:14px auto 18px}
-        #${BANNER_ID} .cz-ad-top {align-items:stretch;flex-direction:column;gap:14px;margin-bottom:15px}
-        #${BANNER_ID} .cz-ad-heading {font-size:clamp(17px,5vw,22px)}
-        #${BANNER_ID} .cz-ad-cta {min-height:46px;align-self:flex-start;border-radius:16px;font-size:16px}
-        #${BANNER_ID} .cz-ad-image-link {border-radius:14px}
+        #${BANNER_ID} {width:calc(100% - 28px);padding:11px;border-radius:20px;margin:10px auto 14px}
+        #${BANNER_ID} .cz-ad-top {align-items:stretch;flex-direction:column;gap:9px;margin-bottom:11px}
+        #${BANNER_ID} .cz-ad-heading {font-size:clamp(16px,4.5vw,19px);letter-spacing:-.35px}
+        #${BANNER_ID} .cz-ad-cta {min-height:40px;padding:0 20px;align-self:flex-start;border-radius:14px;font-size:15px;gap:8px}
+        #${BANNER_ID} .cz-ad-cta svg {width:20px;height:20px}
+        #${BANNER_ID} .cz-ad-image-link {border-radius:12px}
       }
       @media(prefers-reduced-motion:reduce) {
         #${BANNER_ID},#${BANNER_ID}::before,#${BANNER_ID} .cz-ad-cta {animation:none!important}
