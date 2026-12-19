@@ -1416,5 +1416,63 @@ document.addEventListener("DOMContentLoaded", main);
 }
 </style>
 
+
+<style id="criczone-player-layout-polish">
+/* Refined player layout: broadcast-style counter overlay and tighter video framing */
+#pc{background:#070d14!important}
+.cz5-player-nav{
+ flex:0 0 58px!important;height:58px!important;min-height:58px!important;
+ padding:0 13px!important;gap:11px!important;
+ background:linear-gradient(105deg,#07121c 0%,#0c1b28 55%,#07121c 100%)!important;
+ border-bottom:1px solid rgba(88,218,190,.2)!important;
+}
+#cz5-player-back{width:36px!important;height:36px!important;border-radius:11px!important;background:#142536!important;border-color:#ffffff24!important}
+.cz5-player-brand{font-size:18px!important;letter-spacing:-.45px!important}
+.cz5-player-brand small{font-size:7px!important;letter-spacing:1.8px!important}
+.cz5-player-telegram{width:36px!important;height:36px!important;border-radius:11px!important;box-shadow:0 5px 15px rgba(0,130,210,.22)!important}
+.cz5-player-stage{
+ width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+ min-height:0!important;max-height:none!important;flex:0 0 auto!important;
+ position:relative!important;background:#000!important;
+ border-bottom:1px solid rgba(255,255,255,.06)!important;
+}
+#pc video,#stream-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}
+#viewerBadge{
+ position:absolute!important;top:9px!important;left:10px!important;right:auto!important;
+ z-index:60!important;display:inline-flex!important;align-items:center!important;
+ padding:3px 5px!important;border:1px solid rgba(75,235,206,.45)!important;
+ border-radius:8px!important;background:rgba(3,16,23,.88)!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.42)!important;
+ backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+}
+#viewerBadge .watching-total-label,#viewerBadge .watching-live-label{
+ padding:2px 4px!important;gap:3px!important;font-size:7px!important;
+}
+#viewerBadge .watching-total-label:before,#viewerBadge .watching-live-label:before{width:4px!important;height:4px!important;flex-basis:4px!important}
+#totalVisits,#liveWatching{min-width:15px!important;padding:1px 3px!important;font-size:8px!important}
+.cz5-player-below{
+ width:min(100%,900px)!important;margin:0 auto!important;
+ padding:12px 12px 26px!important;
+}
+.cz5-player-tools{margin:0 0 12px!important;font-size:10px!important;letter-spacing:.9px!important}
+#cz5-share-player{min-height:34px!important;padding:0 14px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:20px!important;background:linear-gradient(135deg,#152638,#101d2b)!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
+.cz5-ad-title{margin:7px 0 8px!important;font-size:11px!important}
+.cz5-ad-title span{font-size:8px!important;letter-spacing:.4px!important}
+.cz5-ad-banner{border:1px solid rgba(255,255,255,.15)!important;border-radius:11px!important;box-shadow:0 8px 22px rgba(0,0,0,.25)!important}
+.cz5-ad-banner img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+@media(min-width:760px){
+ .cz5-player-stage{width:min(100%,1100px)!important;margin:0 auto!important}
+ .cz5-player-below{padding:15px 18px 32px!important}
+ .cz5-ad-banner img{max-height:190px!important}
+}
+@media(max-width:520px){
+ .cz5-player-nav{height:56px!important;min-height:56px!important;flex-basis:56px!important;padding:0 11px!important}
+ .cz5-player-stage{aspect-ratio:16/9!important}
+ .cz5-player-below{padding:10px 10px 22px!important}
+ .cz5-player-tools{margin-bottom:10px!important}
+ .cz5-ad-banner img{max-height:none!important}
+}
+</style>
+
 </body>
 </html>
