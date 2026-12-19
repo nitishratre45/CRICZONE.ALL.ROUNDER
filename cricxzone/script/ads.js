@@ -35,7 +35,7 @@
 
     anchor.appendChild(image);
     wrapper.appendChild(anchor);
-    var target = document.querySelector("#watch .channel-grid, .channels, #p1 .lh, #p1 .chs, .fc-events, .cz-match-panel");
+    var target = document.querySelector("#watch .channel-grid, .channels, #p1 .lh, #p1 .chs, .fc-events, .cz-match-panel, #cz-player-details");
     if (target && target.parentNode) target.parentNode.insertBefore(wrapper, target);
     else return;
   }
