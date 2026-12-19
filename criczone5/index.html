@@ -866,5 +866,54 @@ body.cz-player-light .cz-player-brand{color:#152b3a!important}
 body.cz-player-light .cz-player-brand small{color:#62798b}
 body.cz-player-light .cz-nav-back,body.cz-player-light .cz-theme-btn{background:#fff!important;color:#23394a!important;border-color:#d4e0e8!important}
 @media(max-width:520px){.cz-player-view .cz-player-top{height:62px!important;min-height:62px!important;padding:0 12px!important}.cz-nav-back{flex-basis:38px!important;width:38px!important;height:38px!important;border-radius:12px!important}.cz-brand-word{font-size:18px}.cz-player-view .cz-player-tg,.cz-player-view .cz-theme-btn{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;border-radius:12px!important}}
-</style></body>
+</style>
+<style id="criczone5-navbar-premium">
+/* Home navbar refinement */
+.cz-home{padding-top:0!important}
+.cz-header{
+ position:sticky!important;top:0!important;z-index:900!important;
+ width:calc(100% + clamp(28px,6vw,84px))!important;
+ margin:0 calc(clamp(14px,3vw,42px)*-1)!important;
+ min-height:76px!important;padding:11px clamp(16px,4vw,58px)!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:14px!important;border:0!important;border-bottom:1px solid rgba(243,198,107,.22)!important;
+ border-radius:0!important;
+ background:linear-gradient(100deg,rgba(8,15,25,.98),rgba(18,29,44,.98) 52%,rgba(8,15,25,.98))!important;
+ box-shadow:0 9px 28px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045)!important;
+ backdrop-filter:blur(18px) saturate(1.25)!important;-webkit-backdrop-filter:blur(18px) saturate(1.25)!important;
+}
+.cz-header:before{content:"";position:absolute;left:clamp(16px,4vw,58px);right:clamp(16px,4vw,58px);bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(243,198,107,.65),rgba(91,183,255,.45),transparent);pointer-events:none}
+.cz-brand{position:relative;gap:12px!important;min-width:0!important}
+.cz-brand-mark{
+ width:46px!important;height:46px!important;flex:0 0 46px!important;
+ display:grid!important;place-items:center!important;border-radius:14px!important;
+ font:900 23px/1 Inter,sans-serif!important;color:#17130d!important;
+ border:1px solid rgba(255,238,190,.7)!important;
+ background:linear-gradient(145deg,#fff0bd 0%,#edbd5d 52%,#b87928 100%)!important;
+ box-shadow:0 5px 18px rgba(217,154,56,.25),inset 0 1px rgba(255,255,255,.65)!important;
+}
+.cz-brand b{font-size:20px!important;font-weight:950!important;letter-spacing:1.55px!important;line-height:1!important}
+.cz-brand small{margin-top:5px!important;color:#9eafc2!important;font-size:8px!important;letter-spacing:2.25px!important}
+.cz-telegram{
+ min-height:40px!important;padding:0 15px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ border:1px solid rgba(75,174,244,.42)!important;border-radius:12px!important;
+ background:linear-gradient(135deg,#147db8,#10517f)!important;color:#f2f9ff!important;
+ box-shadow:0 5px 17px rgba(0,117,190,.2),inset 0 1px rgba(255,255,255,.12)!important;
+ font-size:10px!important;font-weight:900!important;letter-spacing:.65px!important;
+}
+.cz-telegram:hover{transform:translateY(-1px)!important;filter:brightness(1.12)!important}
+.cz-telegram:active{transform:scale(.97)!important}
+@media(max-width:520px){
+ .cz-header{width:calc(100% + 22px)!important;margin:0 -11px!important;min-height:64px!important;padding:8px 12px!important;gap:8px!important}
+ .cz-header:before{left:12px;right:12px}
+ .cz-brand{gap:9px!important}
+ .cz-brand-mark{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:12px!important;font-size:20px!important}
+ .cz-brand b{font-size:16px!important;letter-spacing:1.05px!important}
+ .cz-brand small{font-size:7px!important;letter-spacing:1.55px!important;margin-top:4px!important}
+ .cz-telegram{min-height:36px!important;padding:0 10px!important;border-radius:10px!important;font-size:8px!important;letter-spacing:.35px!important;gap:5px!important}
+}
+@media(max-width:350px){.cz-brand small{letter-spacing:1px!important}.cz-brand b{font-size:14px!important}.cz-telegram{padding:0 8px!important;font-size:7px!important}}
+</style>
+
+</body>
 </html>
