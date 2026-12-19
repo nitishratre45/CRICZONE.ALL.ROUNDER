@@ -513,7 +513,7 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 </div>
 
 <div id="pc">
-  <div class="cz5-player-nav"><button type="button" id="cz5-player-back" aria-label="Back to channels">←</button><a href="./" class="cz5-player-brand">CRIC<span>ZONE</span><small>LIVE SPORTS</small></a><span class="cz5-nav-spacer"></span><a class="cz5-player-telegram" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram">➤</a></div>
+  <div class="cz5-player-nav"><button type="button" id="cz5-player-back" aria-label="Back to channels">←</button><a href="./" class="cz5-player-brand"><span class="cz5-brand-main">CRICZONE</span><small>LIVE SPORTS NETWORK</small></a><span class="cz5-nav-spacer"></span><a class="cz5-player-telegram" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram">➤</a></div>
   <div class="cz5-player-stage">
     <video id="v" playsinline webkit-playsinline preload="none" x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
     <iframe id="stream-frame" title="Live stream" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-pointer-lock" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -523,6 +523,7 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
     <div class="cz5-player-tools"><span>● LIVE STREAM</span><button type="button" id="cz5-share-player">↗ SHARE</button></div>
     <div class="cz5-ad-title"><strong>Get Your ID Now And Win</strong><span>PARTNER · 18+ ONLY</span></div>
     <a class="cz5-ad-banner" href="https://cutt.ly/2yLdrDz8" target="_blank" rel="noopener noreferrer"><img src="https://i.imgur.com/rLEYEqA.jpeg" alt="Ace2King sponsored banner" loading="lazy" decoding="async"></a>
+    <div class="cz5-now-playing" aria-live="polite"><span class="cz5-now-dot"></span><span class="cz5-now-copy"><small>NOW PLAYING</small><strong id="cz5-current-channel">Loading channel…</strong></span><span class="cz5-now-live">LIVE</span></div>
   </div>
 </div>
 
@@ -981,6 +982,8 @@ function hookSony3Close(streamFrame){
 
 async function startPlayer(ch){
   $pc.style.display = "flex";
+  var currentChannelLabel = document.getElementById("cz5-current-channel");
+  if(currentChannelLabel) currentChannelLabel.textContent = (ch && ch.name) ? ch.name : "Live Channel";
   var streamFrame = document.getElementById("stream-frame");
   var viewerBadge = document.getElementById("viewerBadge");
   // Sony 3 HD-2 embeds SonyChannels, which already displays its own visitor badge.
@@ -1472,6 +1475,21 @@ document.addEventListener("DOMContentLoaded", main);
  .cz5-player-tools{margin-bottom:10px!important}
  .cz5-ad-banner img{max-height:none!important}
 }
+</style>
+
+
+<style id="criczone-player-brand-now-playing">
+.cz5-player-brand{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;min-width:0!important;text-decoration:none!important;line-height:1!important}
+.cz5-brand-main{display:block!important;color:#f6fbff!important;font:900 20px/1 'Space Grotesk','Segoe UI',sans-serif!important;letter-spacing:1.15px!important}
+.cz5-brand-main:after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 2px 6px;border-radius:50%;background:#54e69a;box-shadow:0 0 10px #54e69a}
+.cz5-player-brand small{display:block!important;color:#91a8bb!important;font-size:8px!important;font-weight:800!important;letter-spacing:2.1px!important}
+.cz5-now-playing{display:flex;align-items:center;gap:10px;width:100%;margin:13px 0 2px;padding:12px 13px;border:1px solid rgba(84,215,230,.2);border-radius:12px;background:linear-gradient(110deg,rgba(15,35,48,.96),rgba(10,22,33,.96));box-shadow:0 7px 20px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035)}
+.cz5-now-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#ff5369;box-shadow:0 0 0 4px rgba(255,83,105,.12),0 0 12px rgba(255,83,105,.55)}
+.cz5-now-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.cz5-now-copy small{color:#6fd9e8;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.cz5-now-copy strong{overflow:hidden;color:#f3f7fb;font-size:13px;font-weight:850;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.cz5-now-live{padding:5px 8px;border:1px solid rgba(255,83,105,.28);border-radius:20px;background:rgba(255,83,105,.1);color:#ff9cab;font-size:8px;font-weight:950;letter-spacing:1px}
+@media(max-width:520px){.cz5-brand-main{font-size:18px!important;letter-spacing:.9px!important}.cz5-player-brand small{font-size:7px!important;letter-spacing:1.7px!important}.cz5-now-playing{margin-top:11px;padding:10px 11px;border-radius:10px}.cz5-now-copy strong{font-size:12px}}
 </style>
 
 </body>
