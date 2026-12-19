@@ -83,7 +83,6 @@
     var heading = document.createElement("h3");
     heading.className = "cz-ad-heading";
     heading.textContent = "Play Now And Earn Real Cash";
-    copy.appendChild(kicker);
     var cta = document.createElement("a");
     cta.className = "cz-ad-cta";
     cta.href = CLICK_URL;
