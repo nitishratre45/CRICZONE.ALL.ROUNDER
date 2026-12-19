@@ -33,14 +33,14 @@
       #${BANNER_ID} .cz-ad-copy {display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
       #${BANNER_ID} .cz-ad-kicker {display:inline-flex;align-items:center;gap:6px;color:#a8c4d2;font:800 9px/1 system-ui,sans-serif;letter-spacing:1.35px;text-transform:uppercase}
       #${BANNER_ID} .cz-ad-kicker:before {content:"";width:6px;height:6px;border-radius:50%;background:#a8f238;box-shadow:0 0 10px rgba(168,242,56,.8)}
-      #${BANNER_ID} .cz-ad-heading {display:inline-flex;align-items:center;justify-content:center;min-height:41px;box-sizing:border-box;max-width:100%;margin:0;padding:0 18px;border:1px solid rgba(219,255,139,.5);border-radius:14px;background:linear-gradient(135deg,#b5f33b,#91df25);box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16);color:#14210a;font:800 clamp(14px,1.8vw,18px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.25px;text-align:center;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden;animation:czAdCtaGlow 3s ease-in-out infinite;transition:transform .22s ease,filter .22s ease;cursor:pointer}
+      #${BANNER_ID} .cz-ad-heading {display:inline-flex;align-items:center;justify-content:center;min-height:41px;box-sizing:border-box;max-width:100%;margin:0;padding:0 18px;border:1px solid rgba(219,255,139,.5);border-radius:14px;background:linear-gradient(135deg,#b5f33b,#91df25);box-shadow:0 0 0 7px rgba(158,226,43,.12),0 8px 24px rgba(142,220,35,.16);color:#14210a;text-decoration:none;font:800 clamp(14px,1.8vw,18px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.25px;text-align:center;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden;animation:czAdCtaGlow 3s ease-in-out infinite;transition:transform .22s ease,filter .22s ease;cursor:pointer}
       #${BANNER_ID} .cz-ad-heading:after {content:"";position:absolute;top:-60%;bottom:-60%;left:-35%;width:22%;background:rgba(255,255,255,.42);transform:rotate(25deg);animation:czAdButtonShine 4.5s ease-in-out infinite;pointer-events:none}
       #${BANNER_ID} .cz-ad-heading:hover {transform:translateY(-2px);filter:brightness(1.06)}
       #${BANNER_ID} .cz-ad-heading:after {content:"";position:absolute;top:-60%;bottom:-60%;left:-35%;width:22%;background:rgba(255,255,255,.42);transform:rotate(25deg);animation:czAdButtonShine 4.5s ease-in-out infinite;pointer-events:none}
       #${BANNER_ID} .cz-ad-cta {
         min-height:41px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
         border:1px solid rgba(219,255,139,.5);border-radius:14px;background:linear-gradient(135deg,#b5f33b,#91df25);
-        color:#14210a;box-shadow:0 0 0 7px rgba(158,226,43,.14),0 8px 24px rgba(142,220,35,.18);
+        color:#14210a;text-decoration:none;box-shadow:0 0 0 7px rgba(158,226,43,.14),0 8px 24px rgba(142,220,35,.18);
         font:800 clamp(14px,1.8vw,18px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;
         position:relative;overflow:hidden;isolation:isolate;
         transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;animation:czAdCtaGlow 3s ease-in-out infinite;
