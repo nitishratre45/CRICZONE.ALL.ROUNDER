@@ -1,7 +1,7 @@
 /* CRICXZONE SPONSOR BANNER - responsive animated card */
 (function () {
   "use strict";
-  var IMAGE_POOL = ["https://i.imgur.com/i4rV51B.jpeg","https://i.imgur.com/Xz1twVx.jpeg","https://i.imgur.com/2dd2xzj.jpeg","https://i.imgur.com/oE7f00t.jpeg","https://i.imgur.com/rLEYEqA.jpeg","https://i.imgur.com/yYpk9NR.jpeg","https://i.imgur.com/VzXLv3u.jpeg","https://i.imgur.com/B51totr.jpeg"];
+  var IMAGE_POOL = ["https://i.imgur.com/i4rV51B.jpeg","https://i.imgur.com/Xz1twVx.jpeg","https://i.imgur.com/2dd2xzj.jpeg","https://i.imgur.com/oE7f00t.jpeg","https://i.imgur.com/rLEYEqA.jpeg","https://i.imgur.com/yYpk9NR.jpeg","https://i.imgur.com/VzXLv3u.jpeg","https://i.imgur.com/B51totr.jpeg","https://i.imgur.com/nnjrhjk.jpeg"];
   var IMAGE_URL = IMAGE_POOL[Math.floor(Math.random() * IMAGE_POOL.length)];
   var CLICK_URL = "https://cutt.ly/2yLdrDz8";
   var BANNER_ID = "cricxzone-ace2king-banner";
