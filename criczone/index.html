@@ -528,7 +528,7 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 
 <script id="criczone-player-actions">
 (function(){var back=document.getElementById("cz5-player-back"),share=document.getElementById("cz5-share-player");
-if(back)back.addEventListener("click",function(){var pc=document.getElementById("pc");if(pc)pc.style.display="none";var frame=document.getElementById("stream-frame");if(frame){frame.src="about:blank";frame.style.display="none";}var video=document.getElementById("v");if(video){try{video.pause();video.removeAttribute("src");video.load();}catch(e){}}var list=document.getElementById("channel-list");if(list)list.style.display="block";});
+if(back)back.addEventListener("click",function(){var frame=document.getElementById("stream-frame");if(frame){frame.src="about:blank";frame.style.display="none";}var video=document.getElementById("v");if(video){try{video.pause();video.removeAttribute("src");video.load();}catch(e){}}var cleanUrl=window.location.pathname;window.location.replace(cleanUrl);});
 if(share)share.addEventListener("click",async function(){try{if(navigator.share)await navigator.share({title:"CRICZONE LIVE",url:location.href});else{await navigator.clipboard.writeText(location.href);share.textContent="✓ COPIED";setTimeout(function(){share.textContent="↗ SHARE";},1800);}}catch(e){if(e.name!=="AbortError")share.textContent="SHARE FAILED";}});
 })();
 </script>
