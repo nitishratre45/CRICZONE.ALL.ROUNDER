@@ -117,6 +117,19 @@
     image.alt = "Sponsored banner";
     image.loading = "lazy";
     image.decoding = "async";
+
+    /* If a randomly selected host image is unavailable, try every remaining image once. */
+    var imageAttempts = 1;
+    var imageStartIndex = IMAGE_POOL.indexOf(IMAGE_URL);
+    image.addEventListener("error", function() {
+      if (imageAttempts >= IMAGE_POOL.length) {
+        anchor.style.display = "none";
+        return;
+      }
+      var nextIndex = (imageStartIndex + imageAttempts) % IMAGE_POOL.length;
+      imageAttempts++;
+      image.src = IMAGE_POOL[nextIndex];
+    });
     anchor.appendChild(image);
     var actionRow = document.createElement("div");
     actionRow.className = "cz-ad-action-row";
