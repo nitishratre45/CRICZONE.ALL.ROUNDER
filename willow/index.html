@@ -31,25 +31,25 @@
 
     /* ── TOP HEADER BAR ── */
     .sw-header{
-      background:#0d1117;
+      background:linear-gradient(110deg,#061722,#0b2635 55%,#071722);
       padding:max(20px,calc(env(safe-area-inset-top) + 14px)) 20px 0;
       text-align:center;
       position:sticky;top:0;z-index:10;
     }
     .sw-brand-pill{
       display:inline-flex;align-items:center;gap:10px;
-      border:1.5px solid #2d3748;border-radius:999px;
+      border:1.5px solid rgba(57,217,165,.38);border-radius:999px;
       padding:10px 22px;margin-bottom:6px;
       background:transparent;
     }
     .sw-brand-icon{
       width:22px;height:22px;
-      background:#1e3a5f;border-radius:5px;
+      background:#103b3a;border-radius:5px;
       display:flex;align-items:center;justify-content:center;
     }
-    .sw-brand-icon svg{width:14px;height:14px;fill:#4a90d9}
+    .sw-brand-icon svg{width:14px;height:14px;fill:#39d9a5}
     .sw-brand-text{font-size:16px;font-weight:700;color:#fff;letter-spacing:.2px}
-    .sw-brand-text span{color:#4a90d9}
+    .sw-brand-text span{color:#39d9a5}
     .sw-sub{color:#4a5568;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;
       margin-bottom:16px;margin-top:2px}
 
@@ -156,7 +156,7 @@
       text-align:center;
       display:flex;align-items:center;justify-content:center;gap:6px;
     }
-    .ch-cta.watch{background:#4a90d9;color:#fff}
+    .ch-cta.watch{background:linear-gradient(135deg,#168f7b,#26c99a);color:#041b1a}
     .ch-cta.not-live{background:rgba(255,255,255,.06);color:#4a5568;border:1px solid rgba(255,255,255,.08)}
     .ch-cta.not-live svg{width:13px;height:13px;stroke:#4a5568;fill:none;stroke-width:2}
     .ch-cta.watch svg{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #fff}
@@ -191,14 +191,14 @@
       -webkit-tap-highlight-color:transparent}
     .sp-btn:hover{opacity:1}
     .sp-btn:active{opacity:1;transform:scale(.92)}
-    .sp-btn:focus-visible{outline:2px solid #4a90d9;outline-offset:2px;border-radius:6px}
+    .sp-btn:focus-visible{outline:2px solid #39d9a5;outline-offset:2px;border-radius:6px}
     .sp-btn svg{width:18px;height:18px;display:block;pointer-events:none;flex-shrink:0}
-    .sp-btn.active{opacity:1;color:#4a90d9!important}
+    .sp-btn.active{opacity:1;color:#39d9a5!important}
     .fit-ratio{font-size:11px;font-weight:600;letter-spacing:.2px;line-height:1;
       white-space:nowrap;pointer-events:none}
     .shaka-controls-container button{color:#fff!important}
     .shaka-video-container{background-color:#000!important}
-    .shaka-controls-container .shaka-seek-bar .shaka-seek-bar-played{background:#4a90d9!important}
+    .shaka-controls-container .shaka-seek-bar .shaka-seek-bar-played{background:#39d9a5!important}
     .shaka-controls-container .shaka-seek-bar .shaka-seek-bar-buffered{background:#1e3a5f!important}
 
     /* ── RESPONSIVE ── */
@@ -223,7 +223,7 @@
   <p id="loadMsg">Loading…</p>
 </div>
 
-<div id="status"></div>
+
 
 <div id="channel-list">
   <!-- Header -->
@@ -232,9 +232,9 @@
       <div class="sw-brand-icon">
         <svg viewBox="0 0 20 14"><rect x="0" y="0" width="20" height="14" rx="2" fill="#4a90d9"/><polygon points="7,3 7,11 15,7" fill="#fff"/></svg>
       </div>
-      <span class="sw-brand-text">Sportlink <span>Willow</span></span>
+      <span class="sw-brand-text">CRIC<span style="color:#39d9a5">ZONE</span></span>
     </div>
-    <div class="sw-sub">Willow Cricket · Powered by Sportlink</div>
+    <div class="sw-sub">LIVE SPORTS NETWORK · WILLOW CRICKET</div>
     <div class="sw-tabs">
       <div class="sw-tab active" id="tab-live" onclick="filterCards('live')">
         <span class="dot"></span>
@@ -265,7 +265,7 @@ var API = "https://raw.githubusercontent.com/srhady/willow-event/refs/heads/main
 
 var $overlay  = document.getElementById("overlay");
 var $loadMsg  = document.getElementById("loadMsg");
-var $status   = document.getElementById("status");
+var $status   = null;
 var $list     = document.getElementById("channel-list");
 var $grid     = document.getElementById("ch-grid");
 var $pc       = document.getElementById("pc");
@@ -304,17 +304,7 @@ var CAL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 var CLK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>';
 var NL_SVG ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>';
 
-function toast(msg,type,dur){
-  $status.textContent=msg;
-  $status.className="show "+(type||"ok");
-  if(_stTmr) clearTimeout(_stTmr);
-  if(dur!==0){
-    _stTmr=setTimeout(function(){
-      $status.className=$status.className.replace("show","").trim();
-      _stTmr=null;
-    },dur||4000);
-  }
-}
+function toast(msg,type,dur){}
 function setMsg(m){$loadMsg&&($loadMsg.textContent=m);}
 function hideOverlay(){$overlay&&($overlay.style.display="none");}
 function getChId(){return new URLSearchParams(location.search).get("id")||"";}
@@ -607,13 +597,13 @@ async function main(){
   if(!id){renderList(channels);return;}
   var ch=channels.find(function(c){return c.id===id;});
   if(!ch){errMsg("Match not found.");return;}
-  document.title="Sportlink · "+ch.name;
+  document.title="CRICZONE · "+ch.name;
   await startPlayer(ch);
 }
 
 document.addEventListener("DOMContentLoaded",main);
 })();
 </script>
-<script src="https://pl31358401.profitableratecpmnetwork.com/a3/81/41/a38141b4ff99f6ef8dbf9dc5f76bd86b.js"></script>
+
 </body>
 </html>
