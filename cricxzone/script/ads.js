@@ -26,7 +26,7 @@
         transform:rotate(22deg);animation:czAdSweep 7s ease-in-out infinite;pointer-events:none;
       }
       #${BANNER_ID} .cz-ad-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
-      #${BANNER_ID} .cz-ad-heading {margin:0;color:#f3f6ff;font:750 clamp(17px,2.2vw,24px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;text-align:left}
+      #${BANNER_ID} .cz-ad-heading {margin:0;color:#b8f43b;background:linear-gradient(100deg,#f4ffbd 0%,#b8f43b 42%,#55e6bd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font:850 clamp(17px,2.2vw,24px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.55px;text-align:left;filter:drop-shadow(0 2px 10px rgba(158,226,43,.16))}
       #${BANNER_ID} .cz-ad-cta {
         min-height:44px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
         border:1px solid rgba(219,255,139,.5);border-radius:16px;background:linear-gradient(135deg,#b5f33b,#91df25);
