@@ -187,6 +187,8 @@
   var popupTimer = null;
   var popupDueAt = 0;
   var popupRemaining = 5000;
+  var popupRepeatDelays = [60000, 300000, 600000, 900000];
+  var popupRepeatIndex = 0;
   var returnFocusTo = null;
   var popupCloseButton = popup.querySelector(".cz-community-close");
 
@@ -223,7 +225,9 @@
       returnFocusTo.focus({preventScroll:true});
     }
     returnFocusTo = null;
-    schedulePopup(60000);
+    var nextDelay = popupRepeatDelays[Math.min(popupRepeatIndex, popupRepeatDelays.length - 1)];
+    popupRepeatIndex++;
+    schedulePopup(nextDelay);
   }
 
   function handlePopupKeys(event) {
