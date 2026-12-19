@@ -1015,7 +1015,8 @@ async function startPlayer(ch){
   var player = new shaka.Player();
   await player.attach($vid);
 
-  new shaka.ui.Overlay(player, $pc, $vid).configure({
+  var $playerStage = $pc.querySelector(".cz5-player-stage");
+  new shaka.ui.Overlay(player, $playerStage || $pc, $vid).configure({
     controlPanelElements:[
       "play_pause","mute","volume",
       "time_and_duration","spacer",
@@ -1030,7 +1031,7 @@ async function startPlayer(ch){
 
   var _injectCount = 0;
   (function tryInject(){
-    if(injectControls($pc, $vid)) return;
+    if(injectControls($playerStage || $pc, $vid)) return;
     if(++_injectCount < 5) setTimeout(tryInject, 150);
   })();
 
