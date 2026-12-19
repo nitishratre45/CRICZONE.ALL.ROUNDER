@@ -126,22 +126,5 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
       "date": "19 December 2026",
       "colors": "orange",
       "watchUrl": "/cricxzone/home/live/ind-vs-sl.html"
-    },{
-      "tournament": "Bangladesh Tour of South Africa 2026 · 3rd T20I",
-      "homeTeam": {
-        "name": "South Africa",
-        "logo": "https://flagpedia.net/data/flags/w1160/za.webp"
-      },
-      "awayTeam": {
-        "name": "Bangladesh",
-        "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
-      "date": "13 December 2026",
-      "colors": {
-        "bg": "#38dcff",
-        "text": "#04222b"
-      },
-      "watchUrl": "/cricxzone/home/live/sa-vs-ban.html"
-    }];
+    }    ];
 }
