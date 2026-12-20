@@ -139,8 +139,8 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
       "date": "22 - 27 December 2026",
       "colors": "orange",
       "watchUrl": "/cricxzone/home/live/ind-vs-sl.html"
-    } 
-      {
+    },
+    {
       "tournament": " ",
       "homeTeam": {
         "name": "Big Bash League 2026-27",
