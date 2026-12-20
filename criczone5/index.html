@@ -464,6 +464,9 @@ async function loadAllChannels(){
   if(!allChannels.some(item=>String(item.id).toLowerCase()==="bb")){
    allChannels.push({id:"bb",name:"BB",category:"LIVE CHANNEL",iframeSrc:"https://matcheslinkz.pages.dev/m3u8/?url=https://misty-mouse-460b.valverdeae7.workers.dev/live.m3u8"});
   }
+  if(!allChannels.some(item=>String(item.id).toLowerCase()==="bb2")){
+   allChannels.push({id:"bb2",name:"BB2",category:"LIVE CHANNEL",iframeSrc:"https://jtvx.lovable.app/?id=144"});
+  }
   renderChannels(allChannels);
   const selected=new URLSearchParams(location.search).get("id");
   if(selected){const match=allChannels.find(item=>String(item.id).toLowerCase()===selected.toLowerCase());if(match)openChannelInitial(match)}
