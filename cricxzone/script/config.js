@@ -113,7 +113,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
       "watchUrl": "/cricxzone/home/live/aus-vs-nz.html"
     },
     {
-      "tournament": "Sri Lanka Tour of India 2026 · 3rd ODI",
+      "tournament": "Sri Lanka Tour of India 2026 - T20i & ODI",
       "homeTeam": {
         "name": "India",
         "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
@@ -123,7 +123,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
       },
       "poster": "https://imgh.in/host/t5kjkj",
-      "date": "19 December 2026",
+      "date": "22 - 27 December 2026",
       "colors": "orange",
       "watchUrl": "/cricxzone/home/live/ind-vs-sl.html"
     }    ];
