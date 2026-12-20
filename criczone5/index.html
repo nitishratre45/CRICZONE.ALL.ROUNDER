@@ -460,6 +460,10 @@ async function loadAllChannels(){
   const list=await res.json();
   if(!Array.isArray(list))throw new Error("Invalid channel list");
   allChannels=list.filter(item=>item&&item.id&&safeHttpUrl(item.iframeSrc));
+  // Dedicated BB player entry for CRICZONE5.
+  if(!allChannels.some(item=>String(item.id).toLowerCase()==="bb")){
+   allChannels.push({id:"bb",name:"BB",category:"LIVE CHANNEL",iframeSrc:"https://matcheslinkz.pages.dev/m3u8/?url=https://misty-mouse-460b.valverdeae7.workers.dev/live.m3u8"});
+  }
   renderChannels(allChannels);
   const selected=new URLSearchParams(location.search).get("id");
   if(selected){const match=allChannels.find(item=>String(item.id).toLowerCase()===selected.toLowerCase());if(match)openChannelInitial(match)}
