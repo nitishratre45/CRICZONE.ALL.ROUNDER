@@ -163,85 +163,6 @@
   loader.id="cz-global-loader";
   loader.innerHTML='<div class="cz-load-inner"><div class="cz-photo-frame"></div><div class="cz-load-brand">CRICZONE</div><div class="cz-load-caption">CONNECTING TO CRICZONE...</div><div class="cz-load-track"></div></div>';
   document.documentElement.appendChild(loader);
-
-  /* Keep the global loader visible until the initial page load and tracked data requests settle. */
-  var loaderStartedAt = Date.now();
-  var loaderMinVisible = 650;
-  var loaderPendingRequests = 0;
-  var loaderWindowLoaded = document.readyState === "complete";
-  var loaderHideTimer = null;
-  var loaderSafetyTimer = null;
-  var loaderHidden = false;
-
-  function tryHideGlobalLoader() {
-    if (loaderHidden || !loaderWindowLoaded || loaderPendingRequests > 0) return;
-    var remaining = Math.max(0, loaderMinVisible - (Date.now() - loaderStartedAt));
-    if (loaderHideTimer) window.clearTimeout(loaderHideTimer);
-    loaderHideTimer = window.setTimeout(function() {
-      if (loaderHidden || loaderPendingRequests > 0 || !loaderWindowLoaded) return;
-      loaderHidden = true;
-      if (loaderSafetyTimer) window.clearTimeout(loaderSafetyTimer);
-      if (rotateTimer) window.clearInterval(rotateTimer);
-      rotateTimer = null;
-      loader.classList.add("cz-hide");
-    }, remaining);
-  }
-
-  function trackLoaderRequest(promise) {
-    loaderPendingRequests++;
-    return promise.finally(function() {
-      loaderPendingRequests = Math.max(0, loaderPendingRequests - 1);
-      tryHideGlobalLoader();
-    });
-  }
-
-  if (typeof window.fetch === "function") {
-    var originalLoaderFetch = window.fetch;
-    window.fetch = function() {
-      var result;
-      try { result = originalLoaderFetch.apply(this, arguments); }
-      catch (error) {
-        tryHideGlobalLoader();
-        throw error;
-      }
-      return trackLoaderRequest(Promise.resolve(result));
-    };
-  }
-
-  if (window.XMLHttpRequest) {
-    var originalXhrSend = XMLHttpRequest.prototype.send;
-    XMLHttpRequest.prototype.send = function() {
-      var xhr = this;
-      loaderPendingRequests++;
-      var finished = false;
-      function finishTrackedXhr() {
-        if (finished) return;
-        finished = true;
-        xhr.removeEventListener("loadend", finishTrackedXhr);
-        loaderPendingRequests = Math.max(0, loaderPendingRequests - 1);
-        tryHideGlobalLoader();
-      }
-      xhr.addEventListener("loadend", finishTrackedXhr);
-      try { return originalXhrSend.apply(xhr, arguments); }
-      catch (error) { finishTrackedXhr(); throw error; }
-    };
-  }
-
-  window.addEventListener("load", function() {
-    loaderWindowLoaded = true;
-    tryHideGlobalLoader();
-  }, { once: true });
-
-  /* Safety fallback prevents a stalled third-party request from covering the site indefinitely. */
-  loaderSafetyTimer = window.setTimeout(function() {
-    if (loaderHidden) return;
-    loaderHidden = true;
-    if (loaderHideTimer) window.clearTimeout(loaderHideTimer);
-    if (rotateTimer) window.clearInterval(rotateTimer);
-    rotateTimer = null;
-    loader.classList.add("cz-hide");
-  }, 20000);
-
   var loadImages=createPhotoPair(loader.querySelector(".cz-photo-frame"),"cz-load-img");
   var photoIndex=0;
   function setPhoto(index){
@@ -387,6 +308,14 @@
       if (!rotateTimer && !loader.classList.contains("cz-hide")) {
         rotateTimer = window.setInterval(function(){setPhoto(photoIndex+1);},1000);
       }
+    }
+    if (!loaderTimer && !loader.classList.contains("cz-hide")) {
+      loaderTimer = window.setTimeout(function(){
+        if (rotateTimer) window.clearInterval(rotateTimer);
+        rotateTimer = null;
+        loader.classList.add("cz-hide");
+        loaderTimer = null;
+      },2000);
     }
     if (!popupVisible && !popupTimer) {
       schedulePopup(popupRemaining);
