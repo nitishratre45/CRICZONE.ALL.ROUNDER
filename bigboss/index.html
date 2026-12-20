@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<title>CRICZONE | BIG BOSS</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#05070b;font-family:Inter,system-ui,Arial,sans-serif}
+.player{position:fixed;inset:0;display:flex;flex-direction:column;background:#05070b}
+.topbar{height:54px;flex:0 0 54px;display:flex;align-items:center;gap:12px;padding:0 15px;background:linear-gradient(100deg,#101b2a,#080e18);border-bottom:1px solid #ffffff18;color:#fff}
+.brand{font-size:15px;font-weight:900;letter-spacing:1px}.brand span{color:#e9bd67}
+.status{margin-left:auto;color:#a8b6c5;font-size:10px;font-weight:800;letter-spacing:1px}
+.frame-wrap{position:relative;flex:1;min-height:0;width:100%;background:#000}
+iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.fullscreen{height:34px;padding:0 12px;border:1px solid #ffffff24;border-radius:9px;background:#1a2939;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+@media(max-width:520px){.topbar{height:48px;flex-basis:48px;padding:0 11px}.brand{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="player" id="player">
+ <header class="topbar">
+  <div class="brand">CRIC<span>ZONE</span> · BIG BOSS</div>
+  <div class="status">LIVE PLAYER</div>
+  <button class="fullscreen" id="fullscreenBtn" type="button">FULLSCREEN</button>
+ </header>
+ <section class="frame-wrap">
+  <iframe
+   src="https://sflexzio.pages.dev/p?id=144"
+   title="Big Boss Live"
+   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+   allowfullscreen
+   referrerpolicy="strict-origin-when-cross-origin"
+   sandbox="allow-scripts allow-same-origin allow-forms allow-presentation">
+  </iframe>
+ </section>
+</main>
+<script>
+(function(){
+ const player=document.getElementById("player");
+ const button=document.getElementById("fullscreenBtn");
+ button.addEventListener("click",async()=>{
+  try{
+   if(document.fullscreenElement) await document.exitFullscreen();
+   else await player.requestFullscreen();
+  }catch(_){}
+ });
+ document.addEventListener("fullscreenchange",()=>{
+  button.textContent=document.fullscreenElement?"EXIT FULLSCREEN":"FULLSCREEN";
+ });
+})();
+</script>
+</body>
+</html>
