@@ -147,7 +147,7 @@ if(typeof CRICZONE_CONF!=='undefined'&&CRICZONE_CONF){
         "logo": ""
       },
       "awayTeam": {
-        "name": "",
+        "name": "LEAGUE MATCHES",
         "logo": ""
       },
       "poster": "https://i.imgur.com/3PQcPmf.jpeg",
