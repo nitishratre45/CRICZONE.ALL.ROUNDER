@@ -69,18 +69,31 @@ window.CRICZONE_CONFIG = CRICZONE_CONF;
 window.CRICZONEHelper = (function () {
   function buildUrl(sectionCfg, eventId) {
     var cfg = window.CRICZONE_CONFIG || {};
+    var section = sectionCfg && typeof sectionCfg === "object" ? sectionCfg : {};
     var siteBase = String(cfg.siteBase || "").replace(/\/+$/, "");
-    var base = String(sectionCfg && sectionCfg.link || "");
+    var base = String(section.link || "");
     if (!base) return "";
     var resolved = (base.indexOf("://") === -1 && siteBase) ? (siteBase + base) : base;
     if (!eventId) return resolved;
-    var mode = String(sectionCfg.idMode || "param");
-    var key  = String(sectionCfg.idKey  || "id");
+
+    var mode = String(section.idMode || "param");
     if (mode === "path") {
-      return resolved.replace(/\/$/, "") + "/" + encodeURIComponent(eventId);
+      var hashIndex = resolved.indexOf("#");
+      var hash = hashIndex >= 0 ? resolved.slice(hashIndex) : "";
+      var path = hashIndex >= 0 ? resolved.slice(0, hashIndex) : resolved;
+      return path.replace(/\/$/, "") + "/" + encodeURIComponent(eventId) + hash;
     }
-    var sep = resolved.indexOf("?") > -1 ? "&" : "?";
-    return resolved + sep + encodeURIComponent(key) + "=" + encodeURIComponent(eventId);
+
+    // An explicitly empty idKey means this section does not use event IDs.
+    var key = section.idKey === "" ? "" : String(section.idKey || "id");
+    if (!key) return resolved;
+
+    // Add query parameters before a URL fragment so the browser sends them to the server.
+    var fragmentIndex = resolved.indexOf("#");
+    var fragment = fragmentIndex >= 0 ? resolved.slice(fragmentIndex) : "";
+    var target = fragmentIndex >= 0 ? resolved.slice(0, fragmentIndex) : resolved;
+    var separator = target.indexOf("?") >= 0 ? "&" : "?";
+    return target + separator + encodeURIComponent(key) + "=" + encodeURIComponent(eventId) + fragment;
   }
 
   function extractId(item) {
