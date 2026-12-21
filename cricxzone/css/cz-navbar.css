@@ -178,15 +178,15 @@ body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
   }
   #app-header #viewerBadge.cz-counter-inline{
     box-sizing:border-box!important;
-    flex:0 1 104px!important;
-    width:104px!important;
+    flex:0 1 124px!important;
+    width:124px!important;
     min-width:0!important;
-    max-width:104px!important;
+    max-width:124px!important;
     margin-left:auto!important;
     padding:2px 3px!important;
     gap:0!important;
     transform:none!important;
-    overflow:hidden!important;
+    overflow:visible!important;
   }
   #app-header #viewerBadge.cz-counter-inline .cz-global-total,
   #app-header #viewerBadge.cz-counter-inline .cz-global-live{
@@ -205,7 +205,14 @@ body{scrollbar-width:thin;scrollbar-color:#54dc43 #080d12}
     font-size:7px!important;
   }
   #app-header #viewerBadge.cz-counter-inline #counterServer{
-    display:none!important;
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    min-width:22px!important;
+    margin-left:2px!important;
+    padding:2px 3px!important;
+    font-size:7px!important;
+    line-height:1!important;
+    white-space:nowrap!important;
   }
   #app-header .profile-btn{
     box-sizing:border-box!important;
