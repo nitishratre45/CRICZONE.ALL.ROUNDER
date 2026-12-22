@@ -11062,6 +11062,20 @@
             }
             )();
         </script>
+        <script id="criczone-default-home-guard">
+            (function () {
+                const params = new URLSearchParams(window.location.search);
+                const hasSharedTarget = ["id", "match", "aio", "series"].some(key => params.has(key)) || /^#m=/.test(window.location.hash);
+                if (hasSharedTarget) return;
+
+                // A clean /cz/ visit must always open the channel/match home,
+                // never the standalone player layout.
+                document.documentElement.classList.remove("direct-match-pending");
+                document.body.classList.remove("direct-match", "inline-player-mode");
+                if (typeof directMatchMode !== "undefined") directMatchMode = false;
+                if (typeof switchPage === "function") switchPage("home");
+            })();
+        </script>
         <!-- Cloudflare Pages Analytics -->
         <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "672f0f3dc64447b38fc41eebddbc7ad3"}'></script>
         <!-- Cloudflare Pages Analytics -->
