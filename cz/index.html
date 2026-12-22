@@ -5217,6 +5217,8 @@
             const requestedSeriesId = new URLSearchParams(location.search).get("series");
 
             const gate = document.getElementById("telegramGate");
+            if (gate) { gate.classList.add("hidden"); gate.setAttribute("aria-hidden", "true"); }
+            document.body.classList.remove("gate-open");
             const select = document.getElementById("matchSelect");
             const player = document.getElementById("playerArea");
             const playerHomeAnchor = document.createElement("span");
