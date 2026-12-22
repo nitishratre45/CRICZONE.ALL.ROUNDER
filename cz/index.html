@@ -4899,7 +4899,26 @@
                 }
             }
         </style>
-    </head>
+            <style id="criczone-home-route-override">
+            /* Home route wins over any stale direct-player presentation class. */
+            body.criczone-home-route { padding-top: 0!important; background: radial-gradient(ellipse at 50% -20%,#102b29,transparent 52%),#05070c!important; color:#f4f7fb!important; }
+            body.criczone-home-route nav { display:flex!important; }
+            body.criczone-home-route .hero { display:block!important; }
+            body.criczone-home-route footer { display:block!important; }
+            body.criczone-home-route header { width:100%!important; max-width:1100px!important; height:auto!important; margin:0 auto 16px!important; padding:14px 16px!important; background:rgba(5,9,15,.96)!important; border:1px solid rgba(0,232,123,.18)!important; border-radius:14px!important; box-shadow:0 8px 28px #0004!important; }
+            body.criczone-home-route .direct-brand-link { display:inline-flex!important; padding:0!important; border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; }
+            body.criczone-home-route .direct-brand-link .logo-ball, body.criczone-home-route .direct-brand-link .tagline, body.criczone-home-route .direct-header-live { display:initial!important; }
+            body.criczone-home-route .ft-square-mark, body.criczone-home-route .direct-tg-cta { display:none!important; }
+            body.criczone-home-route main.container { width:100%!important; max-width:1100px!important; margin:0 auto!important; padding:0 16px 40px!important; }
+            body.criczone-home-route #page-home { display:block!important; }
+            body.criczone-home-route #autoFeedSection, body.criczone-home-route #matchChooser { display:block!important; visibility:visible!important; }
+            body.criczone-home-route #autoFeedSection { width:100%!important; }
+            body.criczone-home-route .direct-live-status, body.criczone-home-route .direct-join { display:none!important; }
+            body.criczone-home-route #playerArea:not(:has(.player-screen)) { display:none!important; }
+            body.criczone-home-route #playerArea:has(.player-screen) { display:block!important; }
+            body.criczone-home-route .updates { display:block!important; }
+        </style>
+</head>
     <body>
         <script>
             if (document.documentElement.classList.contains("direct-match-pending"))
@@ -11068,10 +11087,10 @@
                 const hasSharedTarget = ["id", "match", "aio", "series"].some(key => params.has(key)) || /^#m=/.test(window.location.hash);
                 if (hasSharedTarget) return;
 
-                // A clean /cz/ visit must always open the channel/match home,
-                // never the standalone player layout.
+                // Explicitly mark a clean /cz/ visit as the Home route.
                 document.documentElement.classList.remove("direct-match-pending");
-                document.body.classList.remove("direct-match", "inline-player-mode");
+                document.body.classList.remove("direct-match", "inline-player-mode", "has-server-bar");
+                document.body.classList.add("criczone-home-route");
                 if (typeof directMatchMode !== "undefined") directMatchMode = false;
                 if (typeof switchPage === "function") switchPage("home");
             })();
