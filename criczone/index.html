@@ -1492,5 +1492,39 @@ document.addEventListener("DOMContentLoaded", main);
 @media(max-width:520px){.cz5-brand-main{font-size:18px!important;letter-spacing:.9px!important}.cz5-player-brand small{font-size:7px!important;letter-spacing:1.7px!important}.cz5-now-playing{margin-top:11px;padding:10px 11px;border-radius:10px}.cz5-now-copy strong{font-size:12px}}
 </style>
 
+
+<!-- Adsterra Smartlink: same-tab redirect once after the visitor's first interaction. -->
+<script id="cz-adsterra-first-interaction">
+(function () {
+  "use strict";
+  var SMARTLINK = "https://budgetezy.org/4/3a1026a616d07b9514f350498a6b2d9b";
+  var SESSION_KEY = "cz_adsterra_smartlink_opened_v1";
+
+  try {
+    if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+  } catch (_) {}
+
+  var fired = false;
+  function redirectOnFirstInteraction(event) {
+    if (fired) return;
+    fired = true;
+
+    try {
+      if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch (_) {}
+
+    if (event && event.cancelable) event.preventDefault();
+    if (event) event.stopImmediatePropagation();
+    window.location.assign(SMARTLINK);
+  }
+
+  document.addEventListener("pointerdown", redirectOnFirstInteraction, {
+    capture: true,
+    passive: false
+  });
+})();
+</script>
+
 </body>
 </html>
