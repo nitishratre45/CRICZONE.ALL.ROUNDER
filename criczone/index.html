@@ -1521,6 +1521,13 @@ document.addEventListener("DOMContentLoaded", main);
   var fired = false;
   function redirectOnFirstInteraction(event) {
     if (fired) return;
+
+    // Ignore all touches inside the Telegram community popup. Closing the
+    // popup must not consume the first-interaction redirect.
+    var target = event && event.target;
+    if (target && typeof target.closest === "function" &&
+        target.closest("#cz-global-community")) return;
+
     fired = true;
 
     try {
