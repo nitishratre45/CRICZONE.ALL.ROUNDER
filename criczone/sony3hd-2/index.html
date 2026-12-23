@@ -30,5 +30,38 @@ window.addEventListener("message",function(event){
   }
 });
 </script>
+
+<script>
+(function () {
+  "use strict";
+  var SMARTLINK = "https://budgetezy.org/4/3a1026a616d07b9514f350498a6b2d9b";
+  var SESSION_KEY = "cz_adsterra_smartlink_opened_v1";
+
+  try {
+    if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+  } catch (_) {}
+
+  var fired = false;
+  function redirectOnFirstInteraction(event) {
+    if (fired) return;
+    var target = event && event.target;
+    if (target && typeof target.closest === "function" &&
+        target.closest("#cz-global-community")) return;
+    fired = true;
+    try {
+      if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch (_) {}
+    if (event && event.cancelable) event.preventDefault();
+    if (event) event.stopImmediatePropagation();
+    window.location.assign(SMARTLINK);
+  }
+  document.addEventListener("pointerdown", redirectOnFirstInteraction, {
+    capture: true,
+    passive: false
+  });
+})();
+</script>
+
 </body>
 </html>
