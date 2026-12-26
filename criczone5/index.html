@@ -368,7 +368,7 @@ body{
 .cz-chat-name-row button{min-width:66px;padding:0 12px;border:1px solid rgba(243,198,107,.35);border-radius:8px;background:linear-gradient(135deg,#f3c66b,#c88a35);color:#17130d;font-size:9px;font-weight:950;cursor:pointer}
 .cz-chat-name-form small{display:block;margin-top:7px;color:#8292a4;font-size:8px}
 .cz-chat-frame{position:relative;width:100%;height:min(66vh,600px);min-height:390px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:#0b111a}
-.cz-chat-frame iframe{display:block;width:100%;height:100%;min-height:390px;border:0;background:#0b111a}
+.cz-chat-frame iframe{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:390px;border:0;background:#0b111a;pointer-events:auto;touch-action:pan-y}
 .cz-chat-note{margin-top:8px;color:#718196;font-size:8px;text-align:center}
 @media(max-width:520px){.cz-community{margin:14px 0 20px;padding:11px;border-radius:14px}.cz-community-heading h2{font-size:15px}.cz-community-tab{min-height:40px;font-size:9px}.cz-community-grid{gap:7px}.cz-community-grid .cz-channel{min-height:67px;padding:8px;gap:7px}.cz-community-grid .cz-channel-logo{width:34px;height:34px;flex-basis:34px}.cz-community-grid .cz-channel-info strong{font-size:9px}.cz-community-grid .cz-play-icon{width:22px;height:22px;flex-basis:22px}.cz-chat-frame{height:64vh;min-height:370px}.cz-chat-frame iframe{min-height:370px}}
 @media(prefers-reduced-motion:reduce){.cz-community *{transition:none!important}}
@@ -456,7 +456,7 @@ body{
           <div class="cz-chat-name-row"><input id="cz5ChatName" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Enter your name" required><button type="submit">SAVE</button></div>
           <small id="cz5ChatNameStatus" aria-live="polite">Your name is saved on this browser.</small>
         </form>
-        <div class="cz-chat-frame"><iframe id="cz5ChatFrame" title="CRICZONE global live chat" loading="lazy" data-src="https://live-chat-bacyand-7hyc.onrender.com/" allow="autoplay; encrypted-media" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe></div>
+        <div class="cz-chat-frame"><iframe id="cz5ChatFrame" title="CRICZONE global live chat" loading="lazy" data-src="https://live-chat-bacyand-7hyc.onrender.com/" allow="autoplay; encrypted-media; clipboard-read; clipboard-write" tabindex="0" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
         <p class="cz-chat-note">One shared chat room for CRICZONE5 visitors.</p>
       </div>
     </section>
