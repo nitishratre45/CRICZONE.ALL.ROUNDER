@@ -1,7 +1,7 @@
 var CRICZONE_CONF = {
   siteName: "CRICZONE",
 
-  build: "34",
+  build: "35",
   heroSlideDuration: 4000,
   maxHeroMatches: 8,
   heroButton: { bg: "#ffffff", text: "#0c0e12" },
@@ -14,7 +14,8 @@ var CRICZONE_CONF = {
 
   apis: {
     football:            "https://sonujson-v5.pages.dev/Data/events/football.json",
-    cricket:             "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json",
+    cricket:             "https://allrounderlive.live/api/cricket.json",
+    cricketFallback:     "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json",
     willow:              "https://sonujson-v7.pages.dev/Data/willow.json",
     willowLive:          "https://sonujson-v7.pages.dev/Data/willow.json",
     willowSnapshot:      "",
