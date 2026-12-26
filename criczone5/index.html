@@ -403,6 +403,59 @@ body{
 @media(prefers-reduced-motion:reduce){.cz-community *{transition:none!important}}
 </style>
 
+<style id="cz5-chat-polish">
+#cz5CommunitySection{position:relative;isolation:isolate;margin:18px 0 26px;padding:15px;border:1px solid rgba(117,157,190,.2);border-radius:19px;background:radial-gradient(ellipse at 8% 0%,rgba(52,105,139,.16),transparent 42%),linear-gradient(155deg,#101d2b 0%,#0a121d 68%,#0b1420 100%);box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)}
+#cz5CommunitySection .cz-community-heading{margin-bottom:14px}
+#cz5CommunitySection .cz-community-kicker{font-size:8px;letter-spacing:2px;color:#e6bd78}
+#cz5CommunitySection .cz-community-heading h2{font-size:19px;letter-spacing:-.55px;color:#f7f9fc}
+#cz5CommunitySection .cz-community-global,#cz5CommunitySection .cz-chat-global-pill{padding:7px 10px;border-color:rgba(65,222,159,.23);background:rgba(28,138,99,.13);font-size:8px;letter-spacing:.8px}
+#cz5CommunitySection .cz-community-tabs{gap:7px;padding:5px;border:1px solid rgba(150,176,204,.12);border-radius:13px;background:#070e17}
+#cz5CommunitySection .cz-community-tab{min-height:44px;border-radius:10px;color:#9aabbd;font-size:10px;letter-spacing:.6px}
+#cz5CommunitySection .cz-community-tab.is-active{border-color:rgba(230,189,120,.38);background:linear-gradient(135deg,rgba(230,189,120,.2),rgba(174,123,57,.09));color:#ffe1aa;box-shadow:0 4px 15px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.07)}
+#cz5CommunitySection .cz-community-panel{padding-top:14px}
+#cz5CommunitySection .cz-chat-intro{align-items:center;margin:0 0 13px;padding:2px 1px 12px;border-bottom:1px solid rgba(160,184,210,.1)}
+#cz5CommunitySection .cz-chat-intro strong{font-size:13px;letter-spacing:-.15px;color:#f4f7fb}
+#cz5CommunitySection .cz-chat-intro span:not(.cz-chat-global-pill){font-size:10px;color:#91a1b4}
+#cz5CommunitySection .cz-chat-status{min-height:30px;margin:0 0 9px;padding:0 10px;border:1px solid rgba(130,157,185,.12);border-radius:9px;background:rgba(5,12,20,.55);font-size:9px;color:#a8b6c6}
+#cz5CommunitySection .cz-chat-frame{display:flex;flex-direction:column;gap:9px;width:100%;height:clamp(260px,42vh,440px);min-height:260px;max-height:440px;overflow-y:auto;overscroll-behavior:contain;padding:13px;border:1px solid rgba(133,165,195,.16);border-radius:13px;background:linear-gradient(180deg,#080f18,#0a1420);box-shadow:inset 0 2px 12px rgba(0,0,0,.2);scrollbar-width:thin;scrollbar-color:#34485c transparent}
+#cz5CommunitySection .cz-chat-frame::-webkit-scrollbar{width:5px}
+#cz5CommunitySection .cz-chat-frame::-webkit-scrollbar-thumb{border-radius:8px;background:#34485c}
+#cz5CommunitySection .cz-chat-frame .cz-chat-empty{max-width:230px;margin:auto;padding:14px;color:#8799ad;font-size:11px;line-height:1.6;text-align:center}
+#cz5CommunitySection .cz-chat-message{align-self:flex-start;width:fit-content;max-width:92%;padding:9px 12px;border:1px solid rgba(130,165,195,.14);border-radius:4px 13px 13px 13px;background:linear-gradient(145deg,#172638,#122031);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+#cz5CommunitySection .cz-chat-message-head{gap:9px;margin-bottom:5px}
+#cz5CommunitySection .cz-chat-message-head strong{font-size:10px;color:#e9c27d}
+#cz5CommunitySection .cz-chat-message-head time{font-size:8px;color:#8294a8}
+#cz5CommunitySection .cz-chat-message p{font-size:12px;line-height:1.5;color:#edf2f8}
+#cz5CommunitySection .cz-chat-compose{position:relative;display:flex;gap:8px;margin-top:10px;padding:5px;border:1px solid rgba(132,164,193,.2);border-radius:13px;background:#0b1521;box-shadow:0 5px 16px rgba(0,0,0,.16)}
+#cz5CommunitySection .cz-chat-compose input{height:43px;padding:0 11px;border:0;border-radius:9px;background:transparent;color:#f4f7fb;font-size:12px}
+#cz5CommunitySection .cz-chat-compose input::placeholder{color:#75879b}
+#cz5CommunitySection .cz-chat-compose input:focus{outline:0;box-shadow:none}
+#cz5CommunitySection .cz-chat-compose:focus-within{border-color:rgba(230,189,120,.48);box-shadow:0 0 0 3px rgba(230,189,120,.08)}
+#cz5CommunitySection .cz-chat-compose button{width:43px;height:43px;flex:0 0 43px;border-radius:10px;background:linear-gradient(145deg,#f2d18d,#d39a4b);color:#1b1710;font-size:19px;box-shadow:0 3px 10px rgba(211,154,75,.18);transition:transform .15s ease,filter .15s ease}
+#cz5CommunitySection .cz-chat-compose button:active{transform:scale(.94);filter:brightness(.95)}
+#cz5CommunitySection .cz-chat-note{margin:9px 0 1px;color:#71849a;font-size:9px;letter-spacing:.1px}
+#cz5CommunitySection .cz-chat-name-modal{z-index:100000}
+#cz5CommunitySection .cz-chat-name-dialog{border-color:rgba(230,189,120,.32);background:radial-gradient(ellipse at 50% 0%,rgba(73,117,151,.2),transparent 55%),linear-gradient(155deg,#172638,#0a121d 78%);box-shadow:0 25px 90px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.05)}
+#cz5CommunitySection .cz-chat-name-dialog .cz-chat-name-row input{height:46px;border-color:rgba(140,169,196,.2);background:#0b1521;font-size:12px}
+#cz5CommunitySection .cz-chat-name-dialog .cz-chat-name-row button{min-height:46px;border:0;border-radius:9px;background:linear-gradient(145deg,#f2d18d,#d39a4b);box-shadow:0 4px 14px rgba(211,154,75,.16)}
+@media(max-width:520px){
+ #cz5CommunitySection{margin:14px 0 20px;padding:12px;border-radius:16px}
+ #cz5CommunitySection .cz-community-heading h2{font-size:17px}
+ #cz5CommunitySection .cz-community-tabs{gap:5px}
+ #cz5CommunitySection .cz-community-tab{min-height:42px;font-size:9px}
+ #cz5CommunitySection .cz-chat-intro{align-items:flex-start;gap:7px}
+ #cz5CommunitySection .cz-chat-intro strong{font-size:12px}
+ #cz5CommunitySection .cz-chat-intro span:not(.cz-chat-global-pill){font-size:9px}
+ #cz5CommunitySection .cz-chat-global-pill{padding:6px 8px;font-size:7px}
+ #cz5CommunitySection .cz-chat-frame{height:clamp(250px,40vh,370px);min-height:250px;padding:10px;border-radius:11px}
+ #cz5CommunitySection .cz-chat-message{max-width:96%;padding:8px 10px}
+ #cz5CommunitySection .cz-chat-message p{font-size:11px}
+ #cz5CommunitySection .cz-chat-compose{gap:6px;padding:4px}
+ #cz5CommunitySection .cz-chat-compose input{height:43px;font-size:12px}
+ #cz5CommunitySection .cz-chat-compose button{width:42px;height:42px;flex-basis:42px}
+}
+@media(prefers-reduced-motion:reduce){#cz5CommunitySection *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 
