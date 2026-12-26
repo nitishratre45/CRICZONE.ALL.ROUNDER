@@ -47,8 +47,8 @@
   }
 
   function rawStartTime(item) {
-    var event = item && item.event || {};
-    return event.startTimeIST || event.startTimeUTC || item.startTime || item.start_time || '';
+    var event = item && (item.event || item.eventInfo) || {};
+    return event.startTimeIST || event.startTimeUTC || event.startTime || item.startTime || item.start_time || '';
   }
 
   function parseIstDate(value) {
@@ -110,26 +110,39 @@
   }
 
   function presentationEvent(item) {
-    var event = item && item.event || {};
+    var event = item && (item.event || item.eventInfo) || {};
+    var eventName = item && (item.title || item.event_name) || event.name || event.eventName || '';
+    var teamA = event.teamA || event.homeTeam || '';
+    var teamB = event.teamB || event.awayTeam || '';
+    var startTime = event.startTimeIST || event.startTimeUTC || event.startTime || item && (item.startTime || item.start_time) || '';
+    var suppliedId = item && (item.id || item.matchId || item.match_id || item.matchID || item.stream_id || item.eventId || item.event_id);
+    var fallbackId = [teamA, teamB, startTime].filter(Boolean).join('-')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return {
-      id: String(item && (item.id || item.matchId || item.match_id || item.matchID || item.stream_id) || ''),
-      slug: String(item && item.slug || ''),
-      title: String(item && item.title || event.name || ''),
+      id: String(suppliedId || fallbackId || eventName.toLowerCase().replace(/[^a-z0-9]+/g, '-')),
+      slug: String(item && item.slug || fallbackId || ''),
+      title: String(eventName),
       status: normaliseStatus(item),
       event: {
-        name: String(event.name || item && item.title || ''),
-        category: String(event.category || ''),
-        teamA: String(event.teamA || ''),
-        teamB: String(event.teamB || ''),
+        name: String(eventName),
+        category: String(event.category || item && (item.Category || item.category) || ''),
+        teamA: String(teamA),
+        teamB: String(teamB),
         teamAFlag: safeImageUrl(event.teamAFlag || event.teamALogo || event.teamAImage || ''),
         teamBFlag: safeImageUrl(event.teamBFlag || event.teamBLogo || event.teamBImage || ''),
-        startTimeIST: String(event.startTimeIST || event.startTimeUTC || item && (item.startTime || item.start_time) || '')
+        startTimeIST: String(startTime)
       }
     };
   }
 
-  function prepareEvents(payload) {
+  function prepareEvents(payload, sectionKey) {
     return extractEvents(payload).filter(function (item) { return item && typeof item === 'object'; })
+      .filter(function (item) {
+        var category = String(item.Category || item.category || item.event && item.event.category || item.eventInfo && item.eventInfo.category || '').toLowerCase();
+        if (sectionKey === 'cricket') return category.indexOf('cricket') !== -1;
+        if (sectionKey === 'football') return category.indexOf('football') !== -1;
+        return true;
+      })
       .map(presentationEvent).filter(function (item) { return item.title || item.event.name; })
       .sort(function (left, right) { return statusRank(left) - statusRank(right) || startTimestamp(left) - startTimestamp(right); });
   }
@@ -140,7 +153,7 @@
     try {
       var stored = window.localStorage.getItem(cacheKey(key));
       var parsed = stored ? JSON.parse(stored) : null;
-      return parsed && Array.isArray(parsed.events) ? prepareEvents(parsed.events) : [];
+      return parsed && Array.isArray(parsed.events) ? prepareEvents(parsed.events, key) : [];
     } catch (error) { return []; }
   }
 
@@ -416,7 +429,7 @@
         return;
       }
       fetchJsonWithTimeout(sectionInfo.api).then(function (payload) {
-        var events = prepareEvents(payload);
+        var events = prepareEvents(payload, sectionInfo.key);
         hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, events);
         if (events.length) writeCachedEvents(sectionInfo.key, events);
       }).catch(function (error) {
