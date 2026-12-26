@@ -531,6 +531,21 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 #czLiveChatPanel .czlc-name-box button{width:100%;height:40px;margin-top:9px;border:0;border-radius:9px;background:#1682c2;color:#fff;font-weight:900}
 @media(max-width:600px){#czLiveChatPanel.cz-live-chat-panel{padding:12px!important;margin-top:15px!important;border-radius:13px!important}#czLiveChatPanel .czlc-messages{height:300px;min-height:210px}#czLiveChatPanel .czlc-head strong{font-size:15px}}
 </style>
+<style id="cz-chat-name-inline-only">
+/* Keep the display-name prompt inside the chat card; never cover the page. */
+#czPlayerChatPanel #czLiveChatPanel{position:relative!important}
+#czPlayerChatPanel #czLiveChatNameModal{
+ position:relative!important;inset:auto!important;z-index:1!important;
+ display:grid;place-items:center;width:100%;min-height:0;
+ margin:10px 0 0;padding:12px!important;border:1px solid #dce6ef;
+ border-radius:12px;background:#f4f8fc!important;
+ backdrop-filter:none!important;box-sizing:border-box;
+}
+#czPlayerChatPanel #czLiveChatNameModal[hidden]{display:none!important}
+#czPlayerChatPanel #czLiveChatNameModal .czlc-name-box{
+ position:relative;width:min(100%,340px);margin:0;box-sizing:border-box;
+}
+</style>
 <style id="cz-player-community-tabs">
 .cz-player-community{width:min(100%,920px);margin:18px auto 24px;padding:15px 12px 18px;box-sizing:border-box;border:1px solid rgba(117,160,194,.17);border-radius:15px;background:linear-gradient(145deg,#101d2b,#0b1520);color:#f4f8fc}
 .czpc-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 13px}
