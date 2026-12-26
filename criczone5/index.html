@@ -701,9 +701,26 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("cz5ChannelsTab").addEventListener("click",()=>activateCommunityTab("channels"));
  $("cz5ChatTab").addEventListener("click",()=>activateCommunityTab("chat"));
  const chatNameKey="cz5_live_chat_name_v1";
+ const chatNameExpiryKey="cz_live_chat_name_expiry_v1";
  const chatNameInput=$("cz5ChatName"),chatNameForm=$("cz5ChatNameForm"),chatNameStatus=$("cz5ChatNameStatus");
- try{const saved=localStorage.getItem(chatNameKey)||"";if(saved){chatNameInput.value=saved;chatNameStatus.textContent="Saved on this browser: "+saved;}}
- catch(_){chatNameStatus.textContent="Browser storage is unavailable; name will last for this visit."}
+ const CHAT_NAME_TTL=30*24*60*60*1000;
+ let savedChatName="",chatNameSavedUntil=0;
+ try{
+  savedChatName=(localStorage.getItem(chatNameKey)||"").trim();
+  chatNameSavedUntil=Number(localStorage.getItem(chatNameExpiryKey)||0);
+  if(savedChatName&&!chatNameSavedUntil){
+   chatNameSavedUntil=Date.now()+CHAT_NAME_TTL;
+   localStorage.setItem(chatNameExpiryKey,String(chatNameSavedUntil));
+  }
+  if(savedChatName&&chatNameSavedUntil>Date.now()){
+   chatNameInput.value=savedChatName;
+   chatNameStatus.textContent="Name saved for 30 days on this browser.";
+  }else if(savedChatName){
+   localStorage.removeItem(chatNameKey);localStorage.removeItem(chatNameExpiryKey);
+   savedChatName="";chatNameSavedUntil=0;
+   chatNameStatus.textContent="Your saved name expired. Please enter it again.";
+  }
+ }catch(_){chatNameStatus.textContent="Browser storage is unavailable; name will last for this visit."}
  const CHAT_SOCKET_URL="wss://criczone-live-chat-api.nitish-2.workers.dev/ws";
  let chatSocket=null,chatReconnectTimer=0,chatStarted=false,chatLastIds=new Set();
  const chatMessages=$("cz5ChatMessages"),chatInput=$("cz5ChatMessageInput"),chatConnection=$("cz5ChatConnectionStatus");
@@ -742,6 +759,13 @@ document.addEventListener("DOMContentLoaded",()=>{
  function startLiveChat(){
   chatStarted=true;
   const modal=$("cz5ChatNameModal");
+  const nameStillValid=!!savedChatName&&chatNameSavedUntil>Date.now();
+  if(nameStillValid){
+   chatNameInput.value=savedChatName;
+   modal.hidden=true;
+   connectLiveChat();
+   return;
+  }
   modal.hidden=false;
   setChatStatus("Enter your display name to join chat");
   setTimeout(()=>chatNameInput.focus({preventScroll:true}),60);
@@ -750,7 +774,12 @@ document.addEventListener("DOMContentLoaded",()=>{
   e.preventDefault();const name=chatNameInput.value.trim().replace(/\s+/g," ");
   if(name.length<2||name.length>24){chatNameStatus.textContent="Enter a name between 2 and 24 characters.";return}
   chatNameInput.value=name;
-  try{localStorage.setItem(chatNameKey,name);chatNameStatus.textContent="Saved on this browser: "+name}catch(_){chatNameStatus.textContent="Name set for this visit; browser storage is unavailable."}
+  savedChatName=name;chatNameSavedUntil=Date.now()+CHAT_NAME_TTL;
+  try{
+   localStorage.setItem(chatNameKey,name);
+   localStorage.setItem(chatNameExpiryKey,String(chatNameSavedUntil));
+   chatNameStatus.textContent="Name saved for 30 days on this browser.";
+  }catch(_){savedChatName="";chatNameSavedUntil=0;chatNameStatus.textContent="Name set for this visit; browser storage is unavailable."}
   $("cz5ChatNameModal").hidden=true;
   if(chatSocket&&chatSocket.readyState!==WebSocket.CLOSED)chatSocket.close();
   connectLiveChat();
