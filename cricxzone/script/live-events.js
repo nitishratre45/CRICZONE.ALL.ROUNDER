@@ -103,34 +103,76 @@
   function extractEvents(payload) {
     if (Array.isArray(payload)) return payload;
     if (!payload || typeof payload !== 'object') return [];
-    if (Array.isArray(payload.events)) return payload.events;
-    if (Array.isArray(payload.matches)) return payload.matches;
-    if (payload.data && Array.isArray(payload.data.events)) return payload.data.events;
-    return [];
+    var keys = ['matches', 'events', 'cricket', 'data', 'results', 'items', 'live', 'upcoming', 'fixtures'];
+    var rows = [];
+    keys.forEach(function (key) {
+      var value = payload[key];
+      if (Array.isArray(value)) rows = rows.concat(value);
+      else if (value && typeof value === 'object') {
+        ['matches', 'events', 'data', 'items', 'live', 'upcoming', 'fixtures'].forEach(function (nested) {
+          if (Array.isArray(value[nested])) rows = rows.concat(value[nested]);
+        });
+      }
+    });
+    if (!rows.length && payload.data && typeof payload.data === 'object') {
+      Object.keys(payload.data).forEach(function (key) {
+        if (Array.isArray(payload.data[key])) rows = rows.concat(payload.data[key]);
+      });
+    }
+    return rows.filter(function (item, index, all) {
+      var id = item && (item.id || item.matchId || item.match_id || item.eventId || item.event_id);
+      return all.findIndex(function (other) {
+        var otherId = other && (other.id || other.matchId || other.match_id || other.eventId || other.event_id);
+        return id && otherId ? String(id) === String(otherId) : other === item;
+      }) === index;
+    });
+  }
+
+  function teamName(value, fallback) {
+    if (value && typeof value === 'object') return String(value.name || value.shortName || value.teamName || fallback);
+    return String(value || fallback);
+  }
+
+  function teamLogo(value) {
+    if (value && typeof value === 'object') return value.logo || value.flag || value.image || value.imageUrl || '';
+    return '';
+  }
+
+  function teamObject(item, keys) {
+    for (var i = 0; i < keys.length; i += 1) if (item && item[keys[i]] != null) return item[keys[i]];
+    return '';
   }
 
   function presentationEvent(item) {
-    var event = item && (item.event || item.eventInfo) || {};
-    var eventName = item && (item.title || item.event_name) || event.name || event.eventName || '';
-    var teamA = event.teamA || event.homeTeam || '';
-    var teamB = event.teamB || event.awayTeam || '';
-    var startTime = event.startTimeIST || event.startTimeUTC || event.startTime || item && (item.startTime || item.start_time) || '';
-    var suppliedId = item && (item.id || item.matchId || item.match_id || item.matchID || item.stream_id || item.eventId || item.event_id);
-    var fallbackId = [teamA, teamB, startTime].filter(Boolean).join('-')
-      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var event = item && (item.eventInfo || item.event || item.match || item.fixture || {}) || {};
+    var sideA = teamObject(event, ['teamA', 'homeTeam', 'localteam', 'team1']) || teamObject(item, ['teamA', 'homeTeam', 'localteam', 'team1']);
+    var sideB = teamObject(event, ['teamB', 'awayTeam', 'visitorteam', 'team2']) || teamObject(item, ['teamB', 'awayTeam', 'visitorteam', 'team2']);
+    var teamA = teamName(sideA, 'Team A');
+    var teamB = teamName(sideB, 'Team B');
+    var eventName = teamObject(item, ['title', 'event_name', 'eventName', 'name', 'matchName', 'match_name']) ||
+      teamObject(event, ['title', 'name', 'eventName', 'matchName']) || (teamA + ' vs ' + teamB);
+    var startTime = teamObject(event, ['startTimeIST', 'startTimeUTC', 'startTime', 'dateTime', 'date']) ||
+      teamObject(item, ['startTimeIST', 'startTimeUTC', 'startTime', 'start_time', 'dateTime', 'date', 'matchDate', 'match_date']);
+    var suppliedId = teamObject(item, ['id', 'matchId', 'match_id', 'matchID', 'stream_id', 'eventId', 'event_id', 'fixture_id', 'key']);
+    var fallbackId = [teamA, teamB, startTime].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var category = teamObject(item, ['Category', 'category', 'sport', 'type']) || teamObject(event, ['category', 'sport', 'type']) || 'Cricket';
+    var rawStatus = String(teamObject(item, ['status', 'state', 'matchStatus']) || teamObject(event, ['status', 'state']) || '').toLowerCase();
+    var liveFlag = item && (item.isLive === true || item.live === true || item.inProgress === true) || event && (event.isLive === true || event.live === true);
+    var status = /live|in.?play|progress|innings/.test(rawStatus) || liveFlag ? 'live' :
+      /end|finish|complete|result|abandon/.test(rawStatus) ? 'ended' : 'upcoming';
     return {
-      id: String(suppliedId || fallbackId || eventName.toLowerCase().replace(/[^a-z0-9]+/g, '-')),
+      id: String(suppliedId || fallbackId || String(eventName).toLowerCase().replace(/[^a-z0-9]+/g, '-')),
       slug: String(item && item.slug || fallbackId || ''),
       title: String(eventName),
-      status: normaliseStatus(item),
+      status: status,
       event: {
         name: String(eventName),
-        category: String(event.category || item && (item.Category || item.category) || ''),
-        teamA: String(teamA),
-        teamB: String(teamB),
-        teamAFlag: safeImageUrl(event.teamAFlag || event.teamALogo || event.teamAImage || ''),
-        teamBFlag: safeImageUrl(event.teamBFlag || event.teamBLogo || event.teamBImage || ''),
-        startTimeIST: String(startTime)
+        category: String(category),
+        teamA: teamA,
+        teamB: teamB,
+        teamAFlag: safeImageUrl(teamObject(event, ['teamAFlag', 'teamALogo', 'teamAImage']) || teamLogo(sideA) || teamObject(item, ['teamAFlag', 'teamALogo', 'team1Logo'])),
+        teamBFlag: safeImageUrl(teamObject(event, ['teamBFlag', 'teamBLogo', 'teamBImage']) || teamLogo(sideB) || teamObject(item, ['teamBFlag', 'teamBLogo', 'team2Logo'])),
+        startTimeIST: String(startTime || '')
       }
     };
   }
@@ -138,55 +180,15 @@
   function prepareEvents(payload, sectionKey) {
     return extractEvents(payload).filter(function (item) { return item && typeof item === 'object'; })
       .filter(function (item) {
-        var category = String(item.Category || item.category || item.event && item.event.category || item.eventInfo && item.eventInfo.category || '').toLowerCase();
-        if (sectionKey === 'cricket') return category.indexOf('cricket') !== -1;
-        if (sectionKey === 'football') return category.indexOf('football') !== -1;
+        var event = item.event || item.eventInfo || item.match || item.fixture || {};
+        var category = String(item.Category || item.category || item.sport || event.category || event.sport || event.type || '').toLowerCase();
+        if (!category) return sectionKey === 'cricket';
+        if (sectionKey === 'cricket') return /cricket/.test(category);
+        if (sectionKey === 'football') return /football|soccer/.test(category);
         return true;
       })
       .map(presentationEvent).filter(function (item) { return item.title || item.event.name; })
       .sort(function (left, right) { return statusRank(left) - statusRank(right) || startTimestamp(left) - startTimestamp(right); });
-  }
-
-  function cacheKey(key) { return cachePrefix + key; }
-
-  function readCachedEvents(key) {
-    try {
-      var stored = window.localStorage.getItem(cacheKey(key));
-      var parsed = stored ? JSON.parse(stored) : null;
-      return parsed && Array.isArray(parsed.events) ? prepareEvents(parsed.events, key) : [];
-    } catch (error) { return []; }
-  }
-
-  function writeCachedEvents(key, events) {
-    try {
-      window.localStorage.setItem(cacheKey(key), JSON.stringify({ savedAt: Date.now(), events: events }));
-    } catch (error) {}
-  }
-
-  function fetchJsonWithTimeout(url) {
-    return new Promise(function (resolve, reject) {
-      var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
-      var options = { cache: 'no-store', headers: { Accept: 'application/json' } };
-      var settled = false;
-      var timeout;
-      if (controller) options.signal = controller.signal;
-      function finish(error, payload) {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(timeout);
-        if (error) reject(error); else resolve(payload);
-      }
-      timeout = window.setTimeout(function () {
-        if (controller) controller.abort();
-        finish(new Error('Request timed out'));
-      }, requestTimeout);
-      fetch(url, options)
-        .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          return response.json();
-        })
-        .then(function (payload) { finish(null, payload); }, function (error) { finish(error); });
-    });
   }
 
   function teamMarkup(name, imageUrl) {
@@ -423,22 +425,34 @@
     if (cachedEvents.length) hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, cachedEvents);
 
     function load() {
-      if (!sectionInfo.api) {
+      var cfg = window.CRICZONE_CONFIG || {};
+      var urls = [sectionInfo.api];
+      if (sectionInfo.key === 'cricket' && cfg.apis && cfg.apis.cricketFallback) urls.push(cfg.apis.cricketFallback);
+      function tryEndpoint(index, lastError) {
+        if (index >= urls.length) {
+          if (window.console && console.warn) console.warn('[live-events] ' + sectionInfo.key + ' all feeds failed', lastError);
+          if (!hasCachedSchedule) {
+            renderError(track, sectionInfo.label, load);
+            if (statusNode) statusNode.textContent = 'Schedule Unavailable';
+          }
+          return;
+        }
+        fetchJsonWithTimeout(urls[index]).then(function (payload) {
+          var events = prepareEvents(payload, sectionInfo.key);
+          if (!events.length) throw new Error('Feed returned no matching ' + sectionInfo.label + ' events');
+          hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, events);
+          writeCachedEvents(sectionInfo.key, events);
+        }).catch(function (error) {
+          if (window.console && console.warn) console.warn('[live-events] ' + sectionInfo.key + ' feed failed: ' + urls[index], error);
+          tryEndpoint(index + 1, error);
+        });
+      }
+      if (!urls[0]) {
         if (!hasCachedSchedule) renderError(track, sectionInfo.label, load);
         if (statusNode && !hasCachedSchedule) statusNode.textContent = 'Schedule Unavailable';
         return;
       }
-      fetchJsonWithTimeout(sectionInfo.api).then(function (payload) {
-        var events = prepareEvents(payload, sectionInfo.key);
-        hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, events);
-        if (events.length) writeCachedEvents(sectionInfo.key, events);
-      }).catch(function (error) {
-        if (window.console && console.warn) console.warn('[live-events] ' + sectionInfo.key + ' could not load', error);
-        if (!hasCachedSchedule) {
-          renderError(track, sectionInfo.label, load);
-          if (statusNode) statusNode.textContent = 'Schedule Unavailable';
-        }
-      });
+      tryEndpoint(0, null);
     }
 
     load();
