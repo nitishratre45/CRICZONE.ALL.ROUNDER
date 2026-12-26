@@ -2207,7 +2207,9 @@
                         }
                     }
 
-                    const locked = !!(kid && key);
+                    // ClearKey pairs supplied for authorised test streams can be configured in Shaka.
+                    const hasClearKey = !!(kid && key);
+                    const locked = isMpd && !hasClearKey;
 
                     const h = Object.assign({}, s.headers && typeof s.headers === 'object' ? s.headers : {});
                     if (s.referer || s.referrer)
@@ -2219,6 +2221,8 @@
                         type: isMpd ? (locked ? 'DASH · DRM' : 'DASH') : 'HLS',
                         url: u,
                         locked: locked,
+                        keyId: hasClearKey ? kid : '',
+                        clearKey: hasClearKey ? key : '',
                         h: Object.keys(h).length ? h : null
                     }
                 }
@@ -2618,6 +2622,9 @@
                             await p.unload();
                             if (t !== tok) return;
                             p.resetConfiguration();
+                            if (s.keyId && s.clearKey) {
+                                p.configure({ drm: { clearKeys: { [s.keyId]: s.clearKey } } });
+                            }
 
                             const retry = {
                                 maxAttempts: 4,
