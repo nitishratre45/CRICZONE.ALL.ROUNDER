@@ -343,7 +343,22 @@ body{
 .cz-chat-compose input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid rgba(255,255,255,.13);border-radius:10px;outline:0;background:#111d2a;color:#f5f7fa;font:500 11px Inter,sans-serif}
 .cz-chat-compose input:focus{border-color:rgba(243,198,107,.65);box-shadow:0 0 0 3px rgba(243,198,107,.08)}
 .cz-chat-compose button{width:44px;height:42px;border:0;border-radius:10px;background:linear-gradient(135deg,#f3c66b,#c88a35);color:#15110a;font-size:18px;font-weight:950;cursor:pointer}
-@media(max-width:520px){.cz-chat-frame{height:360px;min-height:260px;max-height:52vh;padding:9px}.cz-chat-compose input{height:44px}.cz-chat-compose button{height:44px}}</style>
+@media(max-width:520px){.cz-chat-frame{height:360px;min-height:260px;max-height:52vh;padding:9px}.cz-chat-compose input{height:44px}.cz-chat-compose button{height:44px}}
+.cz-chat-name-modal[hidden]{display:none!important}
+.cz-chat-name-modal{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px}
+.cz-chat-name-backdrop{position:absolute;inset:0;background:rgba(2,7,14,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.cz-chat-name-dialog{position:relative;z-index:1;width:min(100%,390px);padding:25px 21px 20px;border:1px solid rgba(243,198,107,.28);border-radius:18px;background:linear-gradient(155deg,#172536,#0b121d 75%);box-shadow:0 22px 80px rgba(0,0,0,.62);text-align:center;animation:czChatNamePop .22s ease-out}
+.cz-chat-name-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 13px;border:1px solid rgba(243,198,107,.24);border-radius:15px;background:rgba(243,198,107,.1);font-size:23px}
+.cz-chat-name-dialog>strong{display:block;color:#f6f8fb;font-size:16px;font-weight:950;line-height:1.35}
+.cz-chat-name-dialog>p{margin:8px 0 18px;color:#9eacbd;font-size:11px;line-height:1.5}
+.cz-chat-name-dialog .cz-chat-name-form{margin:0;padding:0;border:0;background:transparent;text-align:left}
+.cz-chat-name-dialog .cz-chat-name-form>label{font-size:9px}
+.cz-chat-name-dialog .cz-chat-name-row input{height:44px;font-size:12px}
+.cz-chat-name-dialog .cz-chat-name-row button{min-width:94px;font-size:9px}
+.cz-chat-name-dialog .cz-chat-name-form small{font-size:9px}
+@keyframes czChatNamePop{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.cz-chat-name-dialog{padding:23px 17px 18px;border-radius:16px}.cz-chat-name-dialog>strong{font-size:14px}}
+</style>
 
 
 <style id="cz5-community-style">
@@ -465,11 +480,19 @@ body{
       </div>
       <div class="cz-community-panel" id="cz5ChatPanel" role="tabpanel" aria-labelledby="cz5ChatTab" hidden>
         <div class="cz-chat-intro"><div><strong>Matchday Live Chat</strong><span>Talk cricket with the CRICZONE community.</span></div><span class="cz-chat-global-pill"><i></i> GLOBAL CHAT</span></div>
-        <form class="cz-chat-name-form" id="cz5ChatNameForm">
-          <label for="cz5ChatName">YOUR DISPLAY NAME</label>
-          <div class="cz-chat-name-row"><input id="cz5ChatName" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Enter your name" required><button type="submit">SAVE</button></div>
-          <small id="cz5ChatNameStatus" aria-live="polite">Your name is saved on this browser.</small>
-        </form>
+        <div class="cz-chat-name-modal" id="cz5ChatNameModal" hidden>
+          <div class="cz-chat-name-backdrop"></div>
+          <div class="cz-chat-name-dialog" role="dialog" aria-modal="true" aria-labelledby="cz5ChatNameTitle">
+            <div class="cz-chat-name-icon">💬</div>
+            <strong id="cz5ChatNameTitle">Welcome to CRICZONE Live Chat</strong>
+            <p>Join the conversation! Enter your display name to continue.</p>
+            <form class="cz-chat-name-form" id="cz5ChatNameForm">
+              <label for="cz5ChatName">YOUR DISPLAY NAME</label>
+              <div class="cz-chat-name-row"><input id="cz5ChatName" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Enter your name" required><button type="submit">JOIN CHAT</button></div>
+              <small id="cz5ChatNameStatus" aria-live="polite">Your name is saved on this browser.</small>
+            </form>
+          </div>
+        </div>
         <div class="cz-chat-status" id="cz5ChatConnectionStatus" aria-live="polite"><i></i><span>Connecting to CRICZONE chat…</span></div>
         <div class="cz-chat-frame" id="cz5ChatMessages" role="log" aria-live="polite" aria-relevant="additions"><div class="cz-chat-empty">Open Live Chat to connect and see the latest messages.</div></div>
         <form class="cz-chat-compose" id="cz5ChatMessageForm">
@@ -640,13 +663,21 @@ document.addEventListener("DOMContentLoaded",()=>{
   chatSocket.addEventListener("close",()=>{setChatStatus("Disconnected. Reconnecting…");scheduleChatReconnect()});
   chatSocket.addEventListener("error",()=>setChatStatus("Connection issue. Retrying…"));
  }
- function startLiveChat(){chatStarted=true;if(!chatNameInput.value.trim()){chatNameInput.focus();setChatStatus("Save your display name to join chat");return}connectLiveChat()}
+ function startLiveChat(){
+  chatStarted=true;
+  const modal=$("cz5ChatNameModal");
+  modal.hidden=false;
+  setChatStatus("Enter your display name to join chat");
+  setTimeout(()=>chatNameInput.focus(),60);
+ }
  chatNameForm.addEventListener("submit",e=>{
   e.preventDefault();const name=chatNameInput.value.trim().replace(/\s+/g," ");
   if(name.length<2||name.length>24){chatNameStatus.textContent="Enter a name between 2 and 24 characters.";return}
   chatNameInput.value=name;
   try{localStorage.setItem(chatNameKey,name);chatNameStatus.textContent="Saved on this browser: "+name}catch(_){chatNameStatus.textContent="Name set for this visit; browser storage is unavailable."}
-  if(chatStarted){if(chatSocket)chatSocket.close();connectLiveChat()}
+  $("cz5ChatNameModal").hidden=true;
+  if(chatSocket&&chatSocket.readyState!==WebSocket.CLOSED)chatSocket.close();
+  connectLiveChat();
  });
  $("cz5ChatMessageForm").addEventListener("submit",e=>{
   e.preventDefault();const message=chatInput.value.trim();if(!message)return;
