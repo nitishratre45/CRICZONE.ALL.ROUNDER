@@ -456,6 +456,29 @@ body{
 }
 @media(prefers-reduced-motion:reduce){#cz5CommunitySection *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+<style id="cz5-chat-scroll-fix">
+/* Keep chat gestures and auto-scroll inside the message viewport. */
+#cz5ChatMessages{
+ height:clamp(250px,42vh,440px)!important;
+ min-height:250px!important;
+ max-height:440px!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ overscroll-behavior-y:contain!important;
+ -webkit-overflow-scrolling:touch;
+ touch-action:pan-y;
+ overflow-anchor:none;
+ scroll-behavior:smooth;
+ scrollbar-gutter:stable;
+}
+#cz5ChatPanel{overscroll-behavior:contain}
+#cz5ChatMessageForm{overscroll-behavior:contain}
+@media(max-width:520px){
+ #cz5ChatMessages{height:clamp(240px,40svh,370px)!important;min-height:240px!important;max-height:370px!important}
+}
+@media(prefers-reduced-motion:reduce){#cz5ChatMessages{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
@@ -697,7 +720,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   head.append(user,time);const body=document.createElement("p");body.textContent=String(item.message||"");
   row.append(head,body);chatMessages.append(row);
   while(chatMessages.children.length>10)chatMessages.firstElementChild.remove();
-  chatMessages.scrollTop=chatMessages.scrollHeight;
+  requestAnimationFrame(()=>chatMessages.scrollTo({top:chatMessages.scrollHeight,behavior:"smooth"}));
  }
  function sendChatJoin(){const name=(chatNameInput.value||"").trim().replace(/\s+/g," ");if(chatSocket&&chatSocket.readyState===WebSocket.OPEN&&name.length>=2)chatSocket.send(JSON.stringify({type:"join",username:name}))}
  function scheduleChatReconnect(){if(!chatStarted||chatReconnectTimer)return;chatReconnectTimer=setTimeout(()=>{chatReconnectTimer=0;connectLiveChat()},3000)}
@@ -721,7 +744,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const modal=$("cz5ChatNameModal");
   modal.hidden=false;
   setChatStatus("Enter your display name to join chat");
-  setTimeout(()=>chatNameInput.focus(),60);
+  setTimeout(()=>chatNameInput.focus({preventScroll:true}),60);
  }
  chatNameForm.addEventListener("submit",e=>{
   e.preventDefault();const name=chatNameInput.value.trim().replace(/\s+/g," ");
@@ -735,7 +758,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("cz5ChatMessageForm").addEventListener("submit",e=>{
   e.preventDefault();const message=chatInput.value.trim();if(!message)return;
   if(!chatSocket||chatSocket.readyState!==WebSocket.OPEN){setChatStatus("Not connected yet. Please wait…");connectLiveChat();return}
-  chatSocket.send(JSON.stringify({type:"message",message}));chatInput.value="";chatInput.focus();
+  chatSocket.send(JSON.stringify({type:"message",message}));chatInput.value="";chatInput.focus({preventScroll:true});
  });
  $("backChannels").addEventListener("click",()=>{const frame=container.querySelector("iframe");if(frame)frame.src="about:blank";container.replaceChildren();home.hidden=false;playerView.hidden=true;history.pushState({home:true},"",location.pathname)});
  $("popupJoinBtn").addEventListener("click",()=>{const w=window.open(POPUP_TG_LINK,"_blank","noopener");if(!w)location.href=POPUP_TG_LINK;closePopup()});
