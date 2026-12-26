@@ -95,7 +95,7 @@
     STARTED = true;
     FILES.forEach(function (name) {
       var s   = document.createElement("script");
-      s.src   = "script/" + name + (FILE_MODE ? "" : "?v=" + ASSET_VERSION);
+      s.src   = SCRIPT_BASE + name + (FILE_MODE ? "" : "?v=" + ASSET_VERSION);
       s.async = false;
       document.head.appendChild(s);
     });
@@ -135,7 +135,7 @@
     startScripts();
   }
 
-  load("script/config.js" + (FILE_MODE ? "" : "?v=" + ASSET_VERSION))
+  load(SCRIPT_BASE + "config.js" + (FILE_MODE ? "" : "?v=" + ASSET_VERSION))
     .then(boot)
     .catch(function () {
       if (window.console && console.warn) {
