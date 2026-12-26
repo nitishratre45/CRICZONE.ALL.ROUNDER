@@ -479,6 +479,81 @@ body{
 }
 @media(prefers-reduced-motion:reduce){#cz5ChatMessages{scroll-behavior:auto}}
 </style>
+<style id="cz5-chat-viewport-mode">
+/* Focus mode: the page stays still; only the chat transcript scrolls. */
+html.cz-chat-open,body.cz-chat-open{
+ height:100%!important;
+ min-height:100%!important;
+ overflow:hidden!important;
+ overscroll-behavior:none!important;
+}
+body.cz-chat-open{position:fixed!important;inset:0!important;width:100%!important}
+body.cz-chat-open #cz5CommunitySection{
+ position:fixed!important;
+ inset:0!important;
+ z-index:10050!important;
+ display:flex!important;
+ flex-direction:column!important;
+ width:100%!important;
+ height:100vh!important;
+ height:100dvh!important;
+ max-height:100dvh!important;
+ min-height:0!important;
+ box-sizing:border-box!important;
+ margin:0!important;
+ padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 10px)!important;
+ border:0!important;
+ border-radius:0!important;
+ overflow:hidden!important;
+ overscroll-behavior:none!important;
+ background:radial-gradient(ellipse at 8% 0%,rgba(52,105,139,.2),transparent 42%),linear-gradient(155deg,#101d2b,#080f18 75%)!important;
+}
+body.cz-chat-open #cz5CommunitySection .cz-community-heading,
+body.cz-chat-open #cz5CommunitySection .cz-community-tabs{flex:0 0 auto}
+body.cz-chat-open #cz5CommunitySection .cz-community-heading{margin-bottom:12px}
+body.cz-chat-open #cz5CommunitySection .cz-community-tabs{margin-bottom:2px}
+body.cz-chat-open #cz5CommunitySection #cz5ChatPanel:not([hidden]){
+ display:flex!important;
+ flex:1 1 0!important;
+ flex-direction:column!important;
+ min-width:0!important;
+ min-height:0!important;
+ padding-top:12px!important;
+ overflow:hidden!important;
+}
+body.cz-chat-open #cz5CommunitySection .cz-chat-intro,
+body.cz-chat-open #cz5CommunitySection .cz-chat-status,
+body.cz-chat-open #cz5CommunitySection .cz-chat-compose,
+body.cz-chat-open #cz5CommunitySection .cz-chat-note{flex:0 0 auto}
+body.cz-chat-open #cz5CommunitySection .cz-chat-intro{margin-bottom:9px;padding-bottom:9px}
+body.cz-chat-open #cz5CommunitySection .cz-chat-status{margin-bottom:8px}
+body.cz-chat-open #cz5CommunitySection #cz5ChatMessages{
+ flex:1 1 0!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ overscroll-behavior-y:contain!important;
+ touch-action:pan-y!important;
+ -webkit-overflow-scrolling:touch!important;
+ scrollbar-width:thin;
+ scroll-behavior:smooth;
+}
+body.cz-chat-open #cz5CommunitySection .cz-chat-compose{margin-top:9px}
+body.cz-chat-open #cz5CommunitySection .cz-chat-note{padding-bottom:2px}
+body.cz-chat-open #cz5CommunitySection .cz-chat-name-modal{position:fixed!important;inset:0!important;z-index:10060!important}
+body.cz-chat-open #cz5CommunitySection .cz-chat-name-dialog{max-height:calc(100dvh - 36px);overflow-y:auto}
+@media(max-width:520px){
+ body.cz-chat-open #cz5CommunitySection{padding-left:10px!important;padding-right:10px!important}
+ body.cz-chat-open #cz5CommunitySection .cz-community-heading h2{font-size:18px}
+ body.cz-chat-open #cz5CommunitySection .cz-chat-frame .cz-chat-empty{max-width:250px}
+ body.cz-chat-open #cz5CommunitySection .cz-chat-compose input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){body.cz-chat-open #cz5CommunitySection #cz5ChatMessages{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
@@ -696,6 +771,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("cz5ChatTab").setAttribute("aria-selected",String(!channels));
   $("cz5ChannelsPanel").hidden=!channels;
   $("cz5ChatPanel").hidden=channels;
+  document.documentElement.classList.toggle("cz-chat-open",!channels);
+  document.body.classList.toggle("cz-chat-open",!channels);
   if(!channels)startLiveChat();
  }
  $("cz5ChannelsTab").addEventListener("click",()=>activateCommunityTab("channels"));
