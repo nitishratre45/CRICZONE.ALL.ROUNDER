@@ -191,6 +191,34 @@
       .sort(function (left, right) { return statusRank(left) - statusRank(right) || startTimestamp(left) - startTimestamp(right); });
   }
 
+  function cacheKey(key) {
+    return cachePrefix + key;
+  }
+
+  function readCachedEvents(key) {
+    try {
+      var stored = window.localStorage.getItem(cacheKey(key));
+      if (!stored) return [];
+      var parsed = JSON.parse(stored);
+      var rows = parsed && Array.isArray(parsed.events) ? parsed.events : (Array.isArray(parsed) ? parsed : []);
+      return rows.length ? prepareEvents(rows, key) : [];
+    } catch (error) {
+      if (window.console && console.warn) console.warn('[live-events] cache read failed for ' + key, error);
+      return [];
+    }
+  }
+
+  function writeCachedEvents(key, events) {
+    try {
+      window.localStorage.setItem(cacheKey(key), JSON.stringify({
+        savedAt: Date.now(),
+        events: Array.isArray(events) ? events : []
+      }));
+    } catch (error) {
+      if (window.console && console.warn) console.warn('[live-events] cache write failed for ' + key, error);
+    }
+  }
+
   function teamMarkup(name, imageUrl) {
     var safeName = escapeHtml(name);
     var image = imageUrl ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + safeName + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-team-logo>' : '';
