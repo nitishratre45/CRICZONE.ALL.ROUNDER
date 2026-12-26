@@ -1894,7 +1894,8 @@
 .cz-watch-tab>i{width:7px;height:7px;border-radius:50%;background:#27c982;box-shadow:0 0 8px #27c982}
 .cz-watch-tab-panel[hidden]{display:none!important}
 #p1.cz-watch-channels{min-width:0}
-</style>\n</head>
+</style>
+</head>
     <body data-counter-mount="app-header">
 <header id="app-header">
             <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
@@ -3061,7 +3062,9 @@ function connect(){if(socket&&(socket.readyState===WebSocket.OPEN||socket.readyS
 function start(){started=true;try{username=(localStorage.getItem(nameKey)||'').trim();expiry=Number(localStorage.getItem(expiryKey)||0);if(username&&!expiry){expiry=Date.now()+ttl;localStorage.setItem(expiryKey,String(expiry))}if(username&&expiry>Date.now()){nameInput.value=username;modal.hidden=true;connect();return}if(username){localStorage.removeItem(nameKey);localStorage.removeItem(expiryKey);username='';hint.textContent='Your saved name expired. Please enter it again.'}}catch(e){hint.textContent='Browser storage unavailable; name lasts for this visit.'}modal.hidden=false;stat('Enter your display name to join chat')}
 nameForm.addEventListener('submit',e=>{e.preventDefault();const n=nameInput.value.trim().replace(/\s+/g,' ');if(n.length<2||n.length>24){hint.textContent='Enter 2 to 24 characters.';return}username=n;try{localStorage.setItem(nameKey,n);localStorage.setItem(expiryKey,String(Date.now()+ttl));hint.textContent='Name saved for 30 days.'}catch(e){hint.textContent='Name set for this visit.'}modal.hidden=true;connect()});
 $('czwcCompose').addEventListener('submit',e=>{e.preventDefault();const m=input.value.trim();if(!m)return;if(!socket||socket.readyState!==WebSocket.OPEN){stat('Not connected yet. Please wait…');connect();return}socket.send(JSON.stringify({type:'message',message:m}));input.value='';input.focus({preventScroll:true})});start()})();
-</script>\n<script id="cz-watch-tabs-script">
+</script>
+<script id="cz-watch-tabs-script">
 (()=>{'use strict';const c=document.getElementById('czWatchChannelsTab'),t=document.getElementById('czWatchChatTab'),cp=document.getElementById('czWatchChannelsPanel'),tp=document.getElementById('czWatchChatPanel');if(!c||!t||!cp||!tp)return;function activate(chat){c.classList.toggle('is-active',!chat);t.classList.toggle('is-active',chat);c.setAttribute('aria-selected',String(!chat));t.setAttribute('aria-selected',String(chat));cp.hidden=chat;tp.hidden=!chat;if(chat){const m=document.getElementById('czwcMessages');if(m)requestAnimationFrame(()=>m.scrollTo({top:m.scrollHeight,behavior:'smooth'}))}}c.addEventListener('click',()=>activate(false));t.addEventListener('click',()=>activate(true));const count=document.getElementById('cn2'),badge=document.getElementById('czWatchChannelCount');if(count&&badge){const update=()=>badge.textContent=(count.textContent.match(/\d+/)||['0'])[0];new MutationObserver(update).observe(count,{childList:true,characterData:true,subtree:true});update()}})();
-</script>\n</body>
+</script>
+</body>
 </html>
