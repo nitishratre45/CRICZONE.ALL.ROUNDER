@@ -695,7 +695,32 @@ body{
 @media(prefers-reduced-motion:reduce){#cz5CommunitySection .cz-chat-compose,#cz5CommunitySection .cz-chat-compose button{transition:none!important}}
 </style>
 
-</head>
+<style id="cz5-live-chat-light-theme">
+/* Light, readable chat surface; surrounding player and community layout stay unchanged. */
+#cz5ChatPanel:not([hidden]){background:#fff!important;color:#172033!important;border:1px solid #e4eaf1!important;border-radius:16px!important;padding:14px!important;box-shadow:0 8px 24px rgba(15,23,42,.08)!important}
+#cz5ChatPanel .cz-chat-intro strong{color:#172033!important}
+#cz5ChatPanel .cz-chat-intro span:not(.cz-chat-global-pill){color:#64748b!important}
+#cz5ChatPanel .cz-chat-global-pill{background:#eaf8f0!important;border-color:#c9eed8!important;color:#16834b!important}
+#cz5ChatPanel .cz-chat-status{color:#64748b!important}
+#cz5ChatPanel .cz-chat-frame{background:#f6f8fb!important;border:1px solid #e5eaf0!important;border-radius:12px!important}
+#cz5ChatPanel .cz-chat-message{background:#fff!important;border:1px solid #e5eaf0!important;box-shadow:0 2px 7px rgba(15,23,42,.04)!important}
+#cz5ChatPanel .cz-chat-message-head strong{color:#2563a6!important}
+#cz5ChatPanel .cz-chat-message-head time{color:#94a3b8!important}
+#cz5ChatPanel .cz-chat-message p{color:#263244!important}
+#cz5ChatPanel .cz-chat-empty{color:#94a3b8!important}
+#cz5ChatPanel .cz-chat-compose{background:transparent!important;border:0!important}
+#cz5ChatPanel .cz-chat-compose input{background:#fff!important;color:#172033!important;border:1px solid #dce3eb!important;border-radius:10px!important}
+#cz5ChatPanel .cz-chat-compose input::placeholder{color:#94a3b8!important}
+#cz5ChatPanel .cz-chat-compose button{background:#1769aa!important;color:#fff!important;border-radius:10px!important}
+#cz5ChatPanel .cz-chat-note{color:#94a3b8!important}
+#cz5ChatPanel .cz-chat-name-modal{background:rgba(255,255,255,.94)!important}
+#cz5ChatPanel .cz-chat-name-dialog{background:#fff!important;color:#172033!important;border:1px solid #e2e8f0!important;box-shadow:0 18px 55px rgba(15,23,42,.18)!important}
+#cz5ChatPanel .cz-chat-name-dialog>strong{color:#172033!important}
+#cz5ChatPanel .cz-chat-name-dialog>p,#cz5ChatPanel .cz-chat-name-form label,#cz5ChatPanel .cz-chat-name-form small{color:#64748b!important}
+#cz5ChatPanel .cz-chat-name-form input{background:#fff!important;color:#172033!important;border:1px solid #dce3eb!important}
+#cz5ChatPanel .cz-chat-name-form button{background:#1769aa!important;color:#fff!important}
+@media(max-width:520px){#cz5ChatPanel:not([hidden]){padding:11px!important}}
+</style>\n</head>
 <body>
 
 <!-- Floating Exit Fullscreen Back Icon -->
