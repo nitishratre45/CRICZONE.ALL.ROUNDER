@@ -553,6 +553,22 @@ body.cz-chat-open #cz5CommunitySection .cz-chat-name-dialog{max-height:calc(100d
 }
 @media(prefers-reduced-motion:reduce){body.cz-chat-open #cz5CommunitySection #cz5ChatMessages{scroll-behavior:auto}}
 </style>
+<style id="cz5-current-channel-info-css">
+.cz-current-channel-card{min-width:0}
+.cz-current-channel-info{display:flex;align-items:center;gap:13px;min-width:0;padding:13px;border:1px solid rgba(243,198,107,.2);border-radius:13px;background:linear-gradient(135deg,rgba(25,39,57,.95),rgba(10,18,29,.98));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.cz-current-channel-logo{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0a1420;color:#f3c66b;font-size:17px;font-weight:950}
+.cz-current-channel-logo img{width:100%;height:100%;object-fit:contain}
+.cz-current-channel-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+.cz-current-channel-copy strong{overflow:hidden;color:#f6f8fb;font-size:14px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}
+.cz-current-channel-copy small{color:#91a3b8;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.cz-current-channel-live{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:6px 8px;border:1px solid rgba(65,222,159,.2);border-radius:20px;background:rgba(28,138,99,.13);color:#8de8bf;font-size:8px;font-weight:900;letter-spacing:.5px}
+.cz-current-channel-live i{width:6px;height:6px;border-radius:50%;background:#45e49b;box-shadow:0 0 8px #45e49b}
+.cz-current-channel-empty{display:flex;min-height:76px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;border:1px dashed rgba(145,163,184,.2);border-radius:12px;color:#91a3b8;text-align:center}
+.cz-current-channel-empty>span{color:#e8bd70;font-size:19px}
+.cz-current-channel-empty strong{color:#e6edf5;font-size:12px}
+.cz-current-channel-empty small{font-size:10px}
+@media(max-width:520px){.cz-current-channel-info{gap:10px;padding:11px}.cz-current-channel-logo{width:48px;height:48px;flex-basis:48px}.cz-current-channel-copy strong{font-size:12px}}
+</style>
 </head>
 <body>
 
@@ -621,12 +637,13 @@ body.cz-chat-open #cz5CommunitySection .cz-chat-name-dialog{max-height:calc(100d
         <span class="cz-community-global"><i></i> GLOBAL</span>
       </div>
       <div class="cz-community-tabs" role="tablist" aria-label="Community sections">
-        <button type="button" class="cz-community-tab is-active" id="cz5ChannelsTab" role="tab" aria-selected="true" aria-controls="cz5ChannelsPanel">▦ <span>ALL CHANNELS</span></button>
+        <button type="button" class="cz-community-tab is-active" id="cz5ChannelsTab" role="tab" aria-selected="true" aria-controls="cz5ChannelsPanel">▦ <span>CHANNEL INFO</span></button>
         <button type="button" class="cz-community-tab" id="cz5ChatTab" role="tab" aria-selected="false" aria-controls="cz5ChatPanel">◉ <span>LIVE CHAT</span><b class="cz-chat-live-dot"></b></button>
       </div>
       <div class="cz-community-panel" id="cz5ChannelsPanel" role="tabpanel" aria-labelledby="cz5ChannelsTab">
-        <div class="cz-community-tools"><label class="cz-community-search">⌕ <input id="cz5CommunitySearch" type="search" placeholder="Search live channels..." autocomplete="off"></label><span id="cz5CommunityCount">Loading…</span></div>
-        <div class="cz-community-grid" id="cz5CommunityGrid" aria-live="polite"><div class="cz-community-empty">Loading channels…</div></div>
+        <div class="cz-current-channel-card" id="cz5CurrentChannelInfo" aria-live="polite">
+          <div class="cz-current-channel-empty"><span>▶</span><strong>No channel playing</strong><small>Select a channel to see its information here.</small></div>
+        </div>
       </div>
       <div class="cz-community-panel" id="cz5ChatPanel" role="tabpanel" aria-labelledby="cz5ChatTab" hidden>
         <div class="cz-chat-intro"><div><strong>Matchday Live Chat</strong><span>Talk cricket with the CRICZONE community.</span></div><span class="cz-chat-global-pill"><i></i> GLOBAL CHAT</span></div>
@@ -679,6 +696,7 @@ function applyChannelFramePolicy(frame,item){
 function openChannel(item){
  const src=safeHttpUrl(item.iframeSrc);
  if(!src){showToast("This channel has no valid player URL");return}
+ updateCurrentChannelInfo(item);
  $("playingTitle").textContent=channelName(item);
  container.replaceChildren();
  const frame=document.createElement("iframe");
@@ -711,25 +729,29 @@ function renderChannels(list){
  });
 }
 
-function renderCommunityChannels(list){
- const target=$("cz5CommunityGrid");
+function updateCurrentChannelInfo(item){
+ const target=$("cz5CurrentChannelInfo");
  if(!target)return;
  target.replaceChildren();
- $("cz5CommunityCount").textContent=list.length+" CHANNELS";
- if(!list.length){const empty=document.createElement("div");empty.className="cz-community-empty";empty.textContent="No channels found.";target.appendChild(empty);return}
- list.forEach(item=>{
-  const card=document.createElement("button");card.type="button";card.className="cz-channel";
-  const logo=document.createElement("span");logo.className="cz-channel-logo";
-  const imageUrl=safeHttpUrl(channelLogo(item));
-  if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt="";img.loading="lazy";img.onerror=()=>{logo.textContent=channelName(item).slice(0,2).toUpperCase()};logo.appendChild(img)}
-  else logo.textContent=channelName(item).slice(0,2).toUpperCase();
-  const info=document.createElement("span");info.className="cz-channel-info";
-  const name=document.createElement("strong");name.textContent=channelName(item);
-  const meta=document.createElement("small");meta.textContent=String(item.category||item.group||"LIVE CHANNEL").toUpperCase();
-  info.append(name,meta);
-  const play=document.createElement("span");play.className="cz-play-icon";play.textContent="▶";
-  card.append(logo,info,play);card.addEventListener("click",()=>openChannel(item));target.appendChild(card);
- });
+ if(!item){
+  const empty=document.createElement("div");empty.className="cz-current-channel-empty";
+  const icon=document.createElement("span");icon.textContent="▶";
+  const title=document.createElement("strong");title.textContent="No channel playing";
+  const note=document.createElement("small");note.textContent="Select a channel to see its information here.";
+  empty.append(icon,title,note);target.appendChild(empty);return;
+ }
+ const card=document.createElement("div");card.className="cz-current-channel-info";
+ const logo=document.createElement("span");logo.className="cz-current-channel-logo";
+ const imageUrl=safeHttpUrl(channelLogo(item));
+ if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt=channelName(item);img.onerror=()=>{logo.textContent=channelName(item).slice(0,2).toUpperCase()};logo.appendChild(img)}
+ else logo.textContent=channelName(item).slice(0,2).toUpperCase();
+ const copy=document.createElement("span");copy.className="cz-current-channel-copy";
+ const name=document.createElement("strong");name.textContent=channelName(item);
+ const meta=document.createElement("small");meta.textContent=String(item.category||item.group||"LIVE CHANNEL");
+ copy.append(name,meta);
+ const live=document.createElement("span");live.className="cz-current-channel-live";
+ const dot=document.createElement("i");const label=document.createElement("span");label.textContent="PLAYING";
+ live.append(dot,label);card.append(logo,copy,live);target.appendChild(card);
 }
 
 async function loadAllChannels(){
@@ -747,7 +769,7 @@ async function loadAllChannels(){
    allChannels.push({id:"bb2",name:"BB2",category:"LIVE CHANNEL",iframeSrc:"https://jtvx.lovable.app/?id=144"});
   }
   renderChannels(allChannels);
-  renderCommunityChannels(allChannels);
+  updateCurrentChannelInfo(null);
   const selected=new URLSearchParams(location.search).get("id");
   if(selected){const match=allChannels.find(item=>String(item.id).toLowerCase()===selected.toLowerCase());if(match)openChannelInitial(match)}
  }catch(e){
@@ -756,12 +778,12 @@ async function loadAllChannels(){
 }
 function openChannelInitial(item){
  const src=safeHttpUrl(item.iframeSrc);if(!src)return;
+ updateCurrentChannelInfo(item);
  $("playingTitle").textContent=channelName(item);container.replaceChildren();
  const frame=document.createElement("iframe");frame.title=channelName(item);frame.src=src;frame.setAttribute("allow","autoplay; encrypted-media; fullscreen; picture-in-picture");applyChannelFramePolicy(frame,item);frame.setAttribute("allowfullscreen","");frame.referrerPolicy="no-referrer";container.appendChild(frame);home.hidden=true;playerView.hidden=false;
 }
 document.addEventListener("DOMContentLoaded",()=>{
  $("channelSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();renderChannels(allChannels.filter(item=>[channelName(item),item.id,item.category,item.group].join(" ").toLowerCase().includes(q)))});
- $("cz5CommunitySearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();renderCommunityChannels(allChannels.filter(item=>[channelName(item),item.id,item.category,item.group].join(" ").toLowerCase().includes(q)))});
  function activateCommunityTab(which){
   const channels=which==="channels";
   $("cz5ChannelsTab").classList.toggle("is-active",channels);
