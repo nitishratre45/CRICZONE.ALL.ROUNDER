@@ -155,7 +155,7 @@
       teamObject(item, ['startTimeIST', 'startTimeUTC', 'startTime', 'start_time', 'dateTime', 'date', 'matchDate', 'match_date']);
     var suppliedId = teamObject(item, ['id', 'matchId', 'match_id', 'matchID', 'stream_id', 'eventId', 'event_id', 'fixture_id', 'key']);
     var fallbackId = [teamA, teamB, startTime].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    var category = teamObject(item, ['Category', 'category', 'sport', 'type']) || teamObject(event, ['category', 'sport', 'type']) || 'Cricket';
+    var category = teamObject(item, ['cat', 'Category', 'category', 'sport', 'type']) || teamObject(event, ['category', 'sport', 'type']) || 'Cricket';
     var rawStatus = String(teamObject(item, ['status', 'state', 'matchStatus']) || teamObject(event, ['status', 'state']) || '').toLowerCase();
     var liveFlag = item && (item.isLive === true || item.live === true || item.inProgress === true) || event && (event.isLive === true || event.live === true);
     var status = /live|in.?play|progress|innings/.test(rawStatus) || liveFlag ? 'live' :
@@ -181,7 +181,7 @@
     return extractEvents(payload).filter(function (item) { return item && typeof item === 'object'; })
       .filter(function (item) {
         var event = item.event || item.eventInfo || item.match || item.fixture || {};
-        var category = String(item.Category || item.category || item.sport || event.category || event.sport || event.type || '').toLowerCase();
+        var category = String(item.cat || item.Category || item.category || item.sport || event.category || event.sport || event.type || '').toLowerCase();
         if (!category) return sectionKey === 'cricket';
         if (sectionKey === 'cricket') return /cricket/.test(category);
         if (sectionKey === 'football') return /football|soccer/.test(category);
