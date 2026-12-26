@@ -332,24 +332,6 @@ body{
 </style>
 
 
-<style id="cz5-live-chat-style">
-.cz-chat-section{margin:16px 0 18px;padding:14px;border:1px solid rgba(89,210,196,.2);border-radius:15px;background:linear-gradient(145deg,rgba(18,30,43,.98),rgba(9,17,27,.98));box-shadow:0 10px 28px rgba(0,0,0,.2)}
-.cz-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.cz-chat-title{color:#f3f7fb;font-size:13px;font-weight:950;letter-spacing:1px}
-.cz-chat-subtitle{display:block;margin-top:4px;color:#91a3b4;font-size:10px;font-weight:500;letter-spacing:0}
-.cz-chat-online{display:inline-flex;align-items:center;gap:6px;color:#9cebd9;font-size:9px;font-weight:850;white-space:nowrap}
-.cz-chat-online:before{content:"";width:7px;height:7px;border-radius:50%;background:#35df9a;box-shadow:0 0 10px #35df9a}
-.cz-chat-name-form{display:flex;gap:8px;margin:0 0 8px}
-.cz-chat-name-form input{width:100%;min-width:0;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.13);border-radius:10px;outline:0;background:#0a121d;color:#f4f8fc;font:600 12px Inter,sans-serif}
-.cz-chat-name-form input:focus{border-color:#55c9c1;box-shadow:0 0 0 3px rgba(85,201,193,.1)}
-.cz-chat-name-form button{flex:0 0 auto;min-width:78px;padding:0 13px;border:1px solid rgba(91,224,191,.35);border-radius:10px;background:linear-gradient(135deg,#176b66,#124c59);color:#eafffa;font-size:10px;font-weight:900;cursor:pointer}
-.cz-chat-identity{min-height:16px;margin:0 0 10px;color:#8ea3b5;font-size:10px}
-.cz-chat-frame{width:100%;height: min(68vh,620px);min-height:420px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:#0b111a}
-.cz-chat-frame iframe{display:block;width:100%;height:100%;min-height:420px;border:0;background:#0b111a}
-@media(max-width:520px){.cz-chat-section{margin:13px 0;padding:11px;border-radius:12px}.cz-chat-frame{height:65vh;min-height:390px}.cz-chat-frame iframe{min-height:390px}.cz-chat-name-form input{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.cz-chat-section *{scroll-behavior:auto}}
-</style>
-
 </head>
 <body>
 
@@ -411,20 +393,6 @@ body{
       <span class="cz-protection-note">● PLAYER READY</span>
     </div>
 
-    <section class="cz-chat-section" id="cz5LiveChat" aria-label="CRICZONE live chat">
-      <div class="cz-chat-head">
-        <div><div class="cz-chat-title">💬 LIVE CHAT</div><span class="cz-chat-subtitle">Join the match discussion</span></div>
-        <span class="cz-chat-online">COMMUNITY CHAT</span>
-      </div>
-      <form class="cz-chat-name-form" id="czChatNameForm">
-        <input id="czChatNameInput" type="text" maxlength="24" minlength="2" autocomplete="nickname" placeholder="Enter your display name" aria-label="Your chat display name" required>
-        <button type="submit">SAVE NAME</button>
-      </form>
-      <p class="cz-chat-identity" id="czChatIdentity" aria-live="polite">Your display name is saved only in this browser.</p>
-      <div class="cz-chat-frame">
-        <iframe id="czChatFrame" src="https://live-chat-bacyand-7hyc.onrender.com/" loading="lazy" title="CRICZONE Live Chat" allow="autoplay; encrypted-media" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
-      </div>
-    </section>
     <div class="cz-live-channels-row"><span>● LIVE CHANNELS</span><button type="button" id="backChannelsBottom">ALL CHANNELS ↗</button></div>
     <div class="cz-playing-label" id="playingTitle">CRICZONE LIVE</div>
   </div>
@@ -518,24 +486,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("popupSkipBtn").addEventListener("click",closePopup);
  $("shareBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);showToast("Link copied successfully!")}catch(e){showToast("Unable to copy link")}});
  $("playerShareBtn").addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:$("playingTitle").textContent,url:location.href})}else{await navigator.clipboard.writeText(location.href);showToast("Link copied successfully!")}}catch(e){if(e.name!=="AbortError")showToast("Unable to share link")}});
-
- // CRICZONE5 chat display name: retained locally in this browser only.
- const chatNameKey="cz5_live_chat_name_v1";
- const chatNameInput=$("czChatNameInput"),chatNameForm=$("czChatNameForm"),chatIdentity=$("czChatIdentity");
- try{
-  const savedChatName=localStorage.getItem(chatNameKey)||"";
-  if(savedChatName){chatNameInput.value=savedChatName;chatIdentity.textContent="Chatting as "+savedChatName+" · saved on this browser";}
- }catch(_){chatIdentity.textContent="Enter a display name for this visit."}
- chatNameForm.addEventListener("submit",e=>{
-  e.preventDefault();
-  const name=chatNameInput.value.trim().replace(/\\s+/g," ");
-  if(name.length<2){chatIdentity.textContent="Please enter at least 2 characters.";chatNameInput.focus();return}
-  if(name.length>24){chatIdentity.textContent="Name must be 24 characters or fewer.";return}
-  chatNameInput.value=name;
-  try{localStorage.setItem(chatNameKey,name);chatIdentity.textContent="Chatting as "+name+" · saved on this browser";}
-  catch(_){chatIdentity.textContent="Name set for this visit; browser storage is unavailable."}
- });
-
  $("backChannelsBottom").addEventListener("click",()=>$("backChannels").click());
  $("playerThemeBtn").addEventListener("click",()=>{document.body.classList.toggle("cz-player-light");$("playerThemeBtn").textContent=document.body.classList.contains("cz-player-light")?"☀":"☾"});
  $("rotateBtn").addEventListener("click",()=>{const elem=document.documentElement;if(!document.fullscreenElement){if(elem.requestFullscreen)elem.requestFullscreen().catch(()=>{});}else if(document.exitFullscreen)document.exitFullscreen();try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}catch(e){}});
