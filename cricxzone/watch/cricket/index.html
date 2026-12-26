@@ -2577,6 +2577,7 @@
                 }
                 ;
                 let A = null;
+                let playQueue = Promise.resolve();
                 const attempts = s => [[0, 0], [1, 0]]
                 ;
                 const fail = t => {
@@ -2590,72 +2591,87 @@
                 }
                 ;
 
-                const play = async (s, n) => {
+                const play = (s, n) => {
                     const t = ++tok
                       , at = attempts(s)
-                      , px = at[n][0]
-                      , sw = at[n][1];
-                    A = {
-                        s,
-                        n,
-                        t,
-                        f: 0
-                    };
+                      , px = at[n][0];
+                    A = {s, n, t, f: 0};
                     const url = px ? PROXY + (PROXY_ENCODE || /[&#]/.test(s.url) ? encodeURIComponent(s.url) : s.url) : s.url;
                     msg(px ? 'Connecting to backup…' : n ? 'Reconnecting…' : 'Loading Stream…');
 
                     hdr = s.h;
                     try {
-                        org = hdr ? new URL(url,location.href).origin : ''
+                        org = hdr ? new URL(url, location.href).origin : '';
                     } catch (e) {
-                        org = ''
+                        org = '';
                     }
 
-                    try {
-                        const p = await ensure();
-                        if (t !== tok)
-                            return;
-                        const rp = {
-                            maxAttempts: 2,
-                            baseDelay: 500,
-                            backoffFactor: 2,
-                            fuzzFactor: .5,
-                            timeout: 20000
-                        };
-                        p.configure({
-                            manifest: {
-                                defaultPresentationDelay: 4,
-                                dash: {
-                                    ignoreMinBufferTime: true
+                    const run = async () => {
+                        if (t !== tok) return;
+                        let loadTimer;
+                        try {
+                            const p = await ensure();
+                            if (t !== tok) return;
+
+                            // Serialize source changes so rapid channel taps cannot race player.load().
+                            try { $('v').pause(); } catch (e) {}
+                            await p.unload();
+                            if (t !== tok) return;
+                            p.resetConfiguration();
+
+                            const retry = {
+                                maxAttempts: 4,
+                                baseDelay: 400,
+                                backoffFactor: 1.6,
+                                fuzzFactor: .5,
+                                timeout: 12000
+                            };
+                            p.configure({
+                                manifest: {
+                                    defaultPresentationDelay: 4,
+                                    dash: { ignoreMinBufferTime: true },
+                                    retryParameters: retry
                                 },
-                                retryParameters: rp
-                            },
-                            streaming: {
-                                bufferingGoal: 10,
-                                rebufferingGoal: 2,
-                                bufferBehind: 20,
-                                retryParameters: rp
-                            },
-                            abr: {
-                                enabled: true
+                                streaming: {
+                                    bufferingGoal: 15,
+                                    rebufferingGoal: 2,
+                                    bufferBehind: 20,
+                                    retryParameters: retry
+                                },
+                                abr: { enabled: true }
+                            });
+
+                            const mime = /\\.mpd(?:[?#]|$)/i.test(s.url)
+                                ? 'application/dash+xml'
+                                : /\\.m3u8(?:[?#]|$)/i.test(s.url)
+                                    ? 'application/x-mpegURL' : null;
+
+                            await Promise.race([
+                                p.load(url, null, mime),
+                                new Promise((_, reject) => {
+                                    loadTimer = setTimeout(() => reject(new Error('Stream load timed out')), 30000);
+                                })
+                            ]);
+                            if (t !== tok) return;
+
+                            msg('');
+                            const video = $('v');
+                            try {
+                                await video.play();
+                            } catch (e) {
+                                if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') throw e;
                             }
-                        });
+                        } catch (e) {
+                            if (t !== tok || (e && e.code === 7000)) return;
+                            console.error('Playback error:', e);
+                            fail(t);
+                        } finally {
+                            clearTimeout(loadTimer);
+                        }
+                    };
 
-                        const mime = /\.mpd(?:[?#]|$)/i.test(s.url) ? 'application/dash+xml' : /\.m3u8(?:[?#]|$)/i.test(s.url) ? 'application/x-mpegURL' : null;
-
-                        await p.load(url, null, mime);
-                        if (t !== tok)
-                            return;
-                        msg('');
-                        const r = $('v').play();
-                        r && r.catch && r.catch( () => {}
-                        )
-                    } catch (e) {
-                        if (t !== tok || (e && e.code === 7000))
-                            return;
-                        console.error("Playback error:", e);
-                        fail(t);
-                    }
+                    playQueue = playQueue.catch(() => {}).then(run);
+                    return playQueue;
                 }
                 ;
 
