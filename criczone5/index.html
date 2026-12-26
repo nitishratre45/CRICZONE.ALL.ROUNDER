@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CRICZONE LIVE</title>
-<script src="/cricxzone/script/ads.js" defer></script>
+<script src="/cricxzone/script/ads.js?v=20261226-community1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Acme&family=Amaranth:wght@400;700&display=swap" rel="stylesheet">
@@ -332,6 +332,48 @@ body{
 </style>
 
 
+<style id="cz5-community-style">
+.cz-community{margin:17px 0 24px;padding:14px;border:1px solid rgba(243,198,107,.2);border-radius:17px;background:linear-gradient(145deg,rgba(19,29,43,.98),rgba(9,15,24,.98));box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.cz-community-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.cz-community-kicker{color:#e9bd70;font-size:8px;font-weight:950;letter-spacing:1.7px}
+.cz-community-heading h2{margin-top:4px;color:#f7f8fb;font-size:17px;font-weight:950;letter-spacing:-.4px}
+.cz-community-global,.cz-chat-global-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(62,220,157,.2);border-radius:20px;background:rgba(24,111,79,.13);color:#8de8bf;font-size:8px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.cz-community-global i,.cz-chat-global-pill i{width:6px;height:6px;border-radius:50%;background:#45e49b;box-shadow:0 0 8px #45e49b}
+.cz-community-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#080f19}
+.cz-community-tab{position:relative;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;background:transparent;color:#9aa9bb;font-size:10px;font-weight:900;letter-spacing:.45px;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.cz-community-tab.is-active{border-color:rgba(243,198,107,.3);background:linear-gradient(135deg,rgba(243,198,107,.19),rgba(198,139,52,.08));color:#ffe0a0;box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.cz-chat-live-dot{width:6px;height:6px;border-radius:50%;background:#ff6477;box-shadow:0 0 8px #ff6477}
+.cz-community-panel{padding-top:12px}
+.cz-community-panel[hidden]{display:none!important}
+.cz-community-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cz-community-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;height:38px;padding:0 11px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#0a121d;color:#d6b36e;font-size:19px}
+.cz-community-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f4f7fb;font:500 11px Inter,sans-serif}
+.cz-community-search input::placeholder{color:#728094}
+.cz-community-tools>span{color:#9ba9b8;font-size:9px;font-weight:850;white-space:nowrap}
+.cz-community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cz-community-grid .cz-channel{min-height:72px;padding:10px;border-radius:12px;gap:9px}
+.cz-community-grid .cz-channel-logo{width:39px;height:39px;flex-basis:39px;border-radius:10px;font-size:13px}
+.cz-community-grid .cz-channel-info strong{font-size:10px}
+.cz-community-grid .cz-channel-info small{margin-top:4px;font-size:8px}
+.cz-community-grid .cz-play-icon{width:25px;height:25px;flex-basis:25px;font-size:9px}
+.cz-community-empty{grid-column:1/-1;padding:24px 12px;border:1px dashed rgba(255,255,255,.13);border-radius:11px;color:#91a0b1;text-align:center;font-size:11px}
+.cz-chat-intro{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1px 0 13px}
+.cz-chat-intro strong{display:block;color:#f4f7fb;font-size:12px;font-weight:900}
+.cz-chat-intro span:not(.cz-chat-global-pill){display:block;margin-top:4px;color:#8f9eae;font-size:9px}
+.cz-chat-name-form{margin:0 0 11px;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(6,13,22,.62)}
+.cz-chat-name-form>label{display:block;margin-bottom:7px;color:#d4b16d;font-size:8px;font-weight:900;letter-spacing:1px}
+.cz-chat-name-row{display:flex;gap:7px}
+.cz-chat-name-row input{width:100%;min-width:0;height:37px;padding:0 10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;outline:0;background:#101a27;color:#f5f7fa;font:600 11px Inter,sans-serif}
+.cz-chat-name-row input:focus{border-color:rgba(243,198,107,.65);box-shadow:0 0 0 3px rgba(243,198,107,.09)}
+.cz-chat-name-row button{min-width:66px;padding:0 12px;border:1px solid rgba(243,198,107,.35);border-radius:8px;background:linear-gradient(135deg,#f3c66b,#c88a35);color:#17130d;font-size:9px;font-weight:950;cursor:pointer}
+.cz-chat-name-form small{display:block;margin-top:7px;color:#8292a4;font-size:8px}
+.cz-chat-frame{width:100%;height:min(66vh,600px);min-height:390px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:#0b111a}
+.cz-chat-frame iframe{display:block;width:100%;height:100%;min-height:390px;border:0;background:#0b111a}
+.cz-chat-note{margin-top:8px;color:#718196;font-size:8px;text-align:center}
+@media(max-width:520px){.cz-community{margin:14px 0 20px;padding:11px;border-radius:14px}.cz-community-heading h2{font-size:15px}.cz-community-tab{min-height:40px;font-size:9px}.cz-community-grid{gap:7px}.cz-community-grid .cz-channel{min-height:67px;padding:8px;gap:7px}.cz-community-grid .cz-channel-logo{width:34px;height:34px;flex-basis:34px}.cz-community-grid .cz-channel-info strong{font-size:9px}.cz-community-grid .cz-play-icon{width:22px;height:22px;flex-basis:22px}.cz-chat-frame{height:64vh;min-height:370px}.cz-chat-frame iframe{min-height:370px}}
+@media(prefers-reduced-motion:reduce){.cz-community *{transition:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -393,8 +435,31 @@ body{
       <span class="cz-protection-note">● PLAYER READY</span>
     </div>
 
-    <div class="cz-live-channels-row"><span>● LIVE CHANNELS</span><button type="button" id="backChannelsBottom">ALL CHANNELS ↗</button></div>
     <div class="cz-playing-label" id="playingTitle">CRICZONE LIVE</div>
+    <section class="cz-community" id="cz5CommunitySection" aria-label="CRICZONE community">
+      <div class="cz-community-heading">
+        <div><span class="cz-community-kicker">CRICZONE COMMUNITY</span><h2>Stay Connected</h2></div>
+        <span class="cz-community-global"><i></i> GLOBAL</span>
+      </div>
+      <div class="cz-community-tabs" role="tablist" aria-label="Community sections">
+        <button type="button" class="cz-community-tab is-active" id="cz5ChannelsTab" role="tab" aria-selected="true" aria-controls="cz5ChannelsPanel">▦ <span>ALL CHANNELS</span></button>
+        <button type="button" class="cz-community-tab" id="cz5ChatTab" role="tab" aria-selected="false" aria-controls="cz5ChatPanel">◉ <span>LIVE CHAT</span><b class="cz-chat-live-dot"></b></button>
+      </div>
+      <div class="cz-community-panel" id="cz5ChannelsPanel" role="tabpanel" aria-labelledby="cz5ChannelsTab">
+        <div class="cz-community-tools"><label class="cz-community-search">⌕ <input id="cz5CommunitySearch" type="search" placeholder="Search live channels..." autocomplete="off"></label><span id="cz5CommunityCount">Loading…</span></div>
+        <div class="cz-community-grid" id="cz5CommunityGrid" aria-live="polite"><div class="cz-community-empty">Loading channels…</div></div>
+      </div>
+      <div class="cz-community-panel" id="cz5ChatPanel" role="tabpanel" aria-labelledby="cz5ChatTab" hidden>
+        <div class="cz-chat-intro"><div><strong>Matchday Live Chat</strong><span>Talk cricket with the CRICZONE community.</span></div><span class="cz-chat-global-pill"><i></i> GLOBAL CHAT</span></div>
+        <form class="cz-chat-name-form" id="cz5ChatNameForm">
+          <label for="cz5ChatName">YOUR DISPLAY NAME</label>
+          <div class="cz-chat-name-row"><input id="cz5ChatName" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Enter your name" required><button type="submit">SAVE</button></div>
+          <small id="cz5ChatNameStatus" aria-live="polite">Your name is saved on this browser.</small>
+        </form>
+        <div class="cz-chat-frame"><iframe id="cz5ChatFrame" title="CRICZONE global live chat" loading="lazy" data-src="https://live-chat-bacyand-7hyc.onrender.com/" allow="autoplay; encrypted-media" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe></div>
+        <p class="cz-chat-note">One shared chat room for CRICZONE5 visitors.</p>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -453,6 +518,28 @@ function renderChannels(list){
   card.append(logo,info,play);card.addEventListener("click",()=>openChannel(item));grid.appendChild(card);
  });
 }
+
+function renderCommunityChannels(list){
+ const target=$("cz5CommunityGrid");
+ if(!target)return;
+ target.replaceChildren();
+ $("cz5CommunityCount").textContent=list.length+" CHANNELS";
+ if(!list.length){const empty=document.createElement("div");empty.className="cz-community-empty";empty.textContent="No channels found.";target.appendChild(empty);return}
+ list.forEach(item=>{
+  const card=document.createElement("button");card.type="button";card.className="cz-channel";
+  const logo=document.createElement("span");logo.className="cz-channel-logo";
+  const imageUrl=safeHttpUrl(channelLogo(item));
+  if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt="";img.loading="lazy";img.onerror=()=>{logo.textContent=channelName(item).slice(0,2).toUpperCase()};logo.appendChild(img)}
+  else logo.textContent=channelName(item).slice(0,2).toUpperCase();
+  const info=document.createElement("span");info.className="cz-channel-info";
+  const name=document.createElement("strong");name.textContent=channelName(item);
+  const meta=document.createElement("small");meta.textContent=String(item.category||item.group||"LIVE CHANNEL").toUpperCase();
+  info.append(name,meta);
+  const play=document.createElement("span");play.className="cz-play-icon";play.textContent="▶";
+  card.append(logo,info,play);card.addEventListener("click",()=>openChannel(item));target.appendChild(card);
+ });
+}
+
 async function loadAllChannels(){
  try{
   const res=await fetch(ID_JSON_URL,{cache:"no-store"});
@@ -468,6 +555,7 @@ async function loadAllChannels(){
    allChannels.push({id:"bb2",name:"BB2",category:"LIVE CHANNEL",iframeSrc:"https://jtvx.lovable.app/?id=144"});
   }
   renderChannels(allChannels);
+  renderCommunityChannels(allChannels);
   const selected=new URLSearchParams(location.search).get("id");
   if(selected){const match=allChannels.find(item=>String(item.id).toLowerCase()===selected.toLowerCase());if(match)openChannelInitial(match)}
  }catch(e){
@@ -481,12 +569,39 @@ function openChannelInitial(item){
 }
 document.addEventListener("DOMContentLoaded",()=>{
  $("channelSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();renderChannels(allChannels.filter(item=>[channelName(item),item.id,item.category,item.group].join(" ").toLowerCase().includes(q)))});
+ $("cz5CommunitySearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();renderCommunityChannels(allChannels.filter(item=>[channelName(item),item.id,item.category,item.group].join(" ").toLowerCase().includes(q)))});
+ function activateCommunityTab(which){
+  const channels=which==="channels";
+  $("cz5ChannelsTab").classList.toggle("is-active",channels);
+  $("cz5ChatTab").classList.toggle("is-active",!channels);
+  $("cz5ChannelsTab").setAttribute("aria-selected",String(channels));
+  $("cz5ChatTab").setAttribute("aria-selected",String(!channels));
+  $("cz5ChannelsPanel").hidden=!channels;
+  $("cz5ChatPanel").hidden=channels;
+  if(!channels){
+   const frame=$("cz5ChatFrame");
+   if(frame&&!frame.src)frame.src=frame.dataset.src;
+  }
+ }
+ $("cz5ChannelsTab").addEventListener("click",()=>activateCommunityTab("channels"));
+ $("cz5ChatTab").addEventListener("click",()=>activateCommunityTab("chat"));
+ const chatNameKey="cz5_live_chat_name_v1";
+ const chatNameInput=$("cz5ChatName"),chatNameForm=$("cz5ChatNameForm"),chatNameStatus=$("cz5ChatNameStatus");
+ try{const saved=localStorage.getItem(chatNameKey)||"";if(saved){chatNameInput.value=saved;chatNameStatus.textContent="Saved on this browser: "+saved;}}
+ catch(_){chatNameStatus.textContent="Browser storage is unavailable; name will last for this visit."}
+ chatNameForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=chatNameInput.value.trim().replace(/\s+/g," ");
+  if(name.length<2||name.length>24){chatNameStatus.textContent="Enter a name between 2 and 24 characters.";return}
+  chatNameInput.value=name;
+  try{localStorage.setItem(chatNameKey,name);chatNameStatus.textContent="Saved on this browser: "+name;}
+  catch(_){chatNameStatus.textContent="Name set for this visit; browser storage is unavailable."}
+ });
  $("backChannels").addEventListener("click",()=>{const frame=container.querySelector("iframe");if(frame)frame.src="about:blank";container.replaceChildren();home.hidden=false;playerView.hidden=true;history.pushState({home:true},"",location.pathname)});
  $("popupJoinBtn").addEventListener("click",()=>{const w=window.open(POPUP_TG_LINK,"_blank","noopener");if(!w)location.href=POPUP_TG_LINK;closePopup()});
  $("popupSkipBtn").addEventListener("click",closePopup);
  $("shareBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);showToast("Link copied successfully!")}catch(e){showToast("Unable to copy link")}});
  $("playerShareBtn").addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:$("playingTitle").textContent,url:location.href})}else{await navigator.clipboard.writeText(location.href);showToast("Link copied successfully!")}}catch(e){if(e.name!=="AbortError")showToast("Unable to share link")}});
- $("backChannelsBottom").addEventListener("click",()=>$("backChannels").click());
  $("playerThemeBtn").addEventListener("click",()=>{document.body.classList.toggle("cz-player-light");$("playerThemeBtn").textContent=document.body.classList.contains("cz-player-light")?"☀":"☾"});
  $("rotateBtn").addEventListener("click",()=>{const elem=document.documentElement;if(!document.fullscreenElement){if(elem.requestFullscreen)elem.requestFullscreen().catch(()=>{});}else if(document.exitFullscreen)document.exitFullscreen();try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}catch(e){}});
  $("exitFullscreenBtn").addEventListener("click",()=>{if(document.exitFullscreen)document.exitFullscreen()});
