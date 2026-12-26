@@ -329,7 +329,21 @@ body{
 .cz-playing-label{color:#91a1b1;font-size:11px;padding:0 2px}
 @media(min-width:760px){.cz-player-content{padding:18px 18px 34px}.cz-player-view .iframe-container{max-height:62vh}.cz-sponsor-banner img{max-height:180px;object-fit:contain}}
 @media(max-width:520px){.cz-player-content{padding:8px 10px 22px}.cz-player-view .iframe-container{min-height:185px;border-radius:10px}.cz-ad-heading{font-size:11px}.cz-sponsor-banner img{max-height:none}}
-</style>
+.cz-chat-status{display:flex;align-items:center;gap:7px;margin:0 0 8px;padding:0 2px;color:#9aa9bb;font-size:9px}
+.cz-chat-status>i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#e3a94c;box-shadow:0 0 7px rgba(227,169,76,.5)}
+.cz-chat-status.is-online>i{background:#45e49b;box-shadow:0 0 8px #45e49b}
+.cz-chat-frame{display:flex;flex-direction:column;gap:8px;width:100%;height:340px;min-height:250px;max-height:55vh;overflow-y:auto;padding:11px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:#080f19;overscroll-behavior:contain}
+.cz-chat-frame .cz-chat-empty{margin:auto;color:#8292a4;text-align:center;font-size:10px}
+.cz-chat-message{max-width:94%;padding:8px 10px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:#121e2b;overflow-wrap:anywhere}
+.cz-chat-message-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.cz-chat-message-head strong{color:#f3c66b;font-size:9px;font-weight:900}
+.cz-chat-message-head time{color:#718196;font-size:8px}
+.cz-chat-message p{margin:0;color:#e8edf4;font-size:11px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.cz-chat-compose{display:flex;gap:7px;margin-top:9px}
+.cz-chat-compose input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid rgba(255,255,255,.13);border-radius:10px;outline:0;background:#111d2a;color:#f5f7fa;font:500 11px Inter,sans-serif}
+.cz-chat-compose input:focus{border-color:rgba(243,198,107,.65);box-shadow:0 0 0 3px rgba(243,198,107,.08)}
+.cz-chat-compose button{width:44px;height:42px;border:0;border-radius:10px;background:linear-gradient(135deg,#f3c66b,#c88a35);color:#15110a;font-size:18px;font-weight:950;cursor:pointer}
+@media(max-width:520px){.cz-chat-frame{height:360px;min-height:260px;max-height:52vh;padding:9px}.cz-chat-compose input{height:44px}.cz-chat-compose button{height:44px}}</style>
 
 
 <style id="cz5-community-style">
@@ -456,7 +470,12 @@ body{
           <div class="cz-chat-name-row"><input id="cz5ChatName" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Enter your name" required><button type="submit">SAVE</button></div>
           <small id="cz5ChatNameStatus" aria-live="polite">Your name is saved on this browser.</small>
         </form>
-        <div class="cz-chat-frame"><iframe id="cz5ChatFrame" title="CRICZONE global live chat" loading="lazy" data-src="https://live-chat-bacyand-7hyc.onrender.com/" allow="autoplay; encrypted-media; clipboard-read; clipboard-write" sandbox="allow-same-origin allow-scripts allow-forms allow-popups" tabindex="0" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="cz-chat-status" id="cz5ChatConnectionStatus" aria-live="polite"><i></i><span>Connecting to CRICZONE chat…</span></div>
+        <div class="cz-chat-frame" id="cz5ChatMessages" role="log" aria-live="polite" aria-relevant="additions"><div class="cz-chat-empty">Open Live Chat to connect and see the latest messages.</div></div>
+        <form class="cz-chat-compose" id="cz5ChatMessageForm">
+          <input id="cz5ChatMessageInput" type="text" maxlength="300" autocomplete="off" placeholder="Write a message…" aria-label="Write a chat message" required>
+          <button id="cz5ChatSend" type="submit" aria-label="Send message">➤</button>
+        </form>
         <p class="cz-chat-note">One shared chat room for CRICZONE5 visitors.</p>
       </div>
     </section>
@@ -578,10 +597,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("cz5ChatTab").setAttribute("aria-selected",String(!channels));
   $("cz5ChannelsPanel").hidden=!channels;
   $("cz5ChatPanel").hidden=channels;
-  if(!channels){
-   const frame=$("cz5ChatFrame");
-   if(frame&&!frame.hasAttribute("src"))frame.src=frame.dataset.src;
-  }
+  if(!channels)startLiveChat();
  }
  $("cz5ChannelsTab").addEventListener("click",()=>activateCommunityTab("channels"));
  $("cz5ChatTab").addEventListener("click",()=>activateCommunityTab("chat"));
@@ -589,13 +605,53 @@ document.addEventListener("DOMContentLoaded",()=>{
  const chatNameInput=$("cz5ChatName"),chatNameForm=$("cz5ChatNameForm"),chatNameStatus=$("cz5ChatNameStatus");
  try{const saved=localStorage.getItem(chatNameKey)||"";if(saved){chatNameInput.value=saved;chatNameStatus.textContent="Saved on this browser: "+saved;}}
  catch(_){chatNameStatus.textContent="Browser storage is unavailable; name will last for this visit."}
+ const CHAT_SOCKET_URL="wss://criczone-live-chat-api.nitish-2.workers.dev/ws";
+ let chatSocket=null,chatReconnectTimer=0,chatStarted=false,chatLastIds=new Set();
+ const chatMessages=$("cz5ChatMessages"),chatInput=$("cz5ChatMessageInput"),chatConnection=$("cz5ChatConnectionStatus");
+ function setChatStatus(message,online=false){chatConnection.classList.toggle("is-online",online);chatConnection.querySelector("span").textContent=message}
+ function addChatMessage(item){
+  if(!item||chatLastIds.has(item.id))return;
+  chatLastIds.add(item.id);
+  const empty=chatMessages.querySelector(".cz-chat-empty");if(empty)empty.remove();
+  const row=document.createElement("article");row.className="cz-chat-message";
+  const head=document.createElement("div");head.className="cz-chat-message-head";
+  const user=document.createElement("strong");user.textContent=String(item.username||"Guest");
+  const time=document.createElement("time");const date=new Date(item.created_at||Date.now());
+  time.textContent=Number.isNaN(date.getTime())?"":date.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  head.append(user,time);const body=document.createElement("p");body.textContent=String(item.message||"");
+  row.append(head,body);chatMessages.append(row);
+  while(chatMessages.children.length>10)chatMessages.firstElementChild.remove();
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+ }
+ function sendChatJoin(){const name=(chatNameInput.value||"").trim().replace(/\s+/g," ");if(chatSocket&&chatSocket.readyState===WebSocket.OPEN&&name.length>=2)chatSocket.send(JSON.stringify({type:"join",username:name}))}
+ function scheduleChatReconnect(){if(!chatStarted||chatReconnectTimer)return;chatReconnectTimer=setTimeout(()=>{chatReconnectTimer=0;connectLiveChat()},3000)}
+ function connectLiveChat(){
+  if(chatSocket&&(chatSocket.readyState===WebSocket.OPEN||chatSocket.readyState===WebSocket.CONNECTING))return;
+  setChatStatus("Connecting to CRICZONE chat…");
+  try{chatSocket=new WebSocket(CHAT_SOCKET_URL)}catch(_){setChatStatus("Unable to connect. Retrying…");scheduleChatReconnect();return}
+  chatSocket.addEventListener("open",()=>{setChatStatus("Connected to global chat",true);sendChatJoin()});
+  chatSocket.addEventListener("message",event=>{
+   let data;try{data=JSON.parse(event.data)}catch(_){return}
+   if(data.type==="history"){chatMessages.replaceChildren();chatLastIds.clear();(Array.isArray(data.messages)?data.messages:[]).forEach(addChatMessage);if(!data.messages||!data.messages.length){const empty=document.createElement("div");empty.className="cz-chat-empty";empty.textContent="No messages yet. Start the conversation!";chatMessages.append(empty)}}
+   else if(data.type==="message")addChatMessage(data.message);
+   else if(data.type==="joined")setChatStatus("Connected as "+data.username,true);
+   else if(data.type==="error")setChatStatus(data.error||"Chat error",false);
+  });
+  chatSocket.addEventListener("close",()=>{setChatStatus("Disconnected. Reconnecting…");scheduleChatReconnect()});
+  chatSocket.addEventListener("error",()=>setChatStatus("Connection issue. Retrying…"));
+ }
+ function startLiveChat(){chatStarted=true;if(!chatNameInput.value.trim()){chatNameInput.focus();setChatStatus("Save your display name to join chat");return}connectLiveChat()}
  chatNameForm.addEventListener("submit",e=>{
-  e.preventDefault();
-  const name=chatNameInput.value.trim().replace(/\s+/g," ");
+  e.preventDefault();const name=chatNameInput.value.trim().replace(/\s+/g," ");
   if(name.length<2||name.length>24){chatNameStatus.textContent="Enter a name between 2 and 24 characters.";return}
   chatNameInput.value=name;
-  try{localStorage.setItem(chatNameKey,name);chatNameStatus.textContent="Saved on this browser: "+name;}
-  catch(_){chatNameStatus.textContent="Name set for this visit; browser storage is unavailable."}
+  try{localStorage.setItem(chatNameKey,name);chatNameStatus.textContent="Saved on this browser: "+name}catch(_){chatNameStatus.textContent="Name set for this visit; browser storage is unavailable."}
+  if(chatStarted){if(chatSocket)chatSocket.close();connectLiveChat()}
+ });
+ $("cz5ChatMessageForm").addEventListener("submit",e=>{
+  e.preventDefault();const message=chatInput.value.trim();if(!message)return;
+  if(!chatSocket||chatSocket.readyState!==WebSocket.OPEN){setChatStatus("Not connected yet. Please wait…");connectLiveChat();return}
+  chatSocket.send(JSON.stringify({type:"message",message}));chatInput.value="";chatInput.focus();
  });
  $("backChannels").addEventListener("click",()=>{const frame=container.querySelector("iframe");if(frame)frame.src="about:blank";container.replaceChildren();home.hidden=false;playerView.hidden=true;history.pushState({home:true},"",location.pathname)});
  $("popupJoinBtn").addEventListener("click",()=>{const w=window.open(POPUP_TG_LINK,"_blank","noopener");if(!w)location.href=POPUP_TG_LINK;closePopup()});
