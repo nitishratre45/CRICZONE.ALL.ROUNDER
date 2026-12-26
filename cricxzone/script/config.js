@@ -1,7 +1,7 @@
 var CRICZONE_CONF = {
   siteName: "CRICZONE",
 
-  build: "33",
+  build: "34",
   heroSlideDuration: 4000,
   maxHeroMatches: 8,
   heroButton: { bg: "#ffffff", text: "#0c0e12" },
@@ -17,7 +17,7 @@ var CRICZONE_CONF = {
     cricket:             "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json",
     willow:              "https://sonujson-v7.pages.dev/Data/willow.json",
     willowLive:          "https://sonujson-v7.pages.dev/Data/willow.json",
-    willowSnapshot:      "https://sonujson-v5.pages.dev/Data/willow.json",
+    willowSnapshot:      "",
     fancode:             "https://sportlink-fancode10.pages.dev/fan.json",
     fanCode:             "https://sportlink-fancode10.pages.dev/fan.json",
     fancodeSnapshot:     "",
@@ -26,8 +26,8 @@ var CRICZONE_CONF = {
     worldSportsSnapshot: "https://sonujson-v6.pages.dev/Data/events/allinone.json",
     otherSports:         "https://matchdekho.in/api/world-sports.json",
     otherSportsSnapshot: "https://sonujson-v6.pages.dev/Data/events/allinone.json",
-    sonyLiv:             "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/main/sonyliv.json",
-    sony:                "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json"
+    sonyLiv:             "https://cdn.jsdelivr.net/gh/kajju027/SonyLiv-Events-Json@main/sonyliv.json",
+    sony:                "https://cdn.jsdelivr.net/gh/kajju027/SonyLiv-Events-Json@main/sonyliv.json"
   },
 
   sections: {
