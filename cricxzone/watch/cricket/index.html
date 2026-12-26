@@ -2073,7 +2073,8 @@
                 'use strict';
                 /* ---- settings ---- */
                 const SPORT = 'cricket'
-                  , API = 'https://sonujson-v7.pages.dev/Data/events/cricket.json'
+                  , API = 'https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json'
+                  , API_FALLBACK = 'https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.json'
                   , PROXY = 'https://stream-through-spark.lovable.app/api/proxy?u='
                   , PROXY_ENCODE = false
                   
@@ -2223,34 +2224,47 @@
                 ;
 
                 const streamsOf = m => {
-                    const r = m.raw
-                      , e = r.event || {}
+                    const r = m.raw || {}
+                      , e = r.eventInfo || r.event || {}
                       , out = [];
-                    [r.streams, r.dashStreams, r.sources, r.links, e.streams].forEach(g => Array.isArray(g) && g.forEach(x => {
-                        const s = parseS(x, out.length);
-                        if (s)
-                            out.push(s)
+                    [r.streams, r.dashStreams, r.sources, r.links, e.streams, r.playback, r.channels].forEach(g => {
+                        if (Array.isArray(g)) g.forEach(x => {
+                            const s = parseS(x, out.length);
+                            if (s) out.push(s);
+                        });
+                    });
+                    if (!out.length && (r.url || r.link || r.m3u8 || r.mpd || r.stream)) {
+                        const s = parseS(r, 0);
+                        if (s) out.push(s);
                     }
-                    ));
-                    return out
+                    return out;
                 }
                 ;
                 const norm = i => {
-                    const e = i.event || {};
+                    const e = i.eventInfo || i.event || {};
+                    const teamA = e.teamA || i.teamA || i.homeTeam || i.team1 || 'Team A';
+                    const teamB = e.teamB || i.teamB || i.awayTeam || i.team2 || 'Team B';
+                    const title = i.title || i.event_name || i.eventName || i.match_name || (teamA + ' vs ' + teamB);
+                    const rawId = i.id || i.matchId || i.match_id || i.eventId || i.event_id || i.slug || '';
+                    const startValue = e.startTimeIST || e.startTime || i.startTimeIST || i.startTime || i.start_time || i.date || '';
+                    const endValue = e.endTimeIST || e.endTime || i.endTimeIST || i.endTime || '';
+                    const startDate = parse(startValue, '+05:30') || parse(e.startTimeUTC || i.startTimeUTC || i.start_time_utc, 'Z');
+                    const endDate = parse(endValue, '+05:30') || parse(e.endTimeUTC || i.endTimeUTC, 'Z');
+                    const generatedId = [String(teamA), String(teamB), startDate ? startDate.toISOString() : ''].join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
                     return {
                         raw: i,
-                        id: String(i.id || i.matchId || i.match_id || ''),
-                        title: i.title || '',
-                        name: i.title || 'Live Match',
-                        lg: e.type || e.league || '',
-                        ll: safe(e.logo),
-                        cat: e.category || 'Cricket',
-                        a: e.teamA || 'Team A',
-                        b: e.teamB || 'Team B',
-                        fa: safe(e.teamAFlag || e.teamALogo || e.teamAImage),
-                        fb: safe(e.teamBFlag || e.teamBLogo || e.teamBImage),
-                        st: parse(e.startTimeIST || i.startTime || i.start_time, '+05:30') || parse(e.startTimeUTC, 'Z'),
-                        en: parse(e.endTimeIST, '+05:30') || parse(e.endTimeUTC, 'Z'),
+                        id: String(rawId || generatedId),
+                        title: title,
+                        name: title || 'Live Match',
+                        lg: e.type || e.league || i.tournament || i.Category || i.category || '',
+                        ll: safe(e.logo || i.leagueLogo || i.tournamentLogo),
+                        cat: e.category || i.Category || i.category || 'Cricket',
+                        a: typeof teamA === 'object' ? (teamA.name || teamA.shortName || 'Team A') : teamA,
+                        b: typeof teamB === 'object' ? (teamB.name || teamB.shortName || 'Team B') : teamB,
+                        fa: safe(e.teamAFlag || e.teamALogo || e.teamAImage || (typeof teamA === 'object' ? teamA.logo || teamA.flag : '') || i.teamALogo || ''),
+                        fb: safe(e.teamBFlag || e.teamBLogo || e.teamBImage || (typeof teamB === 'object' ? teamB.logo || teamB.flag : '') || i.teamBLogo || ''),
+                        st: startDate,
+                        en: endDate,
                         js: String(i.status || e.status || '').toLowerCase()
                     }
                 }
@@ -2283,23 +2297,47 @@
                     EV = a.filter(x => x && typeof x === 'object').map(norm).filter(m => m.id)
                 }
                 ;
-                const fetchEv = async () => {
-                    try {
-                        const r = await fetch(API, {
-                            cache: 'no-store'
-                        });
-                        if (!r.ok)
-                            throw 0;
-                        const d = await r.json()
-                          , a = Array.isArray(d) ? d : d.events || d.matches || (d.data && d.data.events) || [];
-                        setEv(a);
-                        try {
-                            localStorage.setItem('mc:' + SPORT, JSON.stringify(a))
-                        } catch (e) {}
-                        return true
-                    } catch (e) {
-                        return false
+                const extractCricketRows = d => {
+                    if (Array.isArray(d)) return d;
+                    if (!d || typeof d !== 'object') return [];
+                    const candidates = [d.matches, d.events, d.data, d.results, d.items];
+                    for (const value of candidates) {
+                        if (Array.isArray(value)) return value;
+                        if (value && typeof value === 'object') {
+                            if (Array.isArray(value.matches)) return value.matches;
+                            if (Array.isArray(value.events)) return value.events;
+                        }
                     }
+                    return [];
+                };
+                const isCricketRow = item => {
+                    const e = item && (item.eventInfo || item.event || {});
+                    const category = String((item && (item.Category || item.category || item.sport)) || e.category || e.type || '').toLowerCase();
+                    return !category || /cricket/.test(category);
+                };
+                const fetchEv = async () => {
+                    for (const endpoint of [API, API_FALLBACK]) {
+                        try {
+                            const controller = typeof AbortController === 'function' ? new AbortController() : null;
+                            const timer = controller ? setTimeout(() => controller.abort(), 14000) : null;
+                            const response = await fetch(endpoint, {
+                                cache: 'no-store',
+                                headers: { Accept: 'application/json' },
+                                signal: controller ? controller.signal : undefined
+                            });
+                            if (timer) clearTimeout(timer);
+                            if (!response.ok) throw new Error('HTTP ' + response.status);
+                            const data = await response.json();
+                            const rows = extractCricketRows(data).filter(isCricketRow);
+                            if (!rows.length) throw new Error('No cricket events in feed');
+                            setEv(rows);
+                            try { localStorage.setItem('mc:' + SPORT, JSON.stringify(rows)); } catch (e) {}
+                            return true;
+                        } catch (error) {
+                            console.warn('[Cricket] Feed failed:', endpoint, error && error.message || error);
+                        }
+                    }
+                    return false;
                 }
                 ;
 
