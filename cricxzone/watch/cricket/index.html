@@ -2073,8 +2073,8 @@
                 'use strict';
                 /* ---- settings ---- */
                 const SPORT = 'cricket'
-                  , API = 'https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json'
-                  , API_FALLBACK = 'https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.json'
+                  , API = 'https://allrounderlive.live/api/cricket.json'
+                  , API_FALLBACK = ''
                   , PROXY = 'https://stream-through-spark.lovable.app/api/proxy?u='
                   , PROXY_ENCODE = false
                   
@@ -2207,6 +2207,9 @@
                         }
                     }
 
+                    // Protected DRM streams are not decrypted here; use authorized clear streams only.
+                    if (kid && key) return null;
+
                     const h = Object.assign({}, s.headers && typeof s.headers === 'object' ? s.headers : {});
                     if (s.referer || s.referrer)
                         h.Referer = s.referer || s.referrer;
@@ -2312,7 +2315,7 @@
                 };
                 const isCricketRow = item => {
                     const e = item && (item.eventInfo || item.event || {});
-                    const category = String((item && (item.Category || item.category || item.sport)) || e.category || e.type || '').toLowerCase();
+                    const category = String((item && (item.cat || item.Category || item.category || item.sport)) || e.category || e.type || '').toLowerCase();
                     return !category || /cricket/.test(category);
                 };
                 const fetchEv = async () => {
@@ -2629,20 +2632,7 @@
                             fuzzFactor: .5,
                             timeout: 20000
                         };
-                        const kid = sw ? s.key : s.kid
-                          , key = sw ? s.kid : s.key;
-
-                        let drmConfig = {
-                            servers: {}
-                        };
-                        if (kid && key) {
-                            drmConfig.clearKeys = {
-                                [kid]: key
-                            };
-                        }
-
                         p.configure({
-                            drm: drmConfig,
                             manifest: {
                                 defaultPresentationDelay: 4,
                                 ignoreTextStreamFailures: true,
