@@ -739,6 +739,42 @@ body{
 #cz5ChatPanel .cz-chat-note{margin-top:10px!important;font-size:10px!important;text-align:left!important}
 @media(max-width:520px){#cz5ChatPanel:not([hidden]){padding:12px!important;border-radius:15px!important}#cz5ChatPanel #cz5ChatMessages{height:clamp(260px,44svh,390px)!important;padding:10px!important}#cz5ChatPanel .cz-chat-message{max-width:94%!important;padding:10px 12px!important}#cz5ChatPanel .cz-chat-compose input{height:45px!important}#cz5ChatPanel .cz-chat-compose button{width:46px!important;height:45px!important}}
 </style>
+<style id="cz5-chat-readability-fix">
+/* Clear typography and balanced message cards; chat-only visual adjustment. */
+#cz5ChatPanel .cz-chat-status{
+ display:flex!important;align-items:center!important;gap:9px!important;
+ min-height:38px!important;padding:0 13px!important;margin:0 0 11px!important;
+ border:1px solid #d8e8f5!important;border-radius:11px!important;
+ background:#edf6fc!important;color:#31536e!important;
+ font-size:11px!important;font-weight:700!important;letter-spacing:.1px!important;
+ line-height:1.4!important;opacity:1!important;text-shadow:none!important;
+}
+#cz5ChatPanel .cz-chat-status span{color:#31536e!important;opacity:1!important;visibility:visible!important}
+#cz5ChatPanel .cz-chat-status i{width:8px!important;height:8px!important;flex:0 0 8px!important;border-radius:50%!important;background:#e6a83b!important;box-shadow:0 0 0 3px #fcebc9!important}
+#cz5ChatPanel .cz-chat-status.connected i,
+#cz5ChatPanel .cz-chat-status.online i{background:#19a765!important;box-shadow:0 0 0 3px #d4f5e3!important}
+#cz5ChatPanel #cz5ChatMessages{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:9px!important;padding:13px!important;
+ background:linear-gradient(145deg,#f7fafd,#eef3f8)!important;
+ border:1px solid #e1e8f0!important;border-radius:14px!important;
+}
+#cz5ChatPanel .cz-chat-message{
+ display:block!important;align-self:stretch!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:11px 14px!important;margin:0!important;
+ border:1px solid #e2e9f1!important;border-radius:12px!important;
+ background:#fff!important;box-shadow:0 2px 7px rgba(24,45,68,.055)!important;
+}
+#cz5ChatPanel .cz-chat-message-head{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 5px!important;line-height:1.35!important}
+#cz5ChatPanel .cz-chat-message-head strong{color:#1769aa!important;font-size:11px!important;font-weight:800!important}
+#cz5ChatPanel .cz-chat-message-head time{color:#8795a5!important;font-size:10px!important;font-weight:500!important}
+#cz5ChatPanel .cz-chat-message p{margin:0!important;color:#263548!important;font-size:13px!important;font-weight:500!important;line-height:1.55!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+#cz5ChatPanel .cz-chat-empty{align-self:center!important;margin:auto!important;color:#7d8da0!important;font-size:12px!important;line-height:1.6!important;text-align:center!important}
+#cz5ChatPanel .cz-chat-compose{margin-top:10px!important;padding:0!important}
+#cz5ChatPanel .cz-chat-compose input{color:#172b40!important;font-size:13px!important;font-weight:500!important}
+#cz5ChatPanel .cz-chat-compose input::placeholder{color:#8796a7!important;opacity:1!important}
+</style>
 </head>
 <body>
 
@@ -836,7 +872,7 @@ body{
           <input id="cz5ChatMessageInput" type="text" maxlength="300" autocomplete="off" placeholder="Write a message…" aria-label="Write a chat message" required>
           <button id="cz5ChatSend" type="submit" aria-label="Send message">➤</button>
         </form>
-        <p class="cz-chat-note">One shared chat room for CRICZONE5 visitors.</p>
+        
       </div>
     </section>
   </div>
