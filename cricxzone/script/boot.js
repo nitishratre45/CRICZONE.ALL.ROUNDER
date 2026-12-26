@@ -3,6 +3,7 @@
 
   var ASSET_VERSION = "20261218-1";
   var FILE_MODE = location.protocol === "file:";
+  var SCRIPT_BASE = FILE_MODE ? "script/" : "/cricxzone/script/";
 
   var FILES = [
     "app.js",
