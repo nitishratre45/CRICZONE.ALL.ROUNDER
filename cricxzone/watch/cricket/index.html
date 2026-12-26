@@ -2207,8 +2207,7 @@
                         }
                     }
 
-                    // Protected DRM streams are not decrypted here; use authorized clear streams only.
-                    if (kid && key) return null;
+                    const locked = !!(kid && key);
 
                     const h = Object.assign({}, s.headers && typeof s.headers === 'object' ? s.headers : {});
                     if (s.referer || s.referrer)
@@ -2217,10 +2216,9 @@
                     return {
                         id: String(s.id || i + 1),
                         title: s.title || s.name || '',
-                        type: isMpd ? (kid ? 'DASH · DRM' : 'DASH') : 'HLS',
+                        type: isMpd ? (locked ? 'DASH · DRM' : 'DASH') : 'HLS',
                         url: u,
-                        kid: kid,
-                        key: key,
+                        locked: locked,
                         h: Object.keys(h).length ? h : null
                     }
                 }
@@ -2579,15 +2577,7 @@
                 }
                 ;
                 let A = null;
-                const attempts = s => {
-                    const a = [[0, 0]];
-                    if (s.kid)
-                        a.push([0, 1]);
-                    a.push([1, 0]);
-                    if (s.kid)
-                        a.push([1, 1]);
-                    return a
-                }
+                const attempts = s => [[0, 0], [1, 0]]
                 ;
                 const fail = t => {
                     if (!A || A.t !== t || A.f)
@@ -2673,6 +2663,12 @@
                     const s = S[i];
                     if (!s)
                         return;
+                    if (s.locked) {
+                        CI = i;
+                        [...$('srcs').children].forEach((b, k) => b.classList.toggle('on', k === i));
+                        msg('This channel is DRM-protected. Playback requires an authorised stream or provider licence.');
+                        return;
+                    }
                     CI = i;
                     [...$('srcs').children].forEach( (b, k) => {
                         b.classList.toggle('on', k === i);
@@ -2690,7 +2686,7 @@
                 }
                 ;
                 const build = () => {
-                    $('srcs').innerHTML = S.map( (s, i) => `<button class="ch" type="button" data-i="${i}"><span class="bg">${esc(abbr(s))}</span><span>${esc(pretty(s.title || 'Channel ' + s.id))}<small>${esc(s.type)}</small></span></button>`).join('');
+                    $('srcs').innerHTML = S.map((s, i) => `<button class="ch${s.locked ? ' locked' : ''}" type="button" data-i="${i}" aria-label="${esc(pretty(s.title || 'Channel ' + s.id))}${s.locked ? ' (DRM protected)' : ''}"><span class="bg">${esc(abbr(s))}</span><span>${esc(pretty(s.title || 'Channel ' + s.id))}<small>${esc(s.locked ? 'DASH · DRM · Licence required' : s.type)}</small></span></button>`).join('');
                     $('cn2').textContent = S.length + ' channel' + (S.length === 1 ? '' : 's');
                     if (!S.length)
                         msg(status(CUR) === 'upcoming' ? 'Stream will be available shortly before the match starts.' : 'No stream sources are listed for this match.')
@@ -2718,10 +2714,9 @@
                     // Auto-play: with only ?id= (no server/src chosen) the FIRST stream starts automatically.
                     const w = (Q.get('src') || '').trim();
                     let i = w ? S.findIndex(s => s.id === w) : -1;
-                    if (i < 0)
-                        i = 0;
-                    if (S.length)
-                        pick(i, false);
+                    if (i < 0 || (S[i] && S[i].locked)) i = S.findIndex(s => !s.locked);
+                    if (i >= 0) pick(i, false);
+                    else if (S.length) msg('All listed channels are DRM-protected. Playback requires an authorised provider stream.');
                 }
                 ;
 
