@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VERSION = "20261226-4";
+  var ASSET_VERSION = "20261226-5";
   var FILE_MODE = location.protocol === "file:";
   var SCRIPT_BASE = FILE_MODE ? "script/" : "/cricxzone/script/";
 
@@ -26,7 +26,8 @@
     heroFeedUrl: "",
     apis: {
       football:            "https://sonujson-v5.pages.dev/Data/events/football.json",
-      cricket:             "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json",
+      cricket:             "https://allrounderlive.live/api/cricket.json",
+      cricketFallback:     "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json",
       willow:              "https://sonujson-v7.pages.dev/Data/willow.json",
       willowLive:          "https://sonujson-v7.pages.dev/Data/willow.json",
       willowSnapshot:      "",
