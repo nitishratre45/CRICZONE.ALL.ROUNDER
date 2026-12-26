@@ -1862,7 +1862,33 @@
 
         </style>
   <link rel="stylesheet" href="/cricxzone/css/cz-navbar.css?v=1.5">
-</head>
+<style id="cz-watch-live-chat">
+.cz-watch-community-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(340px,1.15fr);gap:16px;align-items:start;margin:18px 0 22px}
+#p1.cz-watch-channels,#czWatchChat{min-width:0;padding:17px;border:1px solid #e5eaf0;border-radius:16px;background:#fff;color:#182230;box-shadow:0 8px 26px rgba(15,23,42,.07)}
+#p1 .lh h2{color:#182230}#p1 .lh em{color:#64748b}#p1 .chs{display:flex;flex-direction:column;gap:9px}
+#p1 .ch{width:100%;min-height:62px;border:1px solid #e5eaf0;border-radius:12px;background:#f8fafc;color:#1e293b;text-align:left}
+#p1 .ch.on{border-color:#d6a344;background:#fff9eb;box-shadow:0 0 0 2px rgba(214,163,68,.12)}#p1 .ch small{color:#64748b}
+#czWatchChat .czwc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#czWatchChat .czwc-title{font-size:17px;font-weight:850;color:#172033}#czWatchChat .czwc-sub{display:block;margin-top:4px;color:#64748b;font-size:11px}
+#czWatchChat .czwc-pill{padding:6px 9px;border-radius:20px;background:#e9f9f0;color:#16834b;font-size:9px;font-weight:900;white-space:nowrap}
+#czWatchChat .czwc-status{display:flex;align-items:center;gap:7px;margin-bottom:10px;color:#64748b;font-size:11px}
+#czWatchChat .czwc-status i{width:7px;height:7px;border-radius:50%;background:#f59e0b}#czWatchChat .czwc-status.online i{background:#16a34a;box-shadow:0 0 0 3px #dcfce7}
+#czWatchChat .czwc-messages{height:320px;min-height:220px;max-height:420px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:11px;border:1px solid #e8edf2;border-radius:12px;background:#f7f9fc;display:flex;flex-direction:column;gap:9px}
+#czWatchChat .czwc-empty{margin:auto;color:#94a3b8;font-size:12px;text-align:center}
+#czWatchChat .czwc-message{max-width:92%;padding:9px 11px;border:1px solid #e5eaf0;border-radius:12px;background:#fff;box-shadow:0 2px 5px #0f172a08}
+#czWatchChat .czwc-message-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}#czWatchChat .czwc-message-head strong{color:#2563a6;font-size:11px}#czWatchChat .czwc-message-head time{color:#94a3b8;font-size:9px}
+#czWatchChat .czwc-message p{color:#263244;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#czWatchChat .czwc-compose{display:flex;gap:8px;margin-top:10px}#czWatchChat .czwc-compose input{min-width:0;flex:1;height:42px;padding:0 12px;border:1px solid #dce3eb;border-radius:10px;background:#fff;color:#172033;font:13px Inter,Arial,sans-serif;outline:none}
+#czWatchChat .czwc-compose input:focus{border-color:#75a9df;box-shadow:0 0 0 3px #dbeafe}#czWatchChat .czwc-compose button{width:44px;border:0;border-radius:10px;background:#1769aa;color:#fff;font-size:18px;cursor:pointer}
+#czWatchChat .czwc-note{margin-top:8px;color:#94a3b8;font-size:10px}
+#czWatchChat .czwc-name-modal[hidden]{display:none}#czWatchChat .czwc-name-modal{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:14px;border-radius:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(5px)}
+#czWatchChat .czwc-name-box{width:min(100%,330px);padding:20px;border:1px solid #e2e8f0;border-radius:15px;background:#fff;box-shadow:0 14px 40px #0f172a20}
+#czWatchChat .czwc-name-box h3{margin-bottom:7px;color:#172033;font-size:16px}#czWatchChat .czwc-name-box p{margin-bottom:13px;color:#64748b;font-size:11px;line-height:1.5}
+#czWatchChat .czwc-name-box input{width:100%;height:40px;padding:0 10px;border:1px solid #dce3eb;border-radius:9px;color:#172033}
+#czWatchChat .czwc-name-box button{width:100%;height:39px;margin-top:9px;border:0;border-radius:9px;background:#1769aa;color:#fff;font-weight:800}
+#czWatchChat .czwc-name-box small{display:block;margin-top:8px;color:#64748b;font-size:10px}
+@media(max-width:760px){.cz-watch-community-layout{grid-template-columns:1fr;gap:12px}#czWatchChat .czwc-messages{height:300px;max-height:360px}}
+</style>\n</head>
     <body data-counter-mount="app-header">
 <header id="app-header">
             <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
@@ -2008,17 +2034,13 @@
                     </div>
                 </div>
                 <div class="mi" id="panel"></div>
-                <div id="p1">
-                    <div class="lh">
-                        <h2>Live Channels</h2>
-                        <span>
-                            <i class="dot"></i>
-                            <em id="cn2" style="font-style:normal">0 channels</em>
-                        </span>
-                    </div>
-                    <div class="chs" id="srcs"></div>
-                </div>
-                <a class="back" id="bk" href="./">← All matches</a>
+                <div class="cz-watch-community-layout">
+<div id="p1" class="cz-watch-channels"><div class="lh"><h2>Live Channels</h2><span><i class="dot"></i><em id="cn2" style="font-style:normal">0 channels</em></span></div><div class="chs" id="srcs"></div></div>
+<section id="czWatchChat" aria-label="CRICZONE Live Chat"><div class="czwc-head"><div><div class="czwc-title">Matchday Live Chat</div><span class="czwc-sub">Chat with the CRICZONE community</span></div><span class="czwc-pill">● GLOBAL CHAT</span></div>
+<div class="czwc-status" id="czwcStatus"><i></i><span>Connecting to chat…</span></div>
+<div class="czwc-name-modal" id="czwcNameModal" hidden><div class="czwc-name-box"><h3>Welcome to Live Chat</h3><p>Enter your display name to join the conversation.</p><form id="czwcNameForm"><input id="czwcName" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Your display name" required><button type="submit">JOIN CHAT</button><small id="czwcNameHint">Your name is saved for 30 days on this browser.</small></form></div></div>
+<div class="czwc-messages" id="czwcMessages" role="log" aria-live="polite"><div class="czwc-empty">Loading latest messages…</div></div>
+<form class="czwc-compose" id="czwcCompose"><input id="czwcInput" maxlength="300" placeholder="Write a message…" autocomplete="off" required aria-label="Write a message"><button type="submit" aria-label="Send message">➤</button></form><p class="czwc-note">One shared CRICZONE chat room · Latest 10 messages</p></section></div>\n                <a class="back" id="bk" href="./">← All matches</a>
             </section>
         </main>
         <footer>
@@ -3014,5 +3036,15 @@
 
 
 
-</body>
+<script id="cz-watch-live-chat-script">
+(()=>{'use strict';const $=id=>document.getElementById(id),url='wss://criczone-live-chat-api.nitish-2.workers.dev/ws',messages=$('czwcMessages'),input=$('czwcInput'),status=$('czwcStatus'),modal=$('czwcNameModal'),nameInput=$('czwcName'),nameForm=$('czwcNameForm'),hint=$('czwcNameHint'),nameKey='cz5_live_chat_name_v1',expiryKey='cz_live_chat_name_expiry_v1',ttl=2592000000;let username='',socket=null,retry=0,started=false,ids=new Set(),expiry=0;
+function stat(t,on=false){status.classList.toggle('online',on);status.querySelector('span').textContent=t}
+function add(m){if(!m||ids.has(m.id))return;ids.add(m.id);const empty=messages.querySelector('.czwc-empty');if(empty)empty.remove();const row=document.createElement('article');row.className='czwc-message';const h=document.createElement('div');h.className='czwc-message-head';const u=document.createElement('strong');u.textContent=m.username||'Guest';const time=document.createElement('time');const d=new Date(m.created_at||Date.now());time.textContent=isNaN(d.getTime())?'':d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});h.append(u,time);const p=document.createElement('p');p.textContent=m.message||'';row.append(h,p);messages.append(row);while(messages.children.length>10)messages.firstElementChild.remove();requestAnimationFrame(()=>messages.scrollTo({top:messages.scrollHeight,behavior:'smooth'}))}
+function join(){if(socket&&socket.readyState===WebSocket.OPEN&&username)socket.send(JSON.stringify({type:'join',username}))}
+function reconnect(){if(!started||retry)return;retry=setTimeout(()=>{retry=0;connect()},3000)}
+function connect(){if(socket&&(socket.readyState===WebSocket.OPEN||socket.readyState===WebSocket.CONNECTING))return;stat('Connecting to chat…');try{socket=new WebSocket(url)}catch(e){stat('Connection failed. Retrying…');reconnect();return}socket.addEventListener('open',()=>{stat('Connected to global chat',true);join()});socket.addEventListener('message',e=>{let x;try{x=JSON.parse(e.data)}catch(_){return}if(x.type==='history'){messages.replaceChildren();ids.clear();(x.messages||[]).forEach(add);if(!x.messages||!x.messages.length){const n=document.createElement('div');n.className='czwc-empty';n.textContent='No messages yet. Start the conversation!';messages.append(n)}}else if(x.type==='message')add(x.message);else if(x.type==='joined')stat('Connected as '+x.username,true);else if(x.type==='error')stat(x.error||'Chat error')});socket.addEventListener('close',()=>{stat('Disconnected. Reconnecting…');reconnect()});socket.addEventListener('error',()=>stat('Connection issue. Retrying…'))}
+function start(){started=true;try{username=(localStorage.getItem(nameKey)||'').trim();expiry=Number(localStorage.getItem(expiryKey)||0);if(username&&!expiry){expiry=Date.now()+ttl;localStorage.setItem(expiryKey,String(expiry))}if(username&&expiry>Date.now()){nameInput.value=username;modal.hidden=true;connect();return}if(username){localStorage.removeItem(nameKey);localStorage.removeItem(expiryKey);username='';hint.textContent='Your saved name expired. Please enter it again.'}}catch(e){hint.textContent='Browser storage unavailable; name lasts for this visit.'}modal.hidden=false;stat('Enter your display name to join chat')}
+nameForm.addEventListener('submit',e=>{e.preventDefault();const n=nameInput.value.trim().replace(/\s+/g,' ');if(n.length<2||n.length>24){hint.textContent='Enter 2 to 24 characters.';return}username=n;try{localStorage.setItem(nameKey,n);localStorage.setItem(expiryKey,String(Date.now()+ttl));hint.textContent='Name saved for 30 days.'}catch(e){hint.textContent='Name set for this visit.'}modal.hidden=true;connect()});
+$('czwcCompose').addEventListener('submit',e=>{e.preventDefault();const m=input.value.trim();if(!m)return;if(!socket||socket.readyState!==WebSocket.OPEN){stat('Not connected yet. Please wait…');connect();return}socket.send(JSON.stringify({type:'message',message:m}));input.value='';input.focus({preventScroll:true})});start()})();
+</script>\n</body>
 </html>
