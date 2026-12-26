@@ -531,6 +531,41 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 #czLiveChatPanel .czlc-name-box button{width:100%;height:40px;margin-top:9px;border:0;border-radius:9px;background:#1682c2;color:#fff;font-weight:900}
 @media(max-width:600px){#czLiveChatPanel.cz-live-chat-panel{padding:12px!important;margin-top:15px!important;border-radius:13px!important}#czLiveChatPanel .czlc-messages{height:300px;min-height:210px}#czLiveChatPanel .czlc-head strong{font-size:15px}}
 </style>
+<style id="cz-player-community-tabs">
+.cz-player-community{width:min(100%,920px);margin:18px auto 24px;padding:15px 12px 18px;box-sizing:border-box;border:1px solid rgba(117,160,194,.17);border-radius:15px;background:linear-gradient(145deg,#101d2b,#0b1520);color:#f4f8fc}
+.czpc-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 13px}
+.czpc-heading span{color:#d4ad65;font-size:8px;font-weight:900;letter-spacing:2px}.czpc-heading h2{margin:3px 0 0;color:#f5f8fc;font-size:20px;font-weight:900;letter-spacing:-.5px}
+.czpc-heading>b{padding:6px 10px;border:1px solid rgba(70,222,163,.2);border-radius:22px;background:rgba(23,133,92,.12);color:#8be8bb;font-size:9px}
+.czpc-tabs{display:flex;gap:7px;margin:0 0 11px;padding:5px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#080f18}
+.czpc-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;min-height:44px;padding:9px;border:1px solid transparent;border-radius:9px;background:transparent;color:#93a4b6;font-size:10px;font-weight:900;letter-spacing:.7px;cursor:pointer}
+.czpc-tabs button.is-active{border-color:rgba(214,163,68,.5);background:linear-gradient(135deg,#f8e9c8,#d6b777);color:#1a2634;box-shadow:0 3px 12px rgba(214,163,68,.12)}
+.czpc-tabs button i{width:7px;height:7px;border-radius:50%;background:#f05a78;box-shadow:0 0 8px #f05a78}
+.czpc-panel[hidden]{display:none!important}
+.czpc-channel-card{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border:1px solid rgba(117,160,194,.22);border-radius:12px;background:linear-gradient(110deg,#13283a,#102031)}
+.czpc-channel-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(86,215,230,.35);border-radius:50%;background:#0c1b29;color:#69dce9}
+.czpc-channel-card>div{flex:1;min-width:0}.czpc-channel-card small{display:block;margin-bottom:4px;color:#64d5e5;font-size:8px;font-weight:900;letter-spacing:1.4px}.czpc-channel-card strong{display:block;overflow:hidden;color:#f2f7fb;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.czpc-channel-card>b{padding:5px 8px;border:1px solid rgba(255,83,105,.25);border-radius:20px;background:rgba(255,83,105,.1);color:#ff9cab;font-size:8px;letter-spacing:1px}
+#czPlayerChatPanel #czLiveChatPanel{position:relative!important;inset:auto!important;z-index:1!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:15px!important;border:1px solid #e5eaf1!important;border-radius:15px!important;background:linear-gradient(180deg,#fff,#fbfcfe)!important;color:#172033!important;box-shadow:0 8px 25px rgba(0,0,0,.14)!important}
+#czPlayerChatPanel .czlc-head{display:flex;align-items:center;gap:10px;padding:0 0 11px;border-bottom:1px solid #edf1f5}
+#czPlayerChatPanel .czlc-head>div{flex:1;min-width:0}#czPlayerChatPanel .czlc-head strong{display:block;color:#172033;font-size:16px;font-weight:900}#czPlayerChatPanel .czlc-head small{display:block;margin-top:4px;color:#64748b;font-size:10px}
+#czPlayerChatPanel .czlc-pill{padding:6px 9px;border-radius:20px;background:#eaf8f0;color:#16834b;font-size:8px;font-weight:900}
+#czPlayerChatPanel .czlc-status{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid #c8deef;border-radius:10px;background:#eaf4fb;color:#234b69;font-size:11px;font-weight:800}
+#czPlayerChatPanel .czlc-status span{color:#234b69!important;opacity:1!important}
+#czPlayerChatPanel .czlc-status i{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#15975a;box-shadow:0 0 0 3px #d0f1df}
+#czPlayerChatPanel .czlc-messages{display:flex;flex-direction:column;gap:9px;height:clamp(260px,42vh,410px);min-height:210px;max-height:410px;overflow-y:auto;overscroll-behavior:contain;padding:12px;border:1px solid #dce6ef;border-radius:12px;background:linear-gradient(180deg,#f6f9fc,#edf3f8);scrollbar-width:thin;scrollbar-color:#a9b8c8 transparent}
+#czPlayerChatPanel .czlc-message{display:block;width:100%;max-width:100%;margin:0;padding:11px 13px;border:1px solid #dce6ee;border-radius:11px;background:#fff;color:#25364a;box-shadow:0 3px 10px rgba(20,45,70,.06);overflow-wrap:anywhere}
+#czPlayerChatPanel .czlc-message-head{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+#czPlayerChatPanel .czlc-message-head strong{color:#1769aa;font-size:11px;font-weight:900}#czPlayerChatPanel .czlc-message-head time{color:#738397;font-size:10px}
+#czPlayerChatPanel .czlc-message p{margin:0;color:#263548;font-size:13px;line-height:1.6;white-space:pre-wrap}
+#czPlayerChatPanel .czlc-compose{display:flex;gap:8px;margin-top:10px}#czPlayerChatPanel .czlc-compose input{flex:1;min-width:0;height:45px;padding:0 13px;border:1px solid #dce3eb;border-radius:10px;background:#fff;color:#172033;font-size:12px}#czPlayerChatPanel .czlc-compose input::placeholder{color:#77899d;opacity:1}
+#czPlayerChatPanel .czlc-compose button{width:47px;height:45px;border:0;border-radius:10px;background:linear-gradient(135deg,#2384c8,#155b98);color:#fff;font-size:17px}
+#czPlayerChatPanel .czlc-name-modal{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:14px;border-radius:15px;background:rgba(255,255,255,.94);backdrop-filter:blur(5px)}
+#czPlayerChatPanel .czlc-name-box{width:min(100%,320px);padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;box-shadow:0 14px 40px #0f172a20}
+#czPlayerChatPanel .czlc-name-box strong{display:block;color:#172033;font-size:15px}#czPlayerChatPanel .czlc-name-box p,#czPlayerChatPanel .czlc-name-box small{color:#64748b}
+#czPlayerChatPanel .czlc-name-box input{width:100%;height:39px;padding:0 10px;border:1px solid #dce3eb;border-radius:9px;background:#fff;color:#172033}
+#czPlayerChatPanel .czlc-name-box button{width:100%;height:38px;margin-top:8px;border:0;border-radius:9px;background:#1769aa;color:#fff;font-weight:800}
+@media(max-width:600px){.cz-player-community{margin-top:14px;padding:12px 9px 14px}.czpc-heading h2{font-size:18px}#czPlayerChatPanel #czLiveChatPanel{padding:11px!important}#czPlayerChatPanel .czlc-messages{height:300px;min-height:200px}}
+</style>
 </head>
 <body>
 
@@ -583,12 +618,24 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
   <div class="cz5-player-below">
     <div class="cz5-player-tools"><span>● LIVE STREAM</span><button type="button" id="cz5-share-player">↗ SHARE</button></div>
     <div class="cz5-now-playing" aria-live="polite"><span class="cz5-now-dot"></span><span class="cz5-now-copy"><small>NOW PLAYING</small><strong id="cz5-current-channel">Loading channel…</strong></span><span class="cz5-now-live">LIVE</span></div>
+<section class="cz-player-community" id="czPlayerCommunity" aria-label="CRICZONE community">
+<div class="czpc-heading"><div><span>CRICZONE COMMUNITY</span><h2>Stay Connected</h2></div><b>● GLOBAL</b></div>
+<div class="czpc-tabs" role="tablist" aria-label="Community sections">
+<button type="button" id="czPlayerChannelsTab" class="is-active" role="tab" aria-selected="true" aria-controls="czPlayerChannelsPanel">▦ <span>CHANNEL INFO</span></button>
+<button type="button" id="czPlayerChatTab" role="tab" aria-selected="false" aria-controls="czPlayerChatPanel">◉ <span>LIVE CHAT</span><i></i></button>
+</div>
+<div id="czPlayerChannelsPanel" class="czpc-panel" role="tabpanel" aria-labelledby="czPlayerChannelsTab">
+<div class="czpc-channel-card"><span class="czpc-channel-icon">▶</span><div><small>NOW PLAYING</small><strong id="czPlayerCurrentChannel">Loading channel…</strong></div><b>LIVE</b></div>
+</div>
+<div id="czPlayerChatPanel" class="czpc-panel" role="tabpanel" aria-labelledby="czPlayerChatTab" hidden>
 <section id="czLiveChatPanel" class="cz-live-chat-panel" aria-label="CRICZONE Live Chat">
-<div class="czlc-head"><div><strong>Matchday Live Chat</strong><small>Chat with the CRICZONE community</small></div><span class="czlc-pill">● GLOBAL CHAT</span><button type="button" id="czLiveChatClose" aria-label="Close chat">×</button></div>
+<div class="czlc-head"><div><strong>Matchday Live Chat</strong><small>Talk cricket with the CRICZONE community.</small></div><span class="czlc-pill">● GLOBAL CHAT</span></div>
 <div class="czlc-status" id="czLiveChatStatus"><i></i><span>Not connected</span></div>
 <div class="czlc-name-modal" id="czLiveChatNameModal" hidden><form class="czlc-name-box" id="czLiveChatNameForm"><strong>Welcome to Live Chat</strong><p>Enter your display name to join the conversation.</p><input id="czLiveChatName" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Your display name" required><button type="submit">JOIN CHAT</button><small id="czLiveChatNameHint">Your name is saved for 30 days on this browser.</small></form></div>
 <div class="czlc-messages" id="czLiveChatMessages" role="log" aria-live="polite"><div class="czlc-empty">Open chat to load latest messages…</div></div>
 <form class="czlc-compose" id="czLiveChatCompose"><input id="czLiveChatInput" maxlength="300" placeholder="Write a message…" autocomplete="off" aria-label="Write a message" required><button type="submit" aria-label="Send message">➤</button></form>
+</section>
+</div>
 </section>
   </div>
 
@@ -607,9 +654,11 @@ function add(m){if(!m||ids.has(m.id))return;ids.add(m.id);const empty=messages.q
 function reconnect(){if(!started||retry)return;retry=setTimeout(()=>{retry=0;connect()},3000)}
 function connect(){if(socket&&(socket.readyState===WebSocket.OPEN||socket.readyState===WebSocket.CONNECTING))return;stat('Connecting to global chat…');try{socket=new WebSocket(url)}catch(e){stat('Connection failed. Retrying…');reconnect();return}socket.addEventListener('open',()=>{stat('Connected to global chat',true);if(username)socket.send(JSON.stringify({type:'join',username}))});socket.addEventListener('message',e=>{let x;try{x=JSON.parse(e.data)}catch(_){return}if(x.type==='history'){messages.replaceChildren();ids.clear();(x.messages||[]).forEach(add);if(!x.messages||!x.messages.length){const n=document.createElement('div');n.className='czlc-empty';n.textContent='No messages yet. Start the conversation!';messages.append(n)}}else if(x.type==='message')add(x.message);else if(x.type==='joined')stat('Connected as '+x.username,true);else if(x.type==='error')stat(x.error||'Chat error')});socket.addEventListener('close',()=>{stat('Disconnected. Reconnecting…');reconnect()});socket.addEventListener('error',()=>stat('Connection issue. Retrying…'))}
 function start(){started=true;try{username=(localStorage.getItem(nameKey)||'').trim();const exp=Number(localStorage.getItem(expiryKey)||0);if(username&&exp>Date.now()){connect();return}if(username){localStorage.removeItem(nameKey);localStorage.removeItem(expiryKey);username='';hint.textContent='Your saved name expired. Please enter it again.'}}catch(e){hint.textContent='Browser storage unavailable; name lasts for this visit.'}modal.hidden=false;stat('Enter your display name to join chat')}
-function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');if(!started)start();else if(!socket||socket.readyState===WebSocket.CLOSED)connect();requestAnimationFrame(()=>{panel.scrollIntoView({behavior:'smooth',block:'start'});messages.scrollTo({top:messages.scrollHeight,behavior:'smooth'})})}
-function shut(){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}
-toggle.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
+function open(){if(!started)start();else if(!socket||socket.readyState===WebSocket.CLOSED)connect();requestAnimationFrame(()=>messages.scrollTo({top:messages.scrollHeight,behavior:'smooth'}))}
+function activateTab(chat,updateUrl=true){const channelsTab=$('czPlayerChannelsTab'),chatTab=$('czPlayerChatTab'),channelsPanel=$('czPlayerChannelsPanel'),chatPanel=$('czPlayerChatPanel');channelsTab.classList.toggle('is-active',!chat);chatTab.classList.toggle('is-active',chat);channelsTab.setAttribute('aria-selected',String(!chat));chatTab.setAttribute('aria-selected',String(chat));channelsPanel.hidden=chat;chatPanel.hidden=!chat;if(chat)open();if(updateUrl){const params=new URLSearchParams(location.search);if(chat)params.set('tab','chat');else params.delete('tab');history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():''))}}
+$('czPlayerChannelsTab').addEventListener('click',()=>activateTab(false));$('czPlayerChatTab').addEventListener('click',()=>activateTab(true));
+const channelTitle=$('cz5-current-channel'),channelInfo=$('czPlayerCurrentChannel');if(channelTitle&&channelInfo){const sync=()=>channelInfo.textContent=channelTitle.textContent;sync();new MutationObserver(sync).observe(channelTitle,{childList:true,characterData:true,subtree:true})}
+const paramsOnLoad=new URLSearchParams(location.search);activateTab(paramsOnLoad.get('tab')==='chat',false);if(paramsOnLoad.get('tab')==='chat')open();
 nameForm.addEventListener('submit',e=>{e.preventDefault();const n=nameInput.value.trim().replace(/\s+/g,' ');if(n.length<2||n.length>24){hint.textContent='Enter 2 to 24 characters.';return}username=n;try{localStorage.setItem(nameKey,n);localStorage.setItem(expiryKey,String(Date.now()+ttl))}catch(e){}modal.hidden=true;connect()});
 $('czLiveChatCompose').addEventListener('submit',e=>{e.preventDefault();const m=input.value.trim();if(!m)return;if(!socket||socket.readyState!==WebSocket.OPEN){stat('Not connected yet. Please wait…');connect();return}socket.send(JSON.stringify({type:'message',message:m}));input.value='';input.focus({preventScroll:true})});
 panel.hidden=false;toggle.setAttribute('aria-expanded','true');start();
