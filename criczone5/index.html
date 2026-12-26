@@ -897,7 +897,7 @@ async function loadAllChannels(){
   renderChannels(allChannels);
   updateCurrentChannelInfo(null);
   const selected=new URLSearchParams(location.search).get("id");
-  if(selected){const match=allChannels.find(item=>String(item.id).toLowerCase()===selected.toLowerCase());if(match)openChannelInitial(match)}
+  if(selected){const match=allChannels.find(item=>String(item.id).toLowerCase()===selected.toLowerCase());if(match){openChannelInitial(match);if(new URLSearchParams(location.search).get("tab")==="chat"&&typeof window.__cz5RestoreChat==="function")window.__cz5RestoreChat()}}
  }catch(e){
   grid.innerHTML="";const error=document.createElement("div");error.className="cz-empty";error.textContent="Unable to load channels. Please refresh and try again.";grid.appendChild(error);$("channelCount").textContent="CHANNELS UNAVAILABLE";console.error("CRICZONE channel list:",e);
  }
@@ -920,8 +920,10 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("cz5ChatPanel").hidden=channels;
   document.documentElement.classList.remove("cz-chat-open");
   document.body.classList.remove("cz-chat-open");
-  if(!channels)startLiveChat();
+  if(!channels){startLiveChat();const params=new URLSearchParams(location.search);params.set("tab","chat");history.replaceState({...history.state,channel:params.get("id")||null,chat:true},"",location.pathname+"?"+params.toString())}
+  else{const params=new URLSearchParams(location.search);params.delete("tab");const query=params.toString();history.replaceState({...history.state,chat:false},"",location.pathname+(query?"?"+query:""))}
  }
+ window.__cz5RestoreChat=()=>activateCommunityTab("chat");
  $("cz5ChannelsTab").addEventListener("click",()=>activateCommunityTab("channels"));
  $("cz5ChatTab").addEventListener("click",()=>activateCommunityTab("chat"));
  const chatNameKey="cz5_live_chat_name_v1";
