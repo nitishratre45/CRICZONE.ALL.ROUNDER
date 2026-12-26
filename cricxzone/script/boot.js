@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VERSION = "20261226-7";
+  var ASSET_VERSION = "20261226-8";
   var FILE_MODE = location.protocol === "file:";
   var SCRIPT_BASE = FILE_MODE ? "script/" : "/cricxzone/script/";
 
