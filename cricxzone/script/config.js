@@ -1,7 +1,7 @@
 var CRICZONE_CONF = {
   siteName: "CRICZONE",
 
-  build: "35",
+  build: "36",
   heroSlideDuration: 4000,
   maxHeroMatches: 8,
   heroButton: { bg: "#ffffff", text: "#0c0e12" },
