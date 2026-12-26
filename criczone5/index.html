@@ -987,7 +987,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   time.textContent=Number.isNaN(date.getTime())?"":date.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
   head.append(user,time);const body=document.createElement("p");body.textContent=String(item.message||"");
   row.append(head,body);chatMessages.append(row);
-  while(chatMessages.children.length>10)chatMessages.firstElementChild.remove();
+  while(chatMessages.children.length>20)chatMessages.firstElementChild.remove();
   requestAnimationFrame(()=>chatMessages.scrollTo({top:chatMessages.scrollHeight,behavior:"smooth"}));
  }
  function sendChatJoin(){const name=(chatNameInput.value||"").trim().replace(/\s+/g," ");if(chatSocket&&chatSocket.readyState===WebSocket.OPEN&&name.length>=2)chatSocket.send(JSON.stringify({type:"join",username:name}))}
