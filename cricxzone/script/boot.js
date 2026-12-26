@@ -26,7 +26,7 @@
     heroFeedUrl: "",
     apis: {
       football:            "https://sonujson-v5.pages.dev/Data/events/football.json",
-      cricket:             "https://sonujson-v5.pages.dev/Data/events/cricket.json",
+      cricket:             "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/main/Sports_data.json",
       willow:              "https://sonujson-v5.pages.dev/Data/willow.json",
       willowLive:          "https://sonujson-v5.pages.dev/Data/willow.json",
       willowSnapshot:      "",
