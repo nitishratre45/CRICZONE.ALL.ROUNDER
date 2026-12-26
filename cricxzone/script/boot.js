@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VERSION = "20261226-2";
+  var ASSET_VERSION = "20261226-3";
   var FILE_MODE = location.protocol === "file:";
   var SCRIPT_BASE = FILE_MODE ? "script/" : "/cricxzone/script/";
 
@@ -36,7 +36,7 @@
       fanCodeSnapshot:     "",
       worldSports:         "https://matchdekho.in/api/world-sports.json",
       worldSportsSnapshot: "",
-      sonyLiv:             "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json",
+      sonyLiv:             "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/main/sonyliv.json",
       sony:                "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json"
     },
     sections: {
