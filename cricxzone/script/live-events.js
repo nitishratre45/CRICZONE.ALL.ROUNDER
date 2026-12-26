@@ -219,6 +219,39 @@
     }
   }
 
+  function fetchJsonWithTimeout(url) {
+    return new Promise(function (resolve, reject) {
+      var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+      var options = { cache: 'no-store', headers: { Accept: 'application/json' } };
+      var settled = false;
+      var timeoutId = null;
+
+      if (controller) options.signal = controller.signal;
+
+      function finish(error, payload) {
+        if (settled) return;
+        settled = true;
+        if (timeoutId !== null) window.clearTimeout(timeoutId);
+        if (error) reject(error);
+        else resolve(payload);
+      }
+
+      timeoutId = window.setTimeout(function () {
+        if (controller) controller.abort();
+        finish(new Error('Request timed out: ' + url));
+      }, requestTimeout);
+
+      fetch(url, options).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
+        return response.json();
+      }).then(function (payload) {
+        finish(null, payload);
+      }).catch(function (error) {
+        finish(error);
+      });
+    });
+  }
+
   function teamMarkup(name, imageUrl) {
     var safeName = escapeHtml(name);
     var image = imageUrl ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + safeName + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-team-logo>' : '';
