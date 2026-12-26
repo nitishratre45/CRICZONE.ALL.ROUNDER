@@ -2742,8 +2742,12 @@
                         b.classList.remove('bad')
                     }
                     );
-                    if (push && CUR.id)
-                        history.replaceState(null, '', '?id=' + encodeURIComponent(CUR.id) + '&src=' + encodeURIComponent(s.id));
+                    if (push && CUR.id) {
+                        const params = new URLSearchParams(location.search);
+                        params.set('id', CUR.id);
+                        params.set('src', s.id);
+                        history.replaceState(history.state, '', location.pathname + '?' + params.toString());
+                    }
                     play(s, 0)
                 }
                 ;
@@ -3064,7 +3068,7 @@ nameForm.addEventListener('submit',e=>{e.preventDefault();const n=nameInput.valu
 $('czwcCompose').addEventListener('submit',e=>{e.preventDefault();const m=input.value.trim();if(!m)return;if(!socket||socket.readyState!==WebSocket.OPEN){stat('Not connected yet. Please wait…');connect();return}socket.send(JSON.stringify({type:'message',message:m}));input.value='';input.focus({preventScroll:true})});start()})();
 </script>
 <script id="cz-watch-tabs-script">
-(()=>{'use strict';const c=document.getElementById('czWatchChannelsTab'),t=document.getElementById('czWatchChatTab'),cp=document.getElementById('czWatchChannelsPanel'),tp=document.getElementById('czWatchChatPanel');if(!c||!t||!cp||!tp)return;function activate(chat){c.classList.toggle('is-active',!chat);t.classList.toggle('is-active',chat);c.setAttribute('aria-selected',String(!chat));t.setAttribute('aria-selected',String(chat));cp.hidden=chat;tp.hidden=!chat;if(chat){const m=document.getElementById('czwcMessages');if(m)requestAnimationFrame(()=>m.scrollTo({top:m.scrollHeight,behavior:'smooth'}))}}c.addEventListener('click',()=>activate(false));t.addEventListener('click',()=>activate(true));const count=document.getElementById('cn2'),badge=document.getElementById('czWatchChannelCount');if(count&&badge){const update=()=>badge.textContent=(count.textContent.match(/\d+/)||['0'])[0];new MutationObserver(update).observe(count,{childList:true,characterData:true,subtree:true});update()}})();
+(()=>{'use strict';const c=document.getElementById('czWatchChannelsTab'),t=document.getElementById('czWatchChatTab'),cp=document.getElementById('czWatchChannelsPanel'),tp=document.getElementById('czWatchChatPanel');if(!c||!t||!cp||!tp)return;function activate(chat,updateUrl=true){c.classList.toggle('is-active',!chat);t.classList.toggle('is-active',chat);c.setAttribute('aria-selected',String(!chat));t.setAttribute('aria-selected',String(chat));cp.hidden=chat;tp.hidden=!chat;const params=new URLSearchParams(location.search);if(chat)params.set('tab','chat');else params.delete('tab');if(updateUrl)history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():''));if(chat){const m=document.getElementById('czwcMessages');if(m)requestAnimationFrame(()=>m.scrollTo({top:m.scrollHeight,behavior:'smooth'}))}}c.addEventListener('click',()=>activate(false));t.addEventListener('click',()=>activate(true));activate(new URLSearchParams(location.search).get('tab')==='chat',false);const count=document.getElementById('cn2'),badge=document.getElementById('czWatchChannelCount');if(count&&badge){const update=()=>badge.textContent=(count.textContent.match(/\d+/)||['0'])[0];new MutationObserver(update).observe(count,{childList:true,characterData:true,subtree:true});update()}})();
 </script>
 </body>
 </html>
