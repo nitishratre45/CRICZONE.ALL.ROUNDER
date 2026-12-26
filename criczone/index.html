@@ -471,7 +471,32 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 #viewerBadge{position:absolute!important;top:8px!important;left:10px!important;right:auto!important;z-index:50!important}
 
 
-</style></head>
+</style><style id="cz-live-chat-player-style">
+.cz-live-chat-toggle{height:34px;padding:0 13px;border:1px solid rgba(114,224,170,.38);border-radius:10px;background:rgba(114,224,170,.12);color:#a8f0c9;font-size:10px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.cz-live-chat-toggle[aria-expanded="true"]{background:#72e0aa;color:#07130c}
+.cz-live-chat-panel[hidden]{display:none!important}
+.cz-live-chat-panel{position:fixed;z-index:10001;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:min(520px,calc(100vw - 24px));max-height:min(620px,78vh);display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #e5eaf1;border-radius:18px;background:linear-gradient(180deg,#fff,#fbfcfe);color:#172033;box-shadow:0 20px 65px rgba(0,0,0,.42);font-family:Manrope,'Segoe UI',sans-serif}
+.czlc-head{display:flex;align-items:center;gap:10px;padding:0 0 11px;border-bottom:1px solid #edf1f5}
+.czlc-head>div{flex:1;min-width:0}.czlc-head strong{display:block;font-size:15px;font-weight:900}.czlc-head small{display:block;margin-top:4px;color:#64748b;font-size:10px}
+.czlc-pill{padding:6px 9px;border-radius:20px;background:#eaf8f0;color:#16834b;font-size:8px;font-weight:900;white-space:nowrap}
+#czLiveChatClose{width:29px;height:29px;border:0;border-radius:9px;background:#f0f3f7;color:#475569;font-size:20px;cursor:pointer}
+.czlc-status{display:flex;align-items:center;gap:7px;color:#64748b;font-size:10px}.czlc-status i{width:7px;height:7px;border-radius:50%;background:#f59e0b}.czlc-status.online i{background:#16a34a;box-shadow:0 0 0 3px #dcfce7}
+.czlc-messages{height:300px;min-height:150px;max-height:45vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:9px;padding:11px;border:1px solid #e9eef4;border-radius:13px;background:linear-gradient(145deg,#f8fafd,#f1f5f9);scrollbar-width:thin;scrollbar-color:#a9b8c8 transparent}
+.czlc-empty{margin:auto;color:#94a3b8;font-size:11px;text-align:center}
+.czlc-message{width:fit-content;max-width:92%;padding:10px 12px;border:1px solid #e6ebf1;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgba(15,23,42,.045);overflow-wrap:anywhere}
+.czlc-message-head{display:flex;gap:10px;margin-bottom:4px}.czlc-message-head strong{color:#1769aa;font-size:10px}.czlc-message-head time{color:#94a3b8;font-size:9px}
+.czlc-message p{margin:0;color:#273548;font-size:12px;line-height:1.5;white-space:pre-wrap}
+.czlc-compose{display:flex;gap:8px}.czlc-compose input{flex:1;min-width:0;height:43px;padding:0 12px;border:1px solid #dce3eb;border-radius:11px;background:#fff;color:#172033;font:12px Manrope,Arial,sans-serif;outline:0}
+.czlc-compose input:focus{border-color:#75a9df;box-shadow:0 0 0 3px #dbeafe}.czlc-compose button{width:46px;border:0;border-radius:11px;background:linear-gradient(135deg,#2384c8,#155b98);color:#fff;font-size:17px;cursor:pointer}
+.czlc-name-modal[hidden]{display:none!important}.czlc-name-modal{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(5px)}
+.czlc-name-box{width:min(100%,310px);padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;box-shadow:0 14px 40px #0f172a20}
+.czlc-name-box strong{display:block;color:#172033;font-size:15px}.czlc-name-box p{margin:7px 0 12px;color:#64748b;font-size:11px}
+.czlc-name-box input{width:100%;height:39px;padding:0 10px;border:1px solid #dce3eb;border-radius:9px;color:#172033}
+.czlc-name-box button{width:100%;height:38px;margin-top:8px;border:0;border-radius:9px;background:#1769aa;color:#fff;font-weight:800}
+.czlc-name-box small{display:block;margin-top:8px;color:#64748b;font-size:9px}
+@media(max-width:520px){.cz-live-chat-panel{right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100vw - 16px);max-height:80vh;padding:12px}.czlc-messages{height:260px;max-height:42vh}}
+</style>
+</head>
 <body>
 
 <div id="overlay">
@@ -514,7 +539,7 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
 </div>
 
 <div id="pc">
-  <div class="cz5-player-nav"><button type="button" id="cz5-player-back" aria-label="Back to channels">←</button><a href="./" class="cz5-player-brand"><span class="cz5-brand-main">CRICZONE</span><small>LIVE SPORTS NETWORK</small></a><span class="cz5-nav-spacer"></span><a class="cz5-player-telegram" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram">➤</a></div>
+  <div class="cz5-player-nav"><button type="button" id="cz5-player-back" aria-label="Back to channels">←</button><a href="./" class="cz5-player-brand"><span class="cz5-brand-main">CRICZONE</span><small>LIVE SPORTS NETWORK</small></a><span class="cz5-nav-spacer"></span><button type="button" id="czLiveChatToggle" class="cz-live-chat-toggle" aria-expanded="false" aria-controls="czLiveChatPanel">CHAT</button><a class="cz5-player-telegram" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram">➤</a></div>
   <div class="cz5-player-stage">
     <video id="v" playsinline webkit-playsinline preload="none" x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
     <iframe id="stream-frame" title="Live stream" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-pointer-lock" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -524,12 +549,33 @@ html,body{background:var(--cz-bg);color:var(--cz-text);font-family:Manrope,'Sego
     <div class="cz5-player-tools"><span>● LIVE STREAM</span><button type="button" id="cz5-share-player">↗ SHARE</button></div>
     <div class="cz5-now-playing" aria-live="polite"><span class="cz5-now-dot"></span><span class="cz5-now-copy"><small>NOW PLAYING</small><strong id="cz5-current-channel">Loading channel…</strong></span><span class="cz5-now-live">LIVE</span></div>
   </div>
+<section id="czLiveChatPanel" class="cz-live-chat-panel" hidden aria-label="CRICZONE Live Chat">
+<div class="czlc-head"><div><strong>Matchday Live Chat</strong><small>Chat with the CRICZONE community</small></div><span class="czlc-pill">● GLOBAL CHAT</span><button type="button" id="czLiveChatClose" aria-label="Close chat">×</button></div>
+<div class="czlc-status" id="czLiveChatStatus"><i></i><span>Not connected</span></div>
+<div class="czlc-name-modal" id="czLiveChatNameModal" hidden><form class="czlc-name-box" id="czLiveChatNameForm"><strong>Welcome to Live Chat</strong><p>Enter your display name to join the conversation.</p><input id="czLiveChatName" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Your display name" required><button type="submit">JOIN CHAT</button><small id="czLiveChatNameHint">Your name is saved for 30 days on this browser.</small></form></div>
+<div class="czlc-messages" id="czLiveChatMessages" role="log" aria-live="polite"><div class="czlc-empty">Open chat to load latest messages…</div></div>
+<form class="czlc-compose" id="czLiveChatCompose"><input id="czLiveChatInput" maxlength="300" placeholder="Write a message…" autocomplete="off" aria-label="Write a message" required><button type="submit" aria-label="Send message">➤</button></form>
+</section>
 </div>
 
 <script id="criczone-player-actions">
 (function(){var back=document.getElementById("cz5-player-back"),share=document.getElementById("cz5-share-player");
 if(back)back.addEventListener("click",function(){var frame=document.getElementById("stream-frame");if(frame){frame.src="about:blank";frame.style.display="none";}var video=document.getElementById("v");if(video){try{video.pause();video.removeAttribute("src");video.load();}catch(e){}}var cleanUrl=window.location.pathname;window.location.replace(cleanUrl);});
 if(share)share.addEventListener("click",async function(){try{if(navigator.share)await navigator.share({title:"CRICZONE LIVE",url:location.href});else{await navigator.clipboard.writeText(location.href);share.textContent="✓ COPIED";setTimeout(function(){share.textContent="↗ SHARE";},1800);}}catch(e){if(e.name!=="AbortError")share.textContent="SHARE FAILED";}});
+})();
+</script>
+<script id="cz-live-chat-player-script">
+(()=>{'use strict';const $=id=>document.getElementById(id),toggle=$('czLiveChatToggle'),panel=$('czLiveChatPanel'),close=$('czLiveChatClose'),messages=$('czLiveChatMessages'),input=$('czLiveChatInput'),status=$('czLiveChatStatus'),modal=$('czLiveChatNameModal'),nameInput=$('czLiveChatName'),nameForm=$('czLiveChatNameForm'),hint=$('czLiveChatNameHint'),nameKey='cz5_live_chat_name_v1',expiryKey='cz_live_chat_name_expiry_v1',ttl=2592000000,url='wss://criczone-live-chat-api.nitish-2.workers.dev/ws';let username='',socket=null,retry=0,started=false,ids=new Set();
+function stat(t,on=false){status.classList.toggle('online',on);status.querySelector('span').textContent=t}
+function add(m){if(!m||ids.has(m.id))return;ids.add(m.id);const empty=messages.querySelector('.czlc-empty');if(empty)empty.remove();const row=document.createElement('article');row.className='czlc-message';const h=document.createElement('div');h.className='czlc-message-head';const u=document.createElement('strong');u.textContent=m.username||'Guest';const tm=document.createElement('time');const d=new Date(m.created_at||Date.now());tm.textContent=isNaN(d.getTime())?'':d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});h.append(u,tm);const p=document.createElement('p');p.textContent=m.message||'';row.append(h,p);messages.append(row);while(messages.children.length>20)messages.firstElementChild.remove();requestAnimationFrame(()=>messages.scrollTo({top:messages.scrollHeight,behavior:'smooth'}))}
+function reconnect(){if(!started||retry)return;retry=setTimeout(()=>{retry=0;connect()},3000)}
+function connect(){if(socket&&(socket.readyState===WebSocket.OPEN||socket.readyState===WebSocket.CONNECTING))return;stat('Connecting to global chat…');try{socket=new WebSocket(url)}catch(e){stat('Connection failed. Retrying…');reconnect();return}socket.addEventListener('open',()=>{stat('Connected to global chat',true);if(username)socket.send(JSON.stringify({type:'join',username}))});socket.addEventListener('message',e=>{let x;try{x=JSON.parse(e.data)}catch(_){return}if(x.type==='history'){messages.replaceChildren();ids.clear();(x.messages||[]).forEach(add);if(!x.messages||!x.messages.length){const n=document.createElement('div');n.className='czlc-empty';n.textContent='No messages yet. Start the conversation!';messages.append(n)}}else if(x.type==='message')add(x.message);else if(x.type==='joined')stat('Connected as '+x.username,true);else if(x.type==='error')stat(x.error||'Chat error')});socket.addEventListener('close',()=>{stat('Disconnected. Reconnecting…');reconnect()});socket.addEventListener('error',()=>stat('Connection issue. Retrying…'))}
+function start(){started=true;try{username=(localStorage.getItem(nameKey)||'').trim();const exp=Number(localStorage.getItem(expiryKey)||0);if(username&&exp>Date.now()){connect();return}if(username){localStorage.removeItem(nameKey);localStorage.removeItem(expiryKey);username='';hint.textContent='Your saved name expired. Please enter it again.'}}catch(e){hint.textContent='Browser storage unavailable; name lasts for this visit.'}modal.hidden=false;stat('Enter your display name to join chat')}
+function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');if(!started)start();else if(!socket||socket.readyState===WebSocket.CLOSED)connect();requestAnimationFrame(()=>messages.scrollTo({top:messages.scrollHeight,behavior:'smooth'}))}
+function shut(){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}
+toggle.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
+nameForm.addEventListener('submit',e=>{e.preventDefault();const n=nameInput.value.trim().replace(/\s+/g,' ');if(n.length<2||n.length>24){hint.textContent='Enter 2 to 24 characters.';return}username=n;try{localStorage.setItem(nameKey,n);localStorage.setItem(expiryKey,String(Date.now()+ttl))}catch(e){}modal.hidden=true;connect()});
+$('czLiveChatCompose').addEventListener('submit',e=>{e.preventDefault();const m=input.value.trim();if(!m)return;if(!socket||socket.readyState!==WebSocket.OPEN){stat('Not connected yet. Please wait…');connect();return}socket.send(JSON.stringify({type:'message',message:m}));input.value='';input.focus({preventScroll:true})});
 })();
 </script>
 <script src="/criczone/stream.js"></script>
