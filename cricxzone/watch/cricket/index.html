@@ -2664,9 +2664,15 @@
                     if (!s)
                         return;
                     if (s.locked) {
+                        const fallbackIndex = S.findIndex(x => !x.locked);
+                        if (fallbackIndex >= 0 && fallbackIndex !== i) {
+                            // Keep playback on a usable clear stream instead of replacing it with a DRM warning.
+                            pick(fallbackIndex, true);
+                            return;
+                        }
                         CI = i;
                         [...$('srcs').children].forEach((b, k) => b.classList.toggle('on', k === i));
-                        msg('This channel is DRM-protected. Playback requires an authorised stream or provider licence.');
+                        msg('All available channels are DRM-protected. Playback requires an authorised provider stream.');
                         return;
                     }
                     CI = i;
