@@ -2358,5 +2358,22 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  line-height:1!important;white-space:nowrap!important;opacity:.85!important;
 }
 </style>
+<style id="cz5-sticky-community-tabs">
+/* Keep CHANNEL INFO / LIVE CHAT docked immediately beneath the sticky video. */
+.cz-player-view .cz-community-tabs{
+ position:sticky!important;
+ top:calc(58px + min(48vh, 517.5px))!important;
+ z-index:85!important;
+ isolation:isolate!important;
+ background:#080f19!important;
+ box-shadow:0 8px 18px rgba(0,0,0,.32)!important;
+ border:1px solid rgba(255,255,255,.09)!important;
+}
+@media(max-width:520px){
+ .cz-player-view .cz-community-tabs{
+  top:calc(56px + min(34vh, (100vw - 20px)*.5625))!important;
+ }
+}
+</style>
 </body>
 </html>
