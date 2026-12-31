@@ -1731,5 +1731,31 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  #cz5CommunitySection #cz5ChatMessages .cz-chat-message{padding:11px 12px!important}
 }
 </style>
+<style id="cz5-sticky-video-player">
+/* Keep the active video visible while scrolling channel info and live chat. */
+.cz-player-view .cz-player-top{position:sticky!important;top:0!important;z-index:100!important}
+.cz-player-view .cz-player-content>.iframe-container{
+ position:sticky!important;
+ top:58px!important;
+ z-index:90!important;
+ width:100%!important;
+ height:auto!important;
+ aspect-ratio:16/9!important;
+ max-height:min(48vh,520px)!important;
+ flex:0 0 auto!important;
+ background:#000!important;
+ border:1px solid rgba(255,255,255,.12)!important;
+ border-radius:0 0 12px 12px!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.42)!important;
+}
+.cz-player-view .cz-player-content>.iframe-container iframe{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important
+}
+@media(max-width:520px){
+ .cz-player-view .cz-player-content>.iframe-container{
+  top:56px!important;max-height:34vh!important;border-radius:0 0 9px 9px!important
+ }
+}
+</style>
 </body>
 </html>
