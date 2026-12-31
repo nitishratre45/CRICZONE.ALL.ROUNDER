@@ -823,6 +823,12 @@ body{
 #cz5ChatPanel .cz-chat-pin-btn{border-color:#ead4a7!important;background:#fff8e9!important;color:#946315!important}
 #cz5ChatPanel .cz-chat-unpin-btn{align-self:flex-start;margin-top:3px;padding:3px 8px;border:1px solid #e8c98e;border-radius:7px;background:#fff;color:#946315;font-size:9px;font-weight:850;cursor:pointer}
 </style>
+<style id="cz5-chat-collapsed-actions">
+#cz5ChatPanel .cz-chat-extra-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#cz5ChatPanel .cz-chat-extra-actions[hidden]{display:none!important}
+#cz5ChatPanel .cz-chat-more-btn{border-style:dashed!important;background:#f5f8fb!important;color:#526d83!important}
+#cz5ChatPanel .cz-chat-message-actions{align-items:center}
+</style>
 </head>
 <body>
 
@@ -1118,8 +1124,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   const reactions=document.createElement("div");reactions.className="cz-chat-reactions";reactions.dataset.reactionMessage=String(item.id);row.append(reactions);renderChatReactions(reactions,item.reactions||[]);
   const actions=document.createElement("div");actions.className="cz-chat-message-actions";
   const replyButton=document.createElement("button");replyButton.type="button";replyButton.className="cz-chat-reply-btn";replyButton.textContent="↩ Reply";replyButton.addEventListener("click",()=>setChatReply(item));actions.append(replyButton);
-  const pinButton=document.createElement("button");pinButton.type="button";pinButton.className="cz-chat-reply-btn cz-chat-pin-btn";pinButton.textContent="📌 Pin";pinButton.addEventListener("click",()=>{const pin=window.prompt("Enter CRICZONE admin PIN to pin this message:");if(pin&&chatSocket&&chatSocket.readyState===WebSocket.OPEN)chatSocket.send(JSON.stringify({type:"pin",message_id:Number(item.id),pin}))});actions.append(pinButton);
-  ["👍","❤️","😂","🔥","👏"].forEach(emoji=>{const button=document.createElement("button");button.type="button";button.className="cz-chat-react-btn";button.textContent=emoji;button.title="React "+emoji;button.addEventListener("click",()=>{if(chatSocket&&chatSocket.readyState===WebSocket.OPEN)chatSocket.send(JSON.stringify({type:"reaction",message_id:Number(item.id),emoji}))});actions.append(button)});row.append(actions);
+  const moreButton=document.createElement("button");moreButton.type="button";moreButton.className="cz-chat-reply-btn cz-chat-more-btn";moreButton.textContent="＋ More";moreButton.setAttribute("aria-expanded","false");moreButton.setAttribute("aria-label","Show reactions and pin options");actions.append(moreButton);
+  const extraActions=document.createElement("div");extraActions.className="cz-chat-extra-actions";extraActions.hidden=true;
+  const pinButton=document.createElement("button");pinButton.type="button";pinButton.className="cz-chat-reply-btn cz-chat-pin-btn";pinButton.textContent="📌 Pin";pinButton.addEventListener("click",()=>{const pin=window.prompt("Enter CRICZONE admin PIN to pin this message:");if(pin&&chatSocket&&chatSocket.readyState===WebSocket.OPEN)chatSocket.send(JSON.stringify({type:"pin",message_id:Number(item.id),pin}))});extraActions.append(pinButton);
+  ["👍","❤️","😂","🔥","👏"].forEach(emoji=>{const button=document.createElement("button");button.type="button";button.className="cz-chat-react-btn";button.textContent=emoji;button.title="React "+emoji;button.addEventListener("click",()=>{if(chatSocket&&chatSocket.readyState===WebSocket.OPEN)chatSocket.send(JSON.stringify({type:"reaction",message_id:Number(item.id),emoji}))});extraActions.append(button)});
+  moreButton.addEventListener("click",()=>{const open=extraActions.hidden;extraActions.hidden=!open;moreButton.setAttribute("aria-expanded",String(open));moreButton.textContent=open?"− Less":"＋ More"});actions.append(extraActions);row.append(actions);
   chatMessages.append(row);
   while(chatMessages.children.length>20)chatMessages.firstElementChild.remove();
   requestAnimationFrame(()=>chatMessages.scrollTo({top:chatMessages.scrollHeight,behavior:"smooth"}));
