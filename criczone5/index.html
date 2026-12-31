@@ -858,7 +858,7 @@ body{
 
 <main class="cz-home" id="home">
   <header class="cz-header">
-    <a class="cz-brand" href="./" aria-label="CRICZONE Home"><span class="cz-brand-mark">C</span><span><b>CRICZONE</b><small>LIVE SPORTS PORTAL</small></span></a>
+    <a class="cz-brand" href="./" aria-label="CRICZONE Home"><img class="cz5-header-logo" src="https://i.imgur.com/7ludRv4.png" alt="CRICZONE" width="180" height="36"></a>
     <a class="cz-telegram" href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer">➤ <span>JOIN TELEGRAM</span></a>
   </header>
   <section class="cz-intro"><span class="cz-live-dot"></span><span>LIVE CHANNELS</span><h1>Choose Your Channel</h1><p>All available channels in one place. Select any channel to start watching.</p></section>
@@ -870,7 +870,7 @@ body{
     <button type="button" id="backChannels" class="cz-nav-back" aria-label="Back to channels" title="Back to channels">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 19 8.5 12l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <a class="cz-player-brand" href="./" aria-label="CRICZONE home"><span class="cz-brand-word">CRIC<span>ZONE</span></span><small>LIVE SPORTS</small></a>
+    <a class="cz-player-brand" href="./" aria-label="CRICZONE home"><img class="cz5-player-logo" src="https://i.imgur.com/7ludRv4.png" alt="CRICZONE" width="180" height="36"></a>
     <div class="cz-nav-spacer"></div>
     <a href="https://t.me/+pN15_8gc54s2NDU1" target="_blank" rel="noopener noreferrer" class="cz-player-tg" aria-label="Join Telegram" title="Join Telegram">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 4.35 18.4 20c-.25 1.1-.9 1.37-1.83.85l-5.06-3.73-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.14 9.36-8.45c.4-.36-.09-.56-.62-.2L5.58 13.45.58 11.9c-1.08-.34-1.1-1.08.23-1.6L20.35 2.7c.9-.33 1.68.22 1.35 1.65Z"/></svg>
@@ -2324,6 +2324,29 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
   min-width:96px!important;max-width:116px!important;
  }
  .cz-player-view .cz-player-top .cz-player-brand small{display:none!important}
+}
+</style>
+<style id="cz5-use-cricxzone-logo">
+/* Use the exact CRICXZONE logo asset in both CRICZONE5 navigation bars. */
+.cz-header .cz-brand{display:flex!important;align-items:center!important;flex:0 1 auto!important;min-width:0!important}
+.cz-header .cz5-header-logo{
+ display:block!important;width:clamp(112px,14vw,150px)!important;height:auto!important;
+ max-width:100%!important;object-fit:contain!important;object-position:left center!important;
+}
+.cz-player-view .cz-player-top .cz-player-brand{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+}
+.cz-player-view .cz-player-top .cz5-player-logo{
+ display:block!important;width:clamp(88px,10vw,116px)!important;height:auto!important;
+ max-width:none!important;object-fit:contain!important;object-position:left center!important;
+}
+@media(max-width:520px){
+ .cz-header .cz5-header-logo{width:clamp(100px,30vw,128px)!important}
+ .cz-player-view .cz-player-top .cz5-player-logo{width:clamp(82px,25vw,104px)!important}
+}
+@media(max-width:370px){
+ .cz-player-view .cz-player-top .cz5-player-logo{width:78px!important}
 }
 </style>
 </body>
