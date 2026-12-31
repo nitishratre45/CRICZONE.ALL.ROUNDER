@@ -2375,5 +2375,39 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  }
 }
 </style>
+<script id="cz5-move-tabs-under-player">
+(function(){
+ function dockTabs(){
+  var content=document.querySelector(".cz-player-content");
+  var video=content&&content.querySelector(":scope > .iframe-container");
+  var tabs=document.querySelector("#cz5CommunitySection .cz-community-tabs");
+  if(content&&video&&tabs&&tabs.previousElementSibling!==video) video.insertAdjacentElement("afterend",tabs);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",dockTabs,{once:true});
+ else dockTabs();
+})();
+</script>
+<style id="cz5-sticky-community-tabs-corrected">
+/* Tabs are docked directly after the video and stick at its lower edge. */
+.cz-player-view .cz-player-content > .cz-community-tabs{
+ position:sticky!important;
+ top:calc(58px + min(48vh, 517.5px))!important;
+ z-index:95!important;
+ margin:0 0 12px!important;
+ border:1px solid rgba(150,180,205,.18)!important;
+ border-radius:12px!important;
+ background:rgba(8,15,25,.97)!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.38)!important;
+ backdrop-filter:blur(14px)!important;
+ -webkit-backdrop-filter:blur(14px)!important;
+}
+.cz-player-view .cz-community-tabs{position:static!important}
+@media(max-width:520px){
+ .cz-player-view .cz-player-content > .cz-community-tabs{
+  top:calc(56px + min(34vh, (100vw - 20px)*.5625))!important;
+  margin-bottom:10px!important;
+ }
+}
+</style>
 </body>
 </html>
