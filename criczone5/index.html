@@ -1108,7 +1108,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   const user=document.createElement("strong");user.textContent=String(item.username||"Guest");
   const time=document.createElement("time");const date=new Date(item.created_at||Date.now());
   time.textContent=Number.isNaN(date.getTime())?"":date.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-  head.append(user,time);row.append(head);
+  const dateLabel=document.createElement("span");dateLabel.className="cz-chat-message-date";
+  dateLabel.textContent=Number.isNaN(date.getTime())?"":date.toLocaleDateString([],{day:"2-digit",month:"short"});
+  head.append(user,time,dateLabel);row.append(head);
   if(item.reply_to_id&&item.reply_to_message){
    const quote=document.createElement("div");quote.className="cz-chat-reply-quote";
    const quoteName=document.createElement("strong");quoteName.textContent="↪ "+String(item.reply_to_username||"Guest");
@@ -2347,6 +2349,13 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
 }
 @media(max-width:370px){
  .cz-player-view .cz-player-top .cz5-player-logo{width:78px!important}
+}
+</style>
+<style id="cz5-chat-small-message-date">
+.cz-chat-message-head .cz-chat-message-date{
+ display:inline-block!important;margin-left:-5px!important;
+ color:#98a7b7!important;font-size:7px!important;font-weight:600!important;
+ line-height:1!important;white-space:nowrap!important;opacity:.85!important;
 }
 </style>
 </body>
