@@ -1941,5 +1941,62 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  .cz-player-view .cz-player-top #viewerBadge .watching-live-label{font-size:5px!important}
 }
 </style>
+<style id="cz5-player-navbar-final-grid">
+/* Final player navbar layout: back | brand | full-width stats | Telegram | theme. */
+.cz-player-view .cz-player-top{
+ display:grid!important;
+ grid-template-columns:clamp(28px,8vw,38px) max-content minmax(0,1fr) clamp(29px,8vw,38px) clamp(29px,8vw,38px)!important;
+ align-items:center!important;column-gap:clamp(5px,1.5vw,10px)!important;
+ width:100%!important;min-width:0!important;height:clamp(54px,14vw,68px)!important;
+ min-height:clamp(54px,14vw,68px)!important;padding:0 clamp(7px,2vw,16px)!important;
+ overflow:hidden!important;
+}
+.cz-player-view .cz-player-top .cz-nav-back{grid-column:1!important;justify-self:start!important;width:clamp(28px,8vw,38px)!important;height:clamp(28px,8vw,38px)!important;min-width:0!important}
+.cz-player-view .cz-player-top .cz-player-brand{grid-column:2!important;justify-self:start!important;min-width:0!important;max-width:none!important;overflow:visible!important}
+.cz-player-view .cz-player-top .cz-nav-spacer{display:none!important}
+.cz-player-view .cz-player-top #viewerBadge{
+ grid-column:3!important;justify-self:stretch!important;align-self:center!important;
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;
+ margin:0!important;padding:clamp(3px,.9vw,5px) clamp(4px,1.2vw,7px)!important;
+ overflow:hidden!important;white-space:nowrap!important;gap:clamp(1px,.5vw,5px)!important;
+ border:1px solid rgba(70,235,210,.48)!important;border-radius:8px!important;
+ background:linear-gradient(145deg,rgba(8,31,39,.97),rgba(3,12,21,.96))!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.25)!important;transform:none!important;animation:none!important;
+}
+.cz-player-view .cz-player-top #viewerBadge .watching-total-label,
+.cz-player-view .cz-player-top #viewerBadge .watching-live-label{
+ display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;
+ flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;
+ gap:clamp(2px,.6vw,5px)!important;margin:0!important;padding:1px!important;
+ color:#c5e5e4!important;font:800 clamp(6px,1.65vw,9px)/1.2 Inter,system-ui,sans-serif!important;
+ white-space:nowrap!important;border:0!important;background:transparent!important;
+}
+.cz-player-view .cz-player-top #viewerBadge #totalVisits,
+.cz-player-view .cz-player-top #viewerBadge #liveWatching{
+ display:inline-block!important;flex:0 0 auto!important;min-width:clamp(14px,3.8vw,22px)!important;
+ margin:0!important;padding:2px clamp(3px,.7vw,5px)!important;border:0!important;border-radius:5px!important;
+ background:linear-gradient(135deg,#8fffea,#2bd9b7)!important;color:#071b20!important;
+ font:950 clamp(7px,1.8vw,10px)/1.1 Inter,system-ui,sans-serif!important;text-align:center!important;
+}
+.cz-player-view .cz-player-top #viewerBadge #counterServer{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+ min-width:clamp(15px,4vw,22px)!important;margin:0!important;padding:2px clamp(3px,.7vw,5px)!important;
+ border:0!important;border-left:1px solid rgba(70,235,210,.25)!important;border-radius:4px!important;
+ background:rgba(70,235,210,.12)!important;color:#8fffea!important;
+ font:900 clamp(5.5px,1.35vw,7px)/1.1 Inter,system-ui,sans-serif!important;
+}
+.cz-player-view .cz-player-top .cz-player-tg{grid-column:4!important;justify-self:end!important;width:clamp(29px,8vw,38px)!important;height:clamp(29px,8vw,38px)!important;min-width:0!important;padding:0!important}
+.cz-player-view .cz-player-top .cz-theme-btn{grid-column:5!important;justify-self:end!important;width:clamp(29px,8vw,38px)!important;height:clamp(29px,8vw,38px)!important;min-width:0!important;padding:0!important}
+.cz-player-view .cz-player-top .cz-player-tg svg,.cz-player-view .cz-player-top .cz-theme-btn svg{width:clamp(14px,4vw,19px)!important;height:clamp(14px,4vw,19px)!important}
+.cz-player-view .cz-player-top .cz-brand-word{font-size:clamp(13px,3.8vw,19px)!important;letter-spacing:-.5px!important;white-space:nowrap!important}
+.cz-player-view .cz-player-top .cz-player-brand small{display:block!important;font-size:clamp(5px,1.4vw,8px)!important;letter-spacing:clamp(.6px,.35vw,2px)!important;white-space:nowrap!important}
+@media(max-width:360px){
+ .cz-player-view .cz-player-top{column-gap:4px!important;padding:0 5px!important;grid-template-columns:27px max-content minmax(0,1fr) 27px 27px!important}
+ .cz-player-view .cz-player-top .cz-nav-back,.cz-player-view .cz-player-top .cz-player-tg,.cz-player-view .cz-player-top .cz-theme-btn{width:27px!important;height:27px!important}
+ .cz-player-view .cz-player-top .cz-player-brand small{display:none!important}
+ .cz-player-view .cz-player-top #viewerBadge .watching-total-label,.cz-player-view .cz-player-top #viewerBadge .watching-live-label{font-size:5.5px!important;gap:1px!important}
+}
+</style>
 </body>
 </html>
