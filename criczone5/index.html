@@ -813,6 +813,12 @@ body{
 #cz5ChatPanel .cz-chat-reaction-chip{padding:3px 7px;border:1px solid #cfe2f1;border-radius:20px;background:#edf6fd;color:#225b86;font-size:10px;font-weight:800}
 #cz5ChatPanel .cz-chat-message[hidden]{display:none!important}
 </style>
+<style id="cz5-chat-pinned-style">
+#cz5ChatPanel .cz-chat-pinned{display:flex;flex-direction:column;gap:3px;margin:0 0 9px;padding:9px 11px;border:1px solid #f0d59d;border-left:4px solid #d59b3f;border-radius:9px;background:linear-gradient(110deg,#fff8e8,#fffdf7);color:#5e4a2b}
+#cz5ChatPanel .cz-chat-pinned[hidden]{display:none!important}
+#cz5ChatPanel .cz-chat-pinned strong{font-size:9px;font-weight:950;letter-spacing:.3px;color:#9a671a}
+#cz5ChatPanel .cz-chat-pinned span{font-size:11px;line-height:1.4;color:#66563c;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -905,6 +911,7 @@ body{
           </div>
         </div>
         <div class="cz-chat-status" id="cz5ChatConnectionStatus" aria-live="polite"><i></i><span>Connecting to CRICZONE chat…</span><b class="cz-chat-online-count" id="cz5ChatOnlineCount">0 online</b></div>
+        <div class="cz-chat-pinned" id="cz5ChatPinned" hidden aria-live="polite"></div>
         <label class="cz-chat-search"><span>⌕</span><input id="cz5ChatSearch" type="search" placeholder="Search chat messages…" autocomplete="off" aria-label="Search chat messages"><button type="button" id="cz5ChatSearchClear" aria-label="Clear search">×</button></label>
         <div class="cz-chat-frame" id="cz5ChatMessages" role="log" aria-live="polite" aria-relevant="additions"><div class="cz-chat-empty">Open Live Chat to connect and see the latest messages.</div></div>
         <div class="cz-chat-reply-preview" id="cz5ChatReplyPreview" hidden>
@@ -1077,11 +1084,12 @@ document.addEventListener("DOMContentLoaded",()=>{
  function updateChatUnread(){chatUnreadBadge.textContent=chatUnreadReplies>99?"99+":String(chatUnreadReplies);chatUnreadBadge.hidden=chatUnreadReplies<1;chatUnreadBadge.setAttribute("aria-label",chatUnreadReplies+" unread replies")}
  function clearChatUnread(){chatUnreadReplies=0;updateChatUnread()}
  function trackIncomingReply(item){const ownName=String(chatNameInput.value||savedChatName||"").trim().toLowerCase();if(!item||!ownName||String(item.reply_to_username||"").trim().toLowerCase()!==ownName||String(item.username||"").trim().toLowerCase()===ownName)return;if(!$("cz5ChatPanel").hidden)return;chatUnreadReplies++;updateChatUnread()}
- function trackIncomingMention(item){const ownName=String(chatNameInput.value||savedChatName||"").trim();if(!item||!ownName||String(item.username||"").trim().toLowerCase()===ownName.toLowerCase())return;const escaped=ownName.replace(/[.*+?^${}()|[\]\\]/g,"\\ function trackIncomingReply(item){const ownName=String(chatNameInput.value||savedChatName||"").trim().toLowerCase();if(!item||!ownName||String(item.reply_to_username||"").trim().toLowerCase()!==ownName||String(item.username||"").trim().toLowerCase()===ownName)return;if(!$("cz5ChatPanel").hidden)return;chatUnreadReplies++;updateChatUnread()}");if(!new RegExp("(^|\\s)@"+escaped+"\\b","i").test(String(item.message||"")))return;if(!$("cz5ChatPanel").hidden)return;chatUnreadReplies++;updateChatUnread()}
+ function trackIncomingMention(item){const ownName=String(chatNameInput.value||savedChatName||"").trim().toLowerCase();if(!item||!ownName||String(item.username||"").trim().toLowerCase()===ownName)return;const tokens=String(item.message||"").toLowerCase().split(/[^a-z0-9_@]+/);if(!tokens.includes("@"+ownName))return;if(!$("cz5ChatPanel").hidden)return;chatUnreadReplies++;updateChatUnread()}
  const chatMessages=$("cz5ChatMessages"),chatInput=$("cz5ChatMessageInput"),chatConnection=$("cz5ChatConnectionStatus");
  const chatReplyPreview=$("cz5ChatReplyPreview"),chatReplyName=$("cz5ChatReplyName"),chatReplyText=$("cz5ChatReplyText");
  function setChatReply(item){activeChatReply=item?{id:Number(item.id),username:String(item.username||"Guest"),message:String(item.message||"")}:null;chatReplyPreview.hidden=!activeChatReply;if(activeChatReply){chatReplyName.textContent=activeChatReply.username;chatReplyText.textContent=activeChatReply.message;chatInput.focus({preventScroll:true})}}
  function setChatStatus(message,online=false){chatConnection.classList.toggle("is-online",online);chatConnection.querySelector("span").textContent=message}
+ function renderPinnedMessage(pin){const box=$("cz5ChatPinned");box.replaceChildren();box.hidden=!pin;if(!pin)return;const label=document.createElement("strong");label.textContent="📌 PINNED MESSAGE · "+String(pin.username||"Guest");const body=document.createElement("span");body.textContent=String(pin.message||"");box.append(label,body)}
  function renderChatReactions(container,reactions){container.replaceChildren();(Array.isArray(reactions)?reactions:[]).forEach(reaction=>{const chip=document.createElement("span");chip.className="cz-chat-reaction-chip";chip.textContent=String(reaction.emoji||"")+" "+String(reaction.count||0);chip.title=String(reaction.users||"");container.append(chip)})}
  function filterChatMessages(){const q=String($("cz5ChatSearch").value||"").trim().toLowerCase();let shown=0;chatMessages.querySelectorAll(".cz-chat-message").forEach(row=>{const match=!q||String(row.dataset.searchText||"").includes(q);row.hidden=!match;if(match)shown++});let empty=chatMessages.querySelector(".cz-chat-search-empty");if(q&&shown===0){if(!empty){empty=document.createElement("div");empty.className="cz-chat-empty cz-chat-search-empty";empty.textContent="No matching messages found.";chatMessages.append(empty)}}else if(empty)empty.remove()}
  function sendTyping(active){if(!chatSocket||chatSocket.readyState!==WebSocket.OPEN)return;if(active===typingActive)return;typingActive=active;chatSocket.send(JSON.stringify({type:"typing",active}))}
