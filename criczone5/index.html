@@ -1647,14 +1647,15 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
 (function(){
  function mountCounter(){
   var view=document.getElementById("playerView");
-  var actions=view&&view.querySelector(".cz-player-actions");
+  var playerActive=!!(view&&!view.hidden);
+  var target=playerActive?(view.querySelector(".cz-player-actions")):document.querySelector(".cz-header");
   var badge=document.getElementById("viewerBadge");
-  if(actions&&badge&&badge.parentNode!==actions) actions.appendChild(badge);
-  if(actions&&badge){
+  if(target&&badge&&badge.parentNode!==target) target.appendChild(badge);
+  if(target&&badge){
    badge.style.setProperty("position","static","important");
    badge.style.setProperty("inset","auto","important");
    badge.style.setProperty("transform","none","important");
-   badge.style.setProperty("margin","0 0 0 auto","important");
+   badge.style.setProperty("margin",playerActive?"0 0 0 auto":"0 0 0 10px","important");
   }
  }
  function start(){
@@ -1663,7 +1664,7 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
   var retry=setInterval(function(){mountCounter();if(++count>=30)clearInterval(retry)},250);
   if(typeof MutationObserver==="function"){
    var observer=new MutationObserver(mountCounter);
-   observer.observe(document.documentElement,{childList:true,subtree:true});
+   observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   }
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
@@ -1755,6 +1756,56 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  .cz-player-view .cz-player-content>.iframe-container{
   top:56px!important;max-height:34vh!important;border-radius:0 0 9px 9px!important
  }
+}
+</style>
+<style id="cz5-counter-sticky-navbar">
+/* Keep the Total / Live / server counter inside the sticky home navbar. */
+.cz-header #viewerBadge{
+ position:static!important;inset:auto!important;left:auto!important;right:auto!important;
+ top:auto!important;bottom:auto!important;display:inline-flex!important;flex:0 0 auto!important;
+ flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;height:auto!important;max-width:calc(100vw - 24px)!important;
+ max-height:none!important;margin:0 0 0 10px!important;padding:4px 6px!important;
+ overflow:visible!important;white-space:nowrap!important;transform:none!important;
+ border:1px solid rgba(70,235,210,.48)!important;border-radius:9px!important;
+ background:linear-gradient(145deg,rgba(8,31,39,.97),rgba(3,12,21,.96))!important;
+ box-shadow:0 4px 14px rgba(0,0,0,.3)!important;animation:none!important;
+}
+.cz-header #viewerBadge .watching-total-label,
+.cz-header #viewerBadge .watching-live-label{
+ flex:0 0 auto!important;display:inline-flex!important;flex-flow:row nowrap!important;
+ align-items:center!important;justify-content:center!important;width:auto!important;
+ height:auto!important;min-width:0!important;margin:0!important;padding:2px 4px!important;
+ gap:4px!important;border:0!important;border-radius:0!important;background:transparent!important;
+ color:#c1dfe0!important;font:800 8px/1.2 Inter,system-ui,sans-serif!important;
+ white-space:nowrap!important;
+}
+.cz-header #viewerBadge #totalVisits,
+.cz-header #viewerBadge #liveWatching{
+ display:inline-block!important;flex:0 0 auto!important;width:auto!important;height:auto!important;
+ min-width:17px!important;margin:0!important;padding:2px 4px!important;border:0!important;
+ border-radius:5px!important;background:linear-gradient(135deg,#8fffea,#2bd9b7)!important;
+ color:#071b20!important;font:950 9px/1.1 Inter,system-ui,sans-serif!important;text-align:center!important;
+}
+.cz-header #viewerBadge #counterServer{
+ display:inline-flex!important;flex:0 0 auto!important;width:auto!important;height:auto!important;
+ margin:0 0 0 4px!important;padding:3px 5px!important;min-width:19px!important;
+ border:0!important;border-left:1px solid rgba(70,235,210,.25)!important;border-radius:4px!important;
+ background:rgba(70,235,210,.12)!important;color:#8fffea!important;
+ font:900 7px/1.1 Inter,system-ui,sans-serif!important;
+}
+@media(max-width:520px){
+ .cz-header #viewerBadge{margin-left:6px!important;padding:3px 4px!important}
+ .cz-header #viewerBadge .watching-total-label,
+ .cz-header #viewerBadge .watching-live-label{font-size:7px!important;gap:3px!important;padding:2px 3px!important}
+ .cz-header #viewerBadge #totalVisits,
+ .cz-header #viewerBadge #liveWatching{font-size:8px!important;min-width:15px!important}
+ .cz-header #viewerBadge #counterServer{margin-left:2px!important;padding:2px 3px!important}
+}
+@media(max-width:390px){
+ .cz-header{gap:5px!important}
+ .cz-header #viewerBadge{margin-left:2px!important}
+ .cz-header .cz-telegram{padding-left:7px!important;padding-right:7px!important}
 }
 </style>
 </body>
