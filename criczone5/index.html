@@ -788,6 +788,15 @@ body{
 #cz5ChatPanel .cz-chat-reply-btn{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:3px 8px;border:1px solid #d9e4ef;border-radius:7px;background:#f5f8fb;color:#1769aa;font-size:10px;font-weight:800;cursor:pointer}
 #cz5ChatPanel .cz-chat-reply-btn:hover{background:#eaf3fb;border-color:#b9d3e8}
 </style>
+<style id="cz5-chat-reply-notifications">
+#cz5ChatPanel .cz-chat-reply-quote{margin:0 0 9px!important;padding:9px 11px!important;border:1px solid #c8def2!important;border-left:4px solid #2384c8!important;border-radius:9px!important;background:linear-gradient(110deg,#e8f4ff,#f3f8ff)!important;color:#34516c!important;box-shadow:inset 0 1px rgba(255,255,255,.9)!important}
+#cz5ChatPanel .cz-chat-reply-quote strong{display:block!important;margin-bottom:3px!important;color:#1266a3!important;font-size:10px!important;font-weight:900!important}
+#cz5ChatPanel .cz-chat-reply-quote span{display:block!important;color:#52677d!important;font-size:11px!important;line-height:1.45!important}
+#cz5ChatTab .cz-chat-unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border:1px solid rgba(255,255,255,.35);border-radius:20px;background:linear-gradient(135deg,#ff5364,#d91e3c);color:#fff;font-size:9px;font-weight:950;line-height:1;box-shadow:0 2px 8px rgba(226,38,65,.35);animation:czChatBadgePop .22s ease-out}
+#cz5ChatTab .cz-chat-unread-badge[hidden]{display:none!important}
+@keyframes czChatBadgePop{from{transform:scale(.65);opacity:.4}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#cz5ChatTab .cz-chat-unread-badge{animation:none}}
+</style>
 </head>
 <body>
 
@@ -857,7 +866,7 @@ body{
       </div>
       <div class="cz-community-tabs" role="tablist" aria-label="Community sections">
         <button type="button" class="cz-community-tab is-active" id="cz5ChannelsTab" role="tab" aria-selected="true" aria-controls="cz5ChannelsPanel">▦ <span>CHANNEL INFO</span></button>
-        <button type="button" class="cz-community-tab" id="cz5ChatTab" role="tab" aria-selected="false" aria-controls="cz5ChatPanel">◉ <span>LIVE CHAT</span><b class="cz-chat-live-dot"></b></button>
+        <button type="button" class="cz-community-tab" id="cz5ChatTab" role="tab" aria-selected="false" aria-controls="cz5ChatPanel">◉ <span>LIVE CHAT</span><b class="cz-chat-live-dot"></b><span class="cz-chat-unread-badge" id="cz5ChatUnreadBadge" hidden aria-label="Unread replies">0</span></button>
       </div>
       <div class="cz-community-panel" id="cz5ChannelsPanel" role="tabpanel" aria-labelledby="cz5ChannelsTab">
         <div class="cz-current-channel-card" id="cz5CurrentChannelInfo" aria-live="polite">
@@ -1017,7 +1026,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("cz5ChatPanel").hidden=channels;
   document.documentElement.classList.remove("cz-chat-open");
   document.body.classList.remove("cz-chat-open");
-  if(!channels){startLiveChat();const params=new URLSearchParams(location.search);params.set("tab","chat");history.replaceState({...history.state,channel:params.get("id")||null,chat:true},"",location.pathname+"?"+params.toString())}
+  if(!channels){clearChatUnread();startLiveChat();const params=new URLSearchParams(location.search);params.set("tab","chat");history.replaceState({...history.state,channel:params.get("id")||null,chat:true},"",location.pathname+"?"+params.toString())}
   else{const params=new URLSearchParams(location.search);params.delete("tab");const query=params.toString();history.replaceState({...history.state,chat:false},"",location.pathname+(query?"?"+query:""))}
  }
  window.__cz5RestoreChat=()=>activateCommunityTab("chat");
@@ -1045,7 +1054,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
  }catch(_){chatNameStatus.textContent="Browser storage is unavailable; name will last for this visit."}
  const CHAT_SOCKET_URL="wss://criczone-live-chat-api.nitish-2.workers.dev/ws";
- let chatSocket=null,chatReconnectTimer=0,chatStarted=false,chatLastIds=new Set(),activeChatReply=null;
+ let chatSocket=null,chatReconnectTimer=0,chatStarted=false,chatLastIds=new Set(),activeChatReply=null,chatUnreadReplies=0;
+ const chatUnreadBadge=$("cz5ChatUnreadBadge");
+ function updateChatUnread(){chatUnreadBadge.textContent=chatUnreadReplies>99?"99+":String(chatUnreadReplies);chatUnreadBadge.hidden=chatUnreadReplies<1;chatUnreadBadge.setAttribute("aria-label",chatUnreadReplies+" unread replies")}
+ function clearChatUnread(){chatUnreadReplies=0;updateChatUnread()}
+ function trackIncomingReply(item){const ownName=String(chatNameInput.value||savedChatName||"").trim().toLowerCase();if(!item||!ownName||String(item.reply_to_username||"").trim().toLowerCase()!==ownName||String(item.username||"").trim().toLowerCase()===ownName)return;if(!$("cz5ChatPanel").hidden)return;chatUnreadReplies++;updateChatUnread()}
  const chatMessages=$("cz5ChatMessages"),chatInput=$("cz5ChatMessageInput"),chatConnection=$("cz5ChatConnectionStatus");
  const chatReplyPreview=$("cz5ChatReplyPreview"),chatReplyName=$("cz5ChatReplyName"),chatReplyText=$("cz5ChatReplyText");
  function setChatReply(item){activeChatReply=item?{id:Number(item.id),username:String(item.username||"Guest"),message:String(item.message||"")}:null;chatReplyPreview.hidden=!activeChatReply;if(activeChatReply){chatReplyName.textContent=activeChatReply.username;chatReplyText.textContent=activeChatReply.message;chatInput.focus({preventScroll:true})}}
@@ -1083,7 +1096,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   chatSocket.addEventListener("message",event=>{
    let data;try{data=JSON.parse(event.data)}catch(_){return}
    if(data.type==="history"){chatMessages.replaceChildren();chatLastIds.clear();(Array.isArray(data.messages)?data.messages:[]).forEach(addChatMessage);if(!data.messages||!data.messages.length){const empty=document.createElement("div");empty.className="cz-chat-empty";empty.textContent="No messages yet. Start the conversation!";chatMessages.append(empty)}}
-   else if(data.type==="message")addChatMessage(data.message);
+   else if(data.type==="message"){addChatMessage(data.message);trackIncomingReply(data.message)}
    else if(data.type==="joined")setChatStatus("Connected as "+data.username,true);
    else if(data.type==="error")setChatStatus(data.error||"Chat error",false);
   });
