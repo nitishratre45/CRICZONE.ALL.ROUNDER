@@ -2409,5 +2409,37 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  }
 }
 </style>
+<style id="cz5-whatsapp-sticky-chat-composer">
+/* WhatsApp-style composer docked at the bottom of the chat area. */
+#cz5ChatPanel{position:relative!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+#cz5ChatMessages{flex:1 1 auto!important;min-height:240px!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#cz5ChatMessageForm.cz-chat-compose{
+ position:sticky!important;bottom:0!important;z-index:120!important;
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ width:100%!important;box-sizing:border-box!important;
+ margin:10px 0 0!important;padding:8px 9px calc(8px + env(safe-area-inset-bottom,0px))!important;
+ border:1px solid rgba(133,164,190,.22)!important;border-radius:15px!important;
+ background:rgba(8,17,28,.97)!important;
+ box-shadow:0 -7px 22px rgba(0,0,0,.3),0 5px 16px rgba(0,0,0,.2)!important;
+ backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+}
+#cz5ChatMessageForm.cz-chat-compose input{
+ flex:1 1 auto!important;min-width:0!important;height:42px!important;
+ border-radius:22px!important;padding:0 15px!important;
+ background:#f7f9fc!important;color:#152335!important;
+ border:1px solid rgba(24,48,72,.12)!important;font-size:12px!important;
+}
+#cz5ChatMessageForm.cz-chat-compose input::placeholder{color:#8995a3!important}
+#cz5ChatMessageForm.cz-chat-compose button{
+ flex:0 0 42px!important;width:42px!important;height:42px!important;
+ border-radius:50%!important;background:linear-gradient(145deg,#249bdc,#1266a3)!important;
+ color:#fff!important;box-shadow:0 4px 12px rgba(18,102,163,.28)!important;
+}
+@media(max-width:520px){
+ #cz5ChatMessageForm.cz-chat-compose{bottom:0!important;margin-top:8px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))!important;border-radius:14px!important}
+ #cz5ChatMessageForm.cz-chat-compose input{height:40px!important;font-size:12px!important}
+ #cz5ChatMessageForm.cz-chat-compose button{flex-basis:40px!important;width:40px!important;height:40px!important}
+}
+</style>
 </body>
 </html>
