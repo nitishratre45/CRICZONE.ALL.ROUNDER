@@ -799,10 +799,6 @@ body{
 </style>
 <style id="cz5-chat-feature-pack">
 #cz5ChatPanel .cz-chat-online-count{margin-left:auto;padding:4px 8px;border-radius:20px;background:#e7f7ee;color:#16834b;font-size:10px;font-weight:900}
-#cz5ChatPanel .cz-chat-search{display:flex;align-items:center;gap:8px;height:38px;margin:0 0 9px;padding:0 10px;border:1px solid #dce6ef;border-radius:10px;background:#fff;color:#54809e}
-#cz5ChatPanel .cz-chat-search>span{font-size:19px}
-#cz5ChatPanel .cz-chat-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#24384d;font:500 12px Inter,sans-serif}
-#cz5ChatPanel .cz-chat-search button{width:25px;height:25px;border:0;border-radius:7px;background:#eef3f7;color:#60758a;font-size:18px;cursor:pointer}
 #cz5ChatPanel .cz-chat-typing{min-height:17px;margin:5px 2px 0;color:#2879ad;font-size:10px;font-weight:700}
 #cz5ChatPanel .cz-chat-typing[hidden]{display:none!important}
 #cz5ChatPanel .cz-chat-message-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
@@ -922,7 +918,6 @@ body{
         </div>
         <div class="cz-chat-status" id="cz5ChatConnectionStatus" aria-live="polite"><i></i><span>Connecting to CRICZONE chat…</span><b class="cz-chat-online-count" id="cz5ChatOnlineCount">0 online</b></div>
         <div class="cz-chat-pinned" id="cz5ChatPinned" hidden aria-live="polite"></div>
-        <label class="cz-chat-search"><span>⌕</span><input id="cz5ChatSearch" type="search" placeholder="Search chat messages…" autocomplete="off" aria-label="Search chat messages"><button type="button" id="cz5ChatSearchClear" aria-label="Clear search">×</button></label>
         <div class="cz-chat-frame" id="cz5ChatMessages" role="log" aria-live="polite" aria-relevant="additions"><div class="cz-chat-empty">Open Live Chat to connect and see the latest messages.</div></div>
         <div class="cz-chat-reply-preview" id="cz5ChatReplyPreview" hidden>
           <div><small>REPLYING TO <strong id="cz5ChatReplyName"></strong></small><p id="cz5ChatReplyText"></p></div>
@@ -1183,8 +1178,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   connectLiveChat();
  });
  $("cz5ChatReplyCancel").addEventListener("click",()=>setChatReply(null));
- $("cz5ChatSearch").addEventListener("input",filterChatMessages);
- $("cz5ChatSearchClear").addEventListener("click",()=>{$("cz5ChatSearch").value="";filterChatMessages();$("cz5ChatSearch").focus()});
  chatInput.addEventListener("input",()=>{if(chatInput.value.trim()){sendTyping(true);clearTimeout(typingStopTimer);typingStopTimer=setTimeout(()=>sendTyping(false),1400)}else{clearTimeout(typingStopTimer);sendTyping(false)}});
  $("cz5ChatMessageForm").addEventListener("submit",e=>{
   e.preventDefault();const message=chatInput.value.trim();if(!message)return;
