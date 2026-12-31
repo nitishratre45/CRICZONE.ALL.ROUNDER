@@ -1122,7 +1122,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("cz5ChatMessageForm").addEventListener("submit",e=>{
   e.preventDefault();const message=chatInput.value.trim();if(!message)return;
   if(!chatSocket||chatSocket.readyState!==WebSocket.OPEN){setChatStatus("Not connected yet. Please wait…");connectLiveChat();return}
-  chatSocket.send(JSON.stringify({type:"message",message,reply_to_id:activeChatReply?activeChatReply.id:null}));chatInput.value="";setChatReply(null);chatInput.focus({preventScroll:true});
+  chatSocket.send(JSON.stringify({type:"message",message,reply_to_id:activeChatReply?activeChatReply.id:null,reply_to_username:activeChatReply?activeChatReply.username:null,reply_to_message:activeChatReply?activeChatReply.message:null}));chatInput.value="";setChatReply(null);chatInput.focus({preventScroll:true});
  });
  $("backChannels").addEventListener("click",()=>{const frame=container.querySelector("iframe");if(frame)frame.src="about:blank";container.replaceChildren();home.hidden=false;playerView.hidden=true;history.pushState({home:true},"",location.pathname)});
  $("popupJoinBtn").addEventListener("click",()=>{const w=window.open(POPUP_TG_LINK,"_blank","noopener");if(!w)location.href=POPUP_TG_LINK;closePopup()});
