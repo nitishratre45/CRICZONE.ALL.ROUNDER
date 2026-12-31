@@ -1998,5 +1998,41 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  .cz-player-view .cz-player-top #viewerBadge .watching-total-label,.cz-player-view .cz-player-top #viewerBadge .watching-live-label{font-size:5.5px!important;gap:1px!important}
 }
 </style>
+<style id="cz5-player-navbar-overlap-hotfix">
+/* Hard stop for stats badge overflow covering Telegram on narrow phones. */
+.cz-player-view .cz-player-top{
+ grid-template-columns:clamp(27px,8vw,36px) max-content minmax(0,1fr) clamp(27px,8vw,34px) clamp(27px,8vw,34px)!important;
+ column-gap:clamp(3px,1vw,7px)!important;
+ overflow:hidden!important;
+}
+.cz-player-view .cz-player-top #viewerBadge{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ overflow:hidden!important;justify-content:space-between!important;
+}
+.cz-player-view .cz-player-top #viewerBadge .watching-total-label,
+.cz-player-view .cz-player-top #viewerBadge .watching-live-label{
+ flex:0 1 auto!important;min-width:0!important;overflow:hidden!important;
+ font-size:clamp(5px,1.35vw,7px)!important;gap:2px!important;
+}
+.cz-player-view .cz-player-top #viewerBadge #totalVisits,
+.cz-player-view .cz-player-top #viewerBadge #liveWatching{
+ min-width:0!important;flex:0 1 auto!important;font-size:clamp(6px,1.5vw,8px)!important;
+}
+.cz-player-view .cz-player-top #viewerBadge #counterServer{
+ min-width:0!important;flex:0 0 auto!important;font-size:clamp(5px,1.1vw,6px)!important;
+}
+.cz-player-view .cz-player-top .cz-player-tg,
+.cz-player-view .cz-player-top .cz-theme-btn{
+ position:relative!important;z-index:2!important;justify-self:center!important;
+}
+@media(max-width:380px){
+ .cz-player-view .cz-player-top{grid-template-columns:26px max-content minmax(0,1fr) 26px 26px!important;column-gap:3px!important;padding-left:5px!important;padding-right:5px!important}
+ .cz-player-view .cz-player-top #viewerBadge{padding:2px!important}
+ .cz-player-view .cz-player-top #viewerBadge .watching-total-label,
+ .cz-player-view .cz-player-top #viewerBadge .watching-live-label{font-size:5px!important;gap:1px!important;padding:1px!important}
+ .cz-player-view .cz-player-top #viewerBadge #totalVisits,
+ .cz-player-view .cz-player-top #viewerBadge #liveWatching{font-size:6px!important;padding:1px 2px!important}
+}
+</style>
 </body>
 </html>
