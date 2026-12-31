@@ -3085,51 +3085,24 @@
 (()=>{'use strict';const c=document.getElementById('czWatchChannelsTab'),t=document.getElementById('czWatchChatTab'),cp=document.getElementById('czWatchChannelsPanel'),tp=document.getElementById('czWatchChatPanel');if(!c||!t||!cp||!tp)return;function activate(chat,updateUrl=true){c.classList.toggle('is-active',!chat);t.classList.toggle('is-active',chat);c.setAttribute('aria-selected',String(!chat));t.setAttribute('aria-selected',String(chat));cp.hidden=chat;tp.hidden=!chat;const params=new URLSearchParams(location.search);if(chat)params.set('tab','chat');else params.delete('tab');if(updateUrl)history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():''));if(chat){if(typeof window.__czWatchStartChat==='function')window.__czWatchStartChat();const m=document.getElementById('czwcMessages');if(m)requestAnimationFrame(()=>m.scrollTo({top:m.scrollHeight,behavior:'smooth'}))}}c.addEventListener('click',()=>activate(false));t.addEventListener('click',()=>activate(true));activate(new URLSearchParams(location.search).get('tab')==='chat',false);const count=document.getElementById('cn2'),badge=document.getElementById('czWatchChannelCount');if(count&&badge){const update=()=>badge.textContent=(count.textContent.match(/\d+/)||['0'])[0];new MutationObserver(update).observe(count,{childList:true,characterData:true,subtree:true});update()}})();
 </script>
 <style id="cz-shared-chat-upgrade">#czwcStatus{display:flex;align-items:center;gap:8px}#czwcOnline{margin-left:auto;padding:4px 8px;border-radius:20px;background:#e6f8ee;color:#16834b;font-size:10px;font-weight:900}.cz-shared-pinned{margin:6px 0;padding:8px 10px;border-left:4px solid #d29b40;border-radius:8px;background:#fff8e8;color:#6b542f}.cz-shared-pinned[hidden],.cz-shared-typing[hidden],.cz-shared-reply[hidden]{display:none!important}.cz-shared-pinned strong,.cz-shared-pinned span{display:block}.cz-shared-pinned button{margin-top:5px}.cz-shared-typing{font-size:10px;color:#3180ad;font-weight:700}.cz-shared-reply{display:flex;gap:8px;padding:8px;margin:6px 0;background:#edf6fd;border-left:4px solid #2789c4;border-radius:8px}.cz-shared-reply div{display:flex;flex-direction:column;flex:1}.cz-shared-quote{padding:8px;margin:5px 0;background:#edf6fd;border-left:4px solid #2789c4;border-radius:8px}.cz-shared-quote strong,.cz-shared-quote span{display:block}.cz-shared-actions,.cz-shared-extra,.cz-shared-reactions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.cz-shared-extra[hidden]{display:none!important}.cz-shared-actions button,.cz-shared-extra button{border:1px solid #d8e4ed;border-radius:7px;background:#f5f9fc;padding:4px 8px;font-size:10px}.cz-shared-reaction-chip{padding:3px 7px;border-radius:20px;background:#edf6fd;font-size:10px}.cz-shared-unread{display:inline-flex;padding:2px 6px;border-radius:20px;background:#e52e4d;color:white;font-size:9px}.cz-shared-unread[hidden]{display:none!important}</style><style id="czwc-chat-small-message-date">#czWatchChat .czwc-message-head .czwc-message-date{display:inline-block!important;margin-left:-5px!important;color:#98a7b7!important;font-size:8px!important;font-weight:600!important;line-height:1!important;white-space:nowrap!important;opacity:.9!important}</style>
-<style id="cz-watch-sticky-player-tabs">
-/* Keep the video and its CHANNELS / LIVE CHAT switcher together while scrolling. */
-#czWatchStickyStack{
- position:sticky!important;top:64px!important;z-index:150!important;
- width:100%!important;max-width:100%!important;
- background:#07111b!important;
- padding:0 0 7px!important;
- box-sizing:border-box!important;
- box-shadow:0 10px 22px rgba(0,0,0,.24)!important;
+
+
+<style id="cz-watch-sticky-player-tabs-flow">
+/* Sticky player and tabs stay in normal flow; channel/chat panels remain below. */
+#play #shell{position:sticky!important;top:64px!important;z-index:140!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}
+#play .cz-watch-community-layout{display:block!important;min-width:0!important;margin:0 0 22px!important}
+#play .cz-watch-community-layout>.cz-watch-tabs{
+ position:sticky!important;top:calc(64px + min(56.25vw,720px))!important;z-index:139!important;
+ margin:0!important;padding:5px!important;border:1px solid rgba(148,163,184,.2)!important;
+ border-top:0!important;border-radius:0 0 12px 12px!important;
+ background:rgba(9,19,30,.98)!important;box-shadow:0 8px 18px rgba(0,0,0,.26)!important
 }
-#czWatchStickyStack .shell{
- position:relative!important;top:auto!important;z-index:1!important;
- width:100%!important;margin:0!important;
- border-radius:0 0 12px 12px!important;
-}
-#czWatchStickyStack .cz-watch-tabs{
- position:relative!important;top:auto!important;z-index:2!important;
- margin:0!important;padding:5px!important;
- border-radius:0 0 12px 12px!important;
- background:rgba(9,19,30,.98)!important;
- border:1px solid rgba(148,163,184,.2)!important;
- border-top:0!important;
-}
+#play .cz-watch-tab-panel{position:relative!important;z-index:1!important;margin-top:12px!important}
+#play .cz-watch-tab-panel[hidden]{display:none!important}
 @media(max-width:760px){
- #czWatchStickyStack{top:56px!important;padding-bottom:5px!important}
- #czWatchStickyStack .shell{border-radius:0 0 9px 9px!important}
- #czWatchStickyStack .cz-watch-tabs{padding:4px!important}
- #czWatchStickyStack .cz-watch-tab{min-height:38px!important;padding:7px 8px!important}
+ #play #shell{top:56px!important}
+ #play .cz-watch-community-layout>.cz-watch-tabs{top:calc(56px + 56.25vw)!important;padding:4px!important}
 }
 </style>
-<script id="cz-watch-sticky-player-tabs-mount">
-(()=>{'use strict';
- function mount(){
-  const play=document.getElementById('play');
-  const shell=document.getElementById('shell');
-  const tabs=document.querySelector('#play .cz-watch-tabs');
-  if(!play||!shell||!tabs||document.getElementById('czWatchStickyStack'))return;
-  const stack=document.createElement('div');stack.id='czWatchStickyStack';
-  shell.parentNode.insertBefore(stack,shell);
-  stack.appendChild(shell);
-  stack.appendChild(tabs);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
- else mount();
-})();
-</script>
 </body>
 </html>
