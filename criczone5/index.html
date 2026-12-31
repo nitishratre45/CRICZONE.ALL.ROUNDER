@@ -1853,5 +1853,33 @@ body:has(#playerView:not([hidden])) #playerView .cz-player-actions #viewerBadge 
  .cz-player-top #viewerBadge .watching-live-label{font-size:6px!important}
 }
 </style>
+<style id="cz5-player-navbar-compact-fix">
+/* Compact player navbar: preserve the CRICZONE wordmark and prevent control collisions. */
+.cz-player-view .cz-player-top{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;min-width:0!important;padding:0 10px!important;overflow:hidden!important}
+.cz-player-view .cz-player-top .cz-nav-back{flex:0 0 34px!important;width:34px!important;height:34px!important}
+.cz-player-view .cz-player-top .cz-player-brand{flex:0 0 auto!important;min-width:0!important;max-width:none!important;overflow:visible!important;white-space:nowrap!important}
+.cz-player-view .cz-player-top .cz-brand-word{display:block!important;font-size:16px!important;line-height:1!important;letter-spacing:-.55px!important;white-space:nowrap!important}
+.cz-player-view .cz-player-top .cz-player-brand small{display:block!important;font-size:6px!important;line-height:1.2!important;letter-spacing:1.25px!important;white-space:nowrap!important}
+.cz-player-view .cz-player-top .cz-nav-spacer{flex:1 1 0!important;min-width:0!important}
+.cz-player-view .cz-player-top .cz-player-tg,.cz-player-view .cz-player-top .cz-theme-btn{flex:0 0 32px!important;width:32px!important;height:32px!important;min-width:32px!important;border-radius:10px!important}
+.cz-player-view .cz-player-top .cz-player-tg svg,.cz-player-view .cz-player-top .cz-theme-btn svg{width:16px!important;height:16px!important}
+.cz-player-top #viewerBadge{flex:0 0 auto!important;max-width:none!important;width:max-content!important;margin:0!important;padding:3px 4px!important;gap:0!important;border-radius:7px!important}
+.cz-player-top #viewerBadge .watching-total-label,.cz-player-top #viewerBadge .watching-live-label{gap:2px!important;padding:1px 2px!important;font-size:6.5px!important;letter-spacing:-.1px!important}
+.cz-player-top #viewerBadge #totalVisits,.cz-player-top #viewerBadge #liveWatching{min-width:13px!important;padding:2px 3px!important;font-size:7px!important}
+.cz-player-top #viewerBadge #counterServer{margin-left:2px!important;padding:2px 3px!important;font-size:6px!important}
+@media(max-width:520px){
+ .cz-player-view .cz-player-top{height:54px!important;min-height:54px!important;gap:5px!important;padding:0 7px!important}
+ .cz-player-view .cz-player-top .cz-nav-back{flex-basis:30px!important;width:30px!important;height:30px!important;border-radius:9px!important}
+ .cz-player-view .cz-player-top .cz-brand-word{font-size:14px!important;letter-spacing:-.5px!important}
+ .cz-player-view .cz-player-top .cz-player-brand small{font-size:5px!important;letter-spacing:1px!important}
+ .cz-player-view .cz-player-top .cz-player-tg,.cz-player-view .cz-player-top .cz-theme-btn{flex-basis:29px!important;width:29px!important;height:29px!important;min-width:29px!important;border-radius:9px!important}
+ .cz-player-view .cz-player-top .cz-player-tg svg,.cz-player-view .cz-player-top .cz-theme-btn svg{width:14px!important;height:14px!important}
+ .cz-player-top #viewerBadge{padding:2px 3px!important}
+ .cz-player-top #viewerBadge .watching-total-label,.cz-player-top #viewerBadge .watching-live-label{font-size:6px!important;padding:1px 2px!important}
+ .cz-player-top #viewerBadge #totalVisits,.cz-player-top #viewerBadge #liveWatching{font-size:6.5px!important;min-width:12px!important;padding:1px 2px!important}
+ .cz-player-top #viewerBadge #counterServer{font-size:5.5px!important;padding:2px!important}
+}
+@media(max-width:360px){.cz-player-view .cz-player-top{gap:4px!important;padding:0 5px!important}.cz-player-view .cz-player-top .cz-player-brand small{display:none!important}.cz-player-view .cz-player-top .cz-brand-word{font-size:13px!important}}
+</style>
 </body>
 </html>
