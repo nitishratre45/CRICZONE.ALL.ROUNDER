@@ -819,6 +819,10 @@ body{
 #cz5ChatPanel .cz-chat-pinned strong{font-size:9px;font-weight:950;letter-spacing:.3px;color:#9a671a}
 #cz5ChatPanel .cz-chat-pinned span{font-size:11px;line-height:1.4;color:#66563c;overflow-wrap:anywhere}
 </style>
+<style id="cz5-chat-admin-pin-style">
+#cz5ChatPanel .cz-chat-pin-btn{border-color:#ead4a7!important;background:#fff8e9!important;color:#946315!important}
+#cz5ChatPanel .cz-chat-unpin-btn{align-self:flex-start;margin-top:3px;padding:3px 8px;border:1px solid #e8c98e;border-radius:7px;background:#fff;color:#946315;font-size:9px;font-weight:850;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -1089,7 +1093,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const chatReplyPreview=$("cz5ChatReplyPreview"),chatReplyName=$("cz5ChatReplyName"),chatReplyText=$("cz5ChatReplyText");
  function setChatReply(item){activeChatReply=item?{id:Number(item.id),username:String(item.username||"Guest"),message:String(item.message||"")}:null;chatReplyPreview.hidden=!activeChatReply;if(activeChatReply){chatReplyName.textContent=activeChatReply.username;chatReplyText.textContent=activeChatReply.message;chatInput.focus({preventScroll:true})}}
  function setChatStatus(message,online=false){chatConnection.classList.toggle("is-online",online);chatConnection.querySelector("span").textContent=message}
- function renderPinnedMessage(pin){const box=$("cz5ChatPinned");box.replaceChildren();box.hidden=!pin;if(!pin)return;const label=document.createElement("strong");label.textContent="📌 PINNED MESSAGE · "+String(pin.username||"Guest");const body=document.createElement("span");body.textContent=String(pin.message||"");box.append(label,body)}
+ function renderPinnedMessage(pin){const box=$("cz5ChatPinned");box.replaceChildren();box.hidden=!pin;if(!pin)return;const label=document.createElement("strong");label.textContent="📌 PINNED MESSAGE · "+String(pin.username||"Guest");const body=document.createElement("span");body.textContent=String(pin.message||"");const unpin=document.createElement("button");unpin.type="button";unpin.className="cz-chat-unpin-btn";unpin.textContent="Unpin";unpin.addEventListener("click",()=>{const pinCode=window.prompt("Enter CRICZONE admin PIN to unpin:");if(pinCode&&chatSocket&&chatSocket.readyState===WebSocket.OPEN)chatSocket.send(JSON.stringify({type:"unpin",pin:pinCode}))});box.append(label,body,unpin)}
  function renderChatReactions(container,reactions){container.replaceChildren();(Array.isArray(reactions)?reactions:[]).forEach(reaction=>{const chip=document.createElement("span");chip.className="cz-chat-reaction-chip";chip.textContent=String(reaction.emoji||"")+" "+String(reaction.count||0);chip.title=String(reaction.users||"");container.append(chip)})}
  function filterChatMessages(){const q=String($("cz5ChatSearch").value||"").trim().toLowerCase();let shown=0;chatMessages.querySelectorAll(".cz-chat-message").forEach(row=>{const match=!q||String(row.dataset.searchText||"").includes(q);row.hidden=!match;if(match)shown++});let empty=chatMessages.querySelector(".cz-chat-search-empty");if(q&&shown===0){if(!empty){empty=document.createElement("div");empty.className="cz-chat-empty cz-chat-search-empty";empty.textContent="No matching messages found.";chatMessages.append(empty)}}else if(empty)empty.remove()}
  function sendTyping(active){if(!chatSocket||chatSocket.readyState!==WebSocket.OPEN)return;if(active===typingActive)return;typingActive=active;chatSocket.send(JSON.stringify({type:"typing",active}))}
@@ -1114,6 +1118,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const reactions=document.createElement("div");reactions.className="cz-chat-reactions";reactions.dataset.reactionMessage=String(item.id);row.append(reactions);renderChatReactions(reactions,item.reactions||[]);
   const actions=document.createElement("div");actions.className="cz-chat-message-actions";
   const replyButton=document.createElement("button");replyButton.type="button";replyButton.className="cz-chat-reply-btn";replyButton.textContent="↩ Reply";replyButton.addEventListener("click",()=>setChatReply(item));actions.append(replyButton);
+  const pinButton=document.createElement("button");pinButton.type="button";pinButton.className="cz-chat-reply-btn cz-chat-pin-btn";pinButton.textContent="📌 Pin";pinButton.addEventListener("click",()=>{const pin=window.prompt("Enter CRICZONE admin PIN to pin this message:");if(pin&&chatSocket&&chatSocket.readyState===WebSocket.OPEN)chatSocket.send(JSON.stringify({type:"pin",message_id:Number(item.id),pin}))});actions.append(pinButton);
   ["👍","❤️","😂","🔥","👏"].forEach(emoji=>{const button=document.createElement("button");button.type="button";button.className="cz-chat-react-btn";button.textContent=emoji;button.title="React "+emoji;button.addEventListener("click",()=>{if(chatSocket&&chatSocket.readyState===WebSocket.OPEN)chatSocket.send(JSON.stringify({type:"reaction",message_id:Number(item.id),emoji}))});actions.append(button)});row.append(actions);
   chatMessages.append(row);
   while(chatMessages.children.length>20)chatMessages.firstElementChild.remove();
@@ -1133,6 +1138,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    else if(data.type==="reactions"){const target=chatMessages.querySelector('[data-reaction-message="'+String(data.message_id)+'"]');if(target)renderChatReactions(target,data.reactions)}
    else if(data.type==="presence"){chatOnlineCount=Number(data.online_count||0);$("cz5ChatOnlineCount").textContent=chatOnlineCount+" online";updateTyping(data.typing_users)}
    else if(data.type==="pinned"){renderPinnedMessage(data.pin)}
+   else if(data.type==="notice"){setChatStatus(data.message||"Done",true)}
    else if(data.type==="joined")setChatStatus("Connected as "+data.username,true);
    else if(data.type==="error")setChatStatus(data.error||"Chat error",false);
   });
